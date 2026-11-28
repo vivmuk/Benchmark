@@ -131,8 +131,12 @@ def run_model(sp):
 
 if __name__ == "__main__":
     sp = specs()
+    prev = load(RAW / "specs.json", {}) or {}
+    # A model can be delisted while we still hold its results; keep the last-known
+    # metadata so the site does not lose a finished column.
+    sp = {**prev, **sp}
     save(RAW / "specs.json", sp)
-    assert len(sp) == len(MODELS), set(MODELS) - set(sp)
+    assert not (set(MODELS) - set(sp)), set(MODELS) - set(sp)
     source_jpeg()
     only = sys.argv[1:]
     todo = [sp[m] for m in MODELS if not only or m in only]

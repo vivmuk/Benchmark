@@ -1,0 +1,17 @@
+{
+ "text": "A suspension bridge relies on a carefully balanced system of forces to move the weight of traffic and the structure itself from the roadway up to the earth. The process begins on the deck, the flat roadway that carries vehicles and pedestrians. As vehicles move across the deck their weight creates downward pressure that is distributed across the width of the roadway. This local pressure is immediately taken up by vertical cables known as hangers or suspenders, which hang downward from the main cables and connect directly to the deck at regular intervals. Each hanger acts like a short column in tension, pulling upward on the deck and transmitting the downward load toward the curved main cables above.\n\nThe main cables are the backbone of the bridge. They are suspended between two tall towers and anchored firmly into massive concrete blocks at each end of the span. Because they are flexible and highly tensioned, they prefer to carry load through pulling rather than pushing. As hangers transfer the deck\u2019s weight onto the main cables, the cables distribute that load along their entire length. The shape of a main cable is not arbitrary; under a uniform load it takes on a curve close to a parabola, which ensures that tension is distributed efficiently along the wire. The towers stand directly in the path of the main cables. Where the cables pass over the top of a tower, they change direction, and the tower must resist the resulting vertical compression. The weight of the cables and the load they carry travels straight down through the tower foundations into the ground.\n\nMeanwhile, the main cables do not simply float in the air; their ends are embedded in anchorages on either side of the bridge. These anchorages are massive, buried structures designed to hold the cables\u2019 enormous tension. Without them the cables would simply pull outward and collapse the bridge. The anchorages take the horizontal component of the cable tension and lock it into the earth, effectively grounding the entire suspension system. This is why suspension bridges always have solid ends, even if the middle span appears to float.\n\nThe ground itself plays a critical role. Foundations beneath the towers and anchorages are engineered to spread the concentrated loads over a large area of soil or rock, preventing settlement or failure. In good conditions, the earth receives the vertical compression from the towers and the horizontal pull from the anchorages simultaneously, turning the bridge\u2019s internal forces into stable ground pressure. The combination of tension in the main cables, compression in the towers, and restraint at the anchorages creates a continuous path that leads every bit of deck load safely to the ground, allowing suspension bridges to span distances that would be impossible for beam or arch bridges.",
+ "reasoning_chars": 23966,
+ "usage": {
+  "prompt_tokens": 55,
+  "completion_tokens": 7823,
+  "total_tokens": 7878,
+  "prompt_tokens_details": {
+   "cached_tokens": 0
+  }
+ },
+ "finish": "stop",
+ "t_first_delta": 0.3951001389650628,
+ "t_first_content": 14.120985510991886,
+ "t_total": 14.653755881008692,
+ "cost": 0.002351025
+}

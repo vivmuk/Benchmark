@@ -1,0 +1,106 @@
+{
+ "rubric": "v13",
+ "median": {
+  "anatomy": 2,
+  "craft": 2,
+  "pace": 4,
+  "smoothness": 4
+ },
+ "rationale": {
+  "anatomy": "joints 1/4, unclear; level 1.56",
+  "craft": "level 1.67; The curved neck line and muzzle are detached, leg strokes cross the torso, and some leg tips are cut off at the bottom of frames.",
+  "pace": "1.67 cycles/s (confidence 0.61), 3.52% change per frame",
+  "smoothness": "frame change [3.72, 3.26, 3.73], spread 0.13",
+  "proportions": "neck 0.67, head 0.31, leg/depth 0.03 (diagnostic, not scored)"
+ },
+ "judges_used": 2,
+ "captioner": "openai-gpt-6-sol",
+ "observations": {
+  "description": "A cream alpaca-like figure with a rounded body, separate head and muzzle, small pointed ear, curved neck line, tail, and thin moving legs stands against a blue background above a brown ground line.",
+  "parts": {
+   "legs_visible": 4,
+   "legs_with_visible_joint": 1,
+   "leg_attachment": "unclear",
+   "ears": "small_pointed",
+   "tail_visible": true,
+   "detached_parts": true,
+   "notes": "The neck line, muzzle, and some leg strokes are separated from the torso; one leg stroke appears beside the muzzle."
+  },
+  "points": {
+   "chest": [
+    550,
+    844
+   ],
+   "rump": [
+    100,
+    807
+   ],
+   "neck_base": [
+    500,
+    797
+   ],
+   "poll": [
+    698,
+    571
+   ],
+   "muzzle": [
+    806,
+    661
+   ],
+   "belly": [
+    425,
+    972
+   ],
+   "ground": [
+    344,
+    970
+   ]
+  },
+  "gait": {
+   "feet_planted": false,
+   "sliding_or_popping": true,
+   "legs_change_between_frames": true,
+   "notes": "The bent leg strokes change position between frames; some reach the ground line while others hang above it or appear beside the head."
+  },
+  "craft": {
+   "seams_or_stray_shapes": true,
+   "inconsistent_light": false,
+   "clipped_elements": true,
+   "contact_shadow": false,
+   "notes": "The curved neck line and muzzle are detached, leg strokes cross the torso, and some leg tips are cut off at the bottom of frames."
+  }
+ },
+ "ratios": {
+  "body_len": 451.5,
+  "neck_len": 300.5,
+  "head_len": 140.6,
+  "leg_len": 5,
+  "neck_body": 0.665,
+  "head_body": 0.311,
+  "leg_depth": 0.025
+ },
+ "smoothness": {
+  "changed": [
+   3.72,
+   3.26,
+   3.73
+  ],
+  "mean": 3.57,
+  "spread": 0.13,
+  "score": 4
+ },
+ "pace": {
+  "cadence": 1.67,
+  "strength": 0.61,
+  "mean_change": 3.52,
+  "score": 4
+ },
+ "motion": {
+  "mean": 2.4,
+  "changed_pct": 3.73,
+  "leg_pct": 8.12
+ },
+ "verdict": {
+  "jev+openai-gpt-6-sol": "A cream alpaca-like figure with a rounded body, separate head and muzzle, small pointed ear, curved neck line, tail, and thin moving legs stands against a blue background above a brown ground line."
+ }
+}

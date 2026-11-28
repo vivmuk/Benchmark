@@ -38,19 +38,6 @@
   "family": "gemini",
   "lab": "Google"
  },
- "pareto": {
-  "id": "pareto",
-  "name": "Pareto",
-  "created": 1791936000,
-  "in": 1,
-  "out": 4,
-  "max_out": 32768,
-  "context": 1000000,
-  "vision": true,
-  "reasoning": false,
-  "family": "venice",
-  "lab": "Venice"
- },
  "qwen-4-max": {
   "id": "qwen-4-max",
   "name": "Qwen 4 Max",
@@ -298,6 +285,19 @@
   "family": "minimax",
   "lab": "MiniMax"
  },
+ "nvidia-nemotron-3-5-lightning-30b-a3b": {
+  "id": "nvidia-nemotron-3-5-lightning-30b-a3b",
+  "name": "NVIDIA Nemotron 3.5 Lightning 30B",
+  "created": 1795824000,
+  "in": 0.075,
+  "out": 0.3,
+  "max_out": 32768,
+  "context": 262144,
+  "vision": false,
+  "reasoning": true,
+  "family": "nvidia",
+  "lab": "NVIDIA"
+ },
  "nvidia-nemotron-3-5-super-vl-120b-a12b": {
   "id": "nvidia-nemotron-3-5-super-vl-120b-a12b",
   "name": "NVIDIA Nemotron 3.5 Super VL 120B",
@@ -349,5 +349,18 @@
   "reasoning": true,
   "family": "hy4",
   "lab": "Tencent"
+ },
+ "pareto": {
+  "id": "pareto",
+  "name": "Pareto",
+  "created": 1791936000,
+  "in": 1,
+  "out": 4,
+  "max_out": 32768,
+  "context": null,
+  "vision": true,
+  "reasoning": false,
+  "family": "venice",
+  "lab": "Venice"
  }
 }

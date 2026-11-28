@@ -1,0 +1,22 @@
+{
+ "gemini-3-1-pro-preview": {
+  "scores": {
+   "typography": 7.0,
+   "layout": 6.0,
+   "colour": 8.0,
+   "completeness": 10,
+   "originality": 7.0
+  },
+  "note": "The hero text overlaps awkwardly with the background shape, but the overall aesthetic fits the brief well with a solid dark mode and neon accents."
+ },
+ "openai-gpt-6-sol": {
+  "scores": {
+   "typography": 5.0,
+   "layout": 5.0,
+   "colour": 7.0,
+   "completeness": 8.0,
+   "originality": 5.0
+  },
+  "note": "All seven sections are present, but an oversized sand-coloured graphic obscures the hero headline, while the remaining cards and sections feel fairly conventional."
+ }
+}

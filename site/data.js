@@ -1,5 +1,5 @@
 window.BENCH = {
- "generated": "2026-11-26",
+ "generated": "2026-11-28",
  "models": [
   {
    "id": "qwen-4-max",
@@ -16,7 +16,7 @@ window.BENCH = {
     "seconds": 725.0,
     "finish": "stop",
     "status": "ok",
-    "score": 14.7,
+    "score": 17.5,
     "criteria": {
      "anatomy": 2,
      "craft": 2,
@@ -70,10 +70,10 @@ window.BENCH = {
     "motion_leg": 10.9,
     "compliance": 4,
     "compliance_notes": [],
-    "score_pairwise": 14.7,
+    "score_pairwise": 17.5,
     "record": [
-     4,
-     28,
+     6,
+     32,
      0
     ],
     "method": "pairwise"
@@ -143,7 +143,7 @@ window.BENCH = {
     "per_dollar": 515,
     "per_correct_cost": 0.001941,
     "index": 6.6,
-    "index_rank": 19
+    "index_rank": 20
    }
   },
   {
@@ -161,7 +161,7 @@ window.BENCH = {
     "seconds": 188.5,
     "finish": "stop",
     "status": "ok",
-    "score": 66.7,
+    "score": 63.2,
     "criteria": {
      "anatomy": 3,
      "craft": 3,
@@ -215,10 +215,10 @@ window.BENCH = {
     "motion_leg": 8.91,
     "compliance": 4,
     "compliance_notes": [],
-    "score_pairwise": 66.7,
+    "score_pairwise": 63.2,
     "record": [
-     19,
-     9,
+     23,
+     13,
      0
     ],
     "method": "pairwise"
@@ -308,7 +308,7 @@ window.BENCH = {
     "per_dollar": 160,
     "per_correct_cost": 0.006262,
     "index": 2.6,
-    "index_rank": 26
+    "index_rank": 27
    }
   },
   {
@@ -326,7 +326,7 @@ window.BENCH = {
     "seconds": 94.9,
     "finish": "stop",
     "status": "ok",
-    "score": 16.7,
+    "score": 19.0,
     "criteria": {
      "anatomy": 1,
      "craft": 3,
@@ -380,10 +380,10 @@ window.BENCH = {
     "motion_leg": 4.92,
     "compliance": 4,
     "compliance_notes": [],
-    "score_pairwise": 16.7,
+    "score_pairwise": 19.0,
     "record": [
-     5,
-     29,
+     7,
+     33,
      0
     ],
     "method": "pairwise"
@@ -491,7 +491,7 @@ window.BENCH = {
     "seconds": 252.3,
     "finish": "stop",
     "status": "ok",
-    "score": 50.0,
+    "score": 47.6,
     "criteria": {
      "anatomy": 4,
      "craft": 2,
@@ -545,10 +545,10 @@ window.BENCH = {
     "motion_leg": 15.58,
     "compliance": 4,
     "compliance_notes": [],
-    "score_pairwise": 50.0,
+    "score_pairwise": 47.6,
     "record": [
-     14,
-     14,
+     19,
+     21,
      0
     ],
     "method": "pairwise"
@@ -638,7 +638,7 @@ window.BENCH = {
     "per_dollar": 213,
     "per_correct_cost": 0.004696,
     "index": 4.1,
-    "index_rank": 24
+    "index_rank": 25
    }
   },
   {
@@ -656,7 +656,7 @@ window.BENCH = {
     "seconds": 699.1,
     "finish": "stop",
     "status": "ok",
-    "score": 58.8,
+    "score": 59.1,
     "criteria": {
      "anatomy": 3,
      "craft": 4,
@@ -710,10 +710,10 @@ window.BENCH = {
     "motion_leg": 23.31,
     "compliance": 4,
     "compliance_notes": [],
-    "score_pairwise": 58.8,
+    "score_pairwise": 59.1,
     "record": [
-     19,
-     13,
+     25,
+     17,
      0
     ],
     "method": "pairwise"
@@ -803,7 +803,7 @@ window.BENCH = {
     "per_dollar": 309,
     "per_correct_cost": 0.003237,
     "index": 11.0,
-    "index_rank": 16
+    "index_rank": 17
    }
   },
   {
@@ -901,7 +901,7 @@ window.BENCH = {
     "seconds": 267.9,
     "finish": "stop",
     "status": "ok",
-    "score": 34.2,
+    "score": 34.1,
     "criteria": {
      "anatomy": 2,
      "craft": 2,
@@ -955,10 +955,10 @@ window.BENCH = {
     "motion_leg": 13.96,
     "compliance": 4,
     "compliance_notes": [],
-    "score_pairwise": 34.2,
+    "score_pairwise": 34.1,
     "record": [
-     12,
-     24,
+     14,
+     28,
      0
     ],
     "method": "pairwise"
@@ -1066,7 +1066,7 @@ window.BENCH = {
     "seconds": 118.1,
     "finish": "stop",
     "status": "ok",
-    "score": 53.3,
+    "score": 61.4,
     "criteria": {
      "anatomy": 2,
      "craft": 4,
@@ -1120,10 +1120,10 @@ window.BENCH = {
     "motion_leg": 4.66,
     "compliance": 4,
     "compliance_notes": [],
-    "score_pairwise": 53.3,
+    "score_pairwise": 61.4,
     "record": [
-     15,
-     13,
+     26,
+     16,
      0
     ],
     "method": "pairwise"
@@ -1231,7 +1231,7 @@ window.BENCH = {
     "seconds": 198.9,
     "finish": "stop",
     "status": "ok",
-    "score": 84.4,
+    "score": 77.3,
     "criteria": {
      "anatomy": 4,
      "craft": 4,
@@ -1285,10 +1285,10 @@ window.BENCH = {
     "motion_leg": 2.89,
     "compliance": 4,
     "compliance_notes": [],
-    "score_pairwise": 84.4,
+    "score_pairwise": 77.3,
     "record": [
-     26,
-     4,
+     33,
+     9,
      0
     ],
     "method": "pairwise"
@@ -1378,7 +1378,7 @@ window.BENCH = {
     "per_dollar": 476,
     "per_correct_cost": 0.002099,
     "index": 8.2,
-    "index_rank": 17
+    "index_rank": 18
    }
   },
   {
@@ -1396,7 +1396,7 @@ window.BENCH = {
     "seconds": 145.3,
     "finish": "stop",
     "status": "ok",
-    "score": 55.9,
+    "score": 54.3,
     "criteria": {
      "anatomy": 2,
      "craft": 4,
@@ -1450,10 +1450,10 @@ window.BENCH = {
     "motion_leg": 1.8,
     "compliance": 4,
     "compliance_notes": [],
-    "score_pairwise": 55.9,
+    "score_pairwise": 54.3,
     "record": [
-     18,
-     14,
+     24,
+     20,
      0
     ],
     "method": "pairwise"
@@ -1543,7 +1543,7 @@ window.BENCH = {
     "per_dollar": 226,
     "per_correct_cost": 0.004433,
     "index": 6.2,
-    "index_rank": 20
+    "index_rank": 21
    }
   },
   {
@@ -1561,7 +1561,7 @@ window.BENCH = {
     "seconds": 86.1,
     "finish": "stop",
     "status": "ok",
-    "score": 41.7,
+    "score": 47.8,
     "criteria": {
      "anatomy": 4,
      "craft": 3,
@@ -1615,10 +1615,10 @@ window.BENCH = {
     "motion_leg": 4.72,
     "compliance": 4,
     "compliance_notes": [],
-    "score_pairwise": 41.7,
+    "score_pairwise": 47.8,
     "record": [
-     14,
-     20,
+     21,
+     23,
      0
     ],
     "method": "pairwise"
@@ -1708,7 +1708,7 @@ window.BENCH = {
     "per_dollar": 2979,
     "per_correct_cost": 0.000336,
     "index": 11.4,
-    "index_rank": 15
+    "index_rank": 16
    }
   },
   {
@@ -1726,7 +1726,7 @@ window.BENCH = {
     "seconds": 257.5,
     "finish": "stop",
     "status": "ok",
-    "score": 31.2,
+    "score": 29.5,
     "criteria": {
      "anatomy": 2,
      "craft": 4,
@@ -1780,10 +1780,10 @@ window.BENCH = {
     "motion_leg": 5.03,
     "compliance": 4,
     "compliance_notes": [],
-    "score_pairwise": 31.2,
+    "score_pairwise": 29.5,
     "record": [
-     9,
-     21,
+     12,
+     30,
      0
     ],
     "method": "pairwise"
@@ -1852,7 +1852,7 @@ window.BENCH = {
     "per_dollar": 481,
     "per_correct_cost": 0.00208,
     "index": 4.6,
-    "index_rank": 22
+    "index_rank": 23
    }
   },
   {
@@ -1870,7 +1870,7 @@ window.BENCH = {
     "seconds": 203.4,
     "finish": "stop",
     "status": "ok",
-    "score": 78.1,
+    "score": 79.5,
     "criteria": {
      "anatomy": 2,
      "craft": 4,
@@ -1924,10 +1924,10 @@ window.BENCH = {
     "motion_leg": 15.24,
     "compliance": 4,
     "compliance_notes": [],
-    "score_pairwise": 78.1,
+    "score_pairwise": 79.5,
     "record": [
-     24,
-     6,
+     34,
+     8,
      0
     ],
     "method": "pairwise"
@@ -2017,7 +2017,7 @@ window.BENCH = {
     "per_dollar": 74,
     "per_correct_cost": 0.013532,
     "index": 1.7,
-    "index_rank": 27
+    "index_rank": 28
    }
   },
   {
@@ -2035,7 +2035,7 @@ window.BENCH = {
     "seconds": 247.4,
     "finish": "stop",
     "status": "ok",
-    "score": 87.5,
+    "score": 86.4,
     "criteria": {
      "anatomy": 2,
      "craft": 2,
@@ -2089,10 +2089,10 @@ window.BENCH = {
     "motion_leg": 6.13,
     "compliance": 4,
     "compliance_notes": [],
-    "score_pairwise": 87.5,
+    "score_pairwise": 86.4,
     "record": [
-     27,
-     3,
+     37,
+     5,
      0
     ],
     "method": "pairwise"
@@ -2200,7 +2200,7 @@ window.BENCH = {
     "seconds": 299.7,
     "finish": "stop",
     "status": "ok",
-    "score": 93.8,
+    "score": 95.7,
     "criteria": {
      "anatomy": 3,
      "craft": 3,
@@ -2254,9 +2254,9 @@ window.BENCH = {
     "motion_leg": 11.15,
     "compliance": 4,
     "compliance_notes": [],
-    "score_pairwise": 93.8,
+    "score_pairwise": 95.7,
     "record": [
-     29,
+     43,
      1,
      0
     ],
@@ -2347,7 +2347,7 @@ window.BENCH = {
     "per_dollar": 167,
     "per_correct_cost": 0.005971,
     "index": 7.3,
-    "index_rank": 18
+    "index_rank": 19
    }
   },
   {
@@ -2365,7 +2365,7 @@ window.BENCH = {
     "seconds": 205.9,
     "finish": "stop",
     "status": "ok",
-    "score": 88.9,
+    "score": 91.7,
     "criteria": {
      "anatomy": 4,
      "craft": 4,
@@ -2419,9 +2419,9 @@ window.BENCH = {
     "motion_leg": 6.77,
     "compliance": 4,
     "compliance_notes": [],
-    "score_pairwise": 88.9,
+    "score_pairwise": 91.7,
     "record": [
-     31,
+     43,
      3,
      0
     ],
@@ -2530,7 +2530,7 @@ window.BENCH = {
     "seconds": 241.6,
     "finish": "stop",
     "status": "ok",
-    "score": 92.1,
+    "score": 93.2,
     "criteria": {
      "anatomy": 4,
      "craft": 4,
@@ -2584,9 +2584,9 @@ window.BENCH = {
     "motion_leg": 3.73,
     "compliance": 4,
     "compliance_notes": [],
-    "score_pairwise": 92.1,
+    "score_pairwise": 93.2,
     "record": [
-     34,
+     40,
      2,
      0
     ],
@@ -2677,7 +2677,7 @@ window.BENCH = {
     "per_dollar": 626,
     "per_correct_cost": 0.001598,
     "index": 13.5,
-    "index_rank": 14
+    "index_rank": 15
    }
   },
   {
@@ -2695,7 +2695,7 @@ window.BENCH = {
     "seconds": 408.6,
     "finish": "stop",
     "status": "ok",
-    "score": 69.2,
+    "score": 60.5,
     "criteria": {
      "anatomy": 4,
      "craft": 4,
@@ -2749,10 +2749,10 @@ window.BENCH = {
     "motion_leg": 2.66,
     "compliance": 4,
     "compliance_notes": [],
-    "score_pairwise": 69.2,
+    "score_pairwise": 60.5,
     "record": [
-     17,
-     7,
+     22,
+     14,
      0
     ],
     "method": "pairwise"
@@ -2842,7 +2842,7 @@ window.BENCH = {
     "per_dollar": 308,
     "per_correct_cost": 0.003244,
     "index": 5.9,
-    "index_rank": 21
+    "index_rank": 22
    }
   },
   {
@@ -2860,7 +2860,7 @@ window.BENCH = {
     "seconds": 257.8,
     "finish": "stop",
     "status": "ok",
-    "score": 21.4,
+    "score": 22.9,
     "criteria": {
      "anatomy": 2,
      "craft": 4,
@@ -2914,10 +2914,10 @@ window.BENCH = {
     "motion_leg": 5.21,
     "compliance": 4,
     "compliance_notes": [],
-    "score_pairwise": 21.4,
+    "score_pairwise": 22.9,
     "record": [
-     8,
-     32,
+     10,
+     36,
      0
     ],
     "method": "pairwise"
@@ -3025,7 +3025,7 @@ window.BENCH = {
     "seconds": 285.7,
     "finish": "stop",
     "status": "ok",
-    "score": 47.2,
+    "score": 52.2,
     "criteria": {
      "anatomy": 2,
      "craft": 4,
@@ -3079,10 +3079,10 @@ window.BENCH = {
     "motion_leg": 11.85,
     "compliance": 4,
     "compliance_notes": [],
-    "score_pairwise": 47.2,
+    "score_pairwise": 52.2,
     "record": [
-     16,
-     18,
+     23,
+     21,
      0
     ],
     "method": "pairwise"
@@ -3190,7 +3190,7 @@ window.BENCH = {
     "seconds": 101.0,
     "finish": "stop",
     "status": "ok",
-    "score": 18.8,
+    "score": 19.0,
     "criteria": {
      "anatomy": 2,
      "craft": 4,
@@ -3244,10 +3244,10 @@ window.BENCH = {
     "motion_leg": 13.61,
     "compliance": 4,
     "compliance_notes": [],
-    "score_pairwise": 18.8,
+    "score_pairwise": 19.0,
     "record": [
-     5,
-     25,
+     7,
+     33,
      0
     ],
     "method": "pairwise"
@@ -3355,7 +3355,7 @@ window.BENCH = {
     "seconds": 119.5,
     "finish": "stop",
     "status": "ok",
-    "score": 25.0,
+    "score": 22.0,
     "criteria": {
      "anatomy": 2,
      "craft": 4,
@@ -3409,10 +3409,10 @@ window.BENCH = {
     "motion_leg": 14.28,
     "compliance": 4,
     "compliance_notes": [],
-    "score_pairwise": 25.0,
+    "score_pairwise": 22.0,
     "record": [
-     8,
-     26,
+     10,
+     38,
      0
     ],
     "method": "pairwise"
@@ -3520,7 +3520,7 @@ window.BENCH = {
     "seconds": 436.7,
     "finish": "stop",
     "status": "ok",
-    "score": 31.6,
+    "score": 30.4,
     "criteria": {
      "anatomy": 2,
      "craft": 4,
@@ -3574,10 +3574,10 @@ window.BENCH = {
     "motion_leg": 16.82,
     "compliance": 4,
     "compliance_notes": [],
-    "score_pairwise": 31.6,
+    "score_pairwise": 30.4,
     "record": [
-     11,
-     25,
+     13,
+     31,
      0
     ],
     "method": "pairwise"
@@ -3685,7 +3685,7 @@ window.BENCH = {
     "seconds": 24.2,
     "finish": "stop",
     "status": "ok",
-    "score": 3.1,
+    "score": 6.8,
     "criteria": {
      "anatomy": 1,
      "craft": 2,
@@ -3741,10 +3741,10 @@ window.BENCH = {
     "compliance_notes": [
      "barely animates"
     ],
-    "score_pairwise": 3.1,
+    "score_pairwise": 6.8,
     "record": [
-     0,
-     30,
+     2,
+     40,
      0
     ],
     "method": "pairwise"
@@ -3834,7 +3834,7 @@ window.BENCH = {
     "per_dollar": 3814,
     "per_correct_cost": 0.000262,
     "index": 14.6,
-    "index_rank": 13
+    "index_rank": 14
    }
   },
   {
@@ -3852,7 +3852,7 @@ window.BENCH = {
     "seconds": 115.7,
     "finish": "stop",
     "status": "ok",
-    "score": 65.6,
+    "score": 66.7,
     "criteria": {
      "anatomy": 2,
      "craft": 4,
@@ -3906,10 +3906,10 @@ window.BENCH = {
     "motion_leg": 7.93,
     "compliance": 4,
     "compliance_notes": [],
-    "score_pairwise": 65.6,
+    "score_pairwise": 66.7,
     "record": [
-     20,
-     10,
+     31,
+     15,
      0
     ],
     "method": "pairwise"
@@ -3999,7 +3999,7 @@ window.BENCH = {
     "per_dollar": 157,
     "per_correct_cost": 0.006351,
     "index": 4.3,
-    "index_rank": 23
+    "index_rank": 24
    }
   },
   {
@@ -4017,7 +4017,7 @@ window.BENCH = {
     "seconds": 143.5,
     "finish": "stop",
     "status": "ok",
-    "score": 78.1,
+    "score": 77.1,
     "criteria": {
      "anatomy": 4,
      "craft": 4,
@@ -4071,10 +4071,10 @@ window.BENCH = {
     "motion_leg": 2.48,
     "compliance": 4,
     "compliance_notes": [],
-    "score_pairwise": 78.1,
+    "score_pairwise": 77.1,
     "record": [
-     24,
-     6,
+     36,
+     10,
      0
     ],
     "method": "pairwise"
@@ -4182,7 +4182,7 @@ window.BENCH = {
     "seconds": 122.7,
     "finish": "stop",
     "status": "ok",
-    "score": 15.8,
+    "score": 17.4,
     "criteria": {
      "anatomy": 2,
      "craft": 4,
@@ -4236,10 +4236,10 @@ window.BENCH = {
     "motion_leg": 1.37,
     "compliance": 4,
     "compliance_notes": [],
-    "score_pairwise": 15.8,
+    "score_pairwise": 17.4,
     "record": [
-     5,
-     31,
+     7,
+     37,
      0
     ],
     "method": "pairwise"
@@ -4329,7 +4329,151 @@ window.BENCH = {
     "per_dollar": 424,
     "per_correct_cost": 0.002361,
     "index": 4.1,
-    "index_rank": 25
+    "index_rank": 26
+   }
+  },
+  {
+   "id": "nvidia-nemotron-3-5-lightning-30b-a3b",
+   "name": "NVIDIA Nemotron 3.5 Lightning 30B",
+   "lab": "NVIDIA",
+   "icon": "logos/nvidia.svg",
+   "released": "2026-11-28",
+   "price_in": 0.075,
+   "price_out": 0.3,
+   "vision": false,
+   "alpaca": {
+    "out_tokens": 19379,
+    "cost": 0.005827875,
+    "seconds": 81.2,
+    "finish": "stop",
+    "status": "ok",
+    "score": 2.9,
+    "criteria": {
+     "anatomy": 2,
+     "craft": 2,
+     "pace": 4,
+     "smoothness": 4
+    },
+    "by_judge": {
+     "jev+openai-gpt-6-sol": 62.5
+    },
+    "rationale": {
+     "anatomy": "joints 1/4, unclear; level 1.56",
+     "craft": "level 1.67; The curved neck line and muzzle are detached, leg strokes cross the torso, and some leg tips are cut off at the bottom of frames.",
+     "pace": "1.67 cycles/s (confidence 0.61), 3.52% change per frame",
+     "smoothness": "frame change [3.72, 3.26, 3.73], spread 0.13",
+     "proportions": "neck 0.67, head 0.31, leg/depth 0.03 (diagnostic, not scored)"
+    },
+    "verdict": {
+     "jev+openai-gpt-6-sol": "A cream alpaca-like figure with a rounded body, separate head and muzzle, small pointed ear, curved neck line, tail, and thin moving legs stands against a blue background above a brown ground line."
+    },
+    "setting": null,
+    "ratios": {
+     "body_len": 451.5,
+     "neck_len": 300.5,
+     "head_len": 140.6,
+     "leg_len": 5,
+     "neck_body": 0.665,
+     "head_body": 0.311,
+     "leg_depth": 0.025
+    },
+    "smoothness": {
+     "changed": [
+      3.72,
+      3.26,
+      3.73
+     ],
+     "mean": 3.57,
+     "spread": 0.13,
+     "score": 4
+    },
+    "pace": {
+     "cadence": 1.67,
+     "strength": 0.61,
+     "mean_change": 3.52,
+     "score": 4
+    },
+    "judges": 2,
+    "rubric": "v13",
+    "scale": 4,
+    "motion": 2.4,
+    "motion_changed": 3.73,
+    "motion_leg": 8.12,
+    "compliance": 4,
+    "compliance_notes": [],
+    "score_pairwise": 2.9,
+    "record": [
+     0,
+     32,
+     0
+    ],
+    "method": "pairwise"
+   },
+   "design": {
+    "out_tokens": 14255,
+    "cost": 0.004288725,
+    "seconds": 31.9,
+    "finish": "stop",
+    "status": "ok",
+    "score": 68.0,
+    "criteria": {
+     "typography": 6.0,
+     "layout": 5.5,
+     "colour": 7.5,
+     "completeness": 9.0,
+     "originality": 6.0
+    },
+    "by_judge": {
+     "gemini-3-1-pro-preview": 76.0,
+     "openai-gpt-6-sol": 60.0
+    },
+    "notes": {
+     "gemini-3-1-pro-preview": "The hero text overlaps awkwardly with the background shape, but the overall aesthetic fits the brief well with a solid dark mode and neon accents.",
+     "openai-gpt-6-sol": "All seven sections are present, but an oversized sand-coloured graphic obscures the hero headline, while the remaining cards and sections feel fairly conventional."
+    },
+    "judges": 2
+   },
+   "recreate": {
+    "status": "no vision",
+    "error": "This model cannot take image input."
+   },
+   "speed": {
+    "status": "ok",
+    "runs": 3,
+    "tps": 475.5,
+    "tps_min": 329.7,
+    "tps_max": 533.9,
+    "ttft": 14.12,
+    "seconds": 14.7,
+    "out_tokens": 7823
+   },
+   "value": {
+    "out_tokens": 7957,
+    "cost": 0.00241305,
+    "seconds": 31.6,
+    "finish": "stop",
+    "status": "ok",
+    "correct": 12,
+    "total": 12,
+    "per_q": [
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true
+    ],
+    "per_1k": 1.51,
+    "per_dollar": 4973,
+    "per_correct_cost": 0.000201,
+    "index": 14.7,
+    "index_rank": 13
    }
   }
  ],
@@ -4338,8 +4482,8 @@ window.BENCH = {
   "openai-gpt-6-sol"
  ],
  "image_model": "nano-banana-2-1",
- "contestant_spend": 22.22,
+ "contestant_spend": 22.24,
  "questions": 12,
  "judge_note": "Alpaca cards are scored differently from the other tabs: a small vision model records what is in the four frames, and Jev, a decision model, maps those observations onto the 0-4 rubric. Design and recreation cards were scored by Claude Opus 5.5 and GPT-6 Sol before 2026-11-25, and by Gemini 3.1 Pro and GPT-6 Sol after Claude Opus 5.5 became a contestant.",
- "run_note": "The first ten models ran on 2026-11-16; the seventeen added since ran on 2026-11-25."
+ "run_note": "The first ten models ran on 2026-11-16; seventeen more ran on 2026-11-25; NVIDIA Nemotron 3.5 Lightning ran on 2026-11-28."
 };

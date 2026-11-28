@@ -1,0 +1,512 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <title>Dune Line – Overnight Desert Train</title>
+    <style>
+        :root {
+            /* Desert + Neon palette */
+            --bg: #0d0d20;
+            --fg: #f5f0e8;
+            --desert: #e8c48a;
+            --dune: #d28b4e;
+            --neon-cyan: #00ffab;
+            --neon-pink: #ff07f7;
+            --accent-orange: #ff6b35;
+            --card-bg: rgba(17, 17, 33, 0.85);
+            /* typography */
+            --font-base: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            /* spacing */
+            --section-pad: 80px 40px;
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        html { scroll-behavior: smooth; }
+        body {
+            font-family: var(--font-base);
+            background: var(--bg);
+            color: var(--fg);
+            line-height: 1.6;
+        }
+        img, svg { display: block; max-width: 100%; height: auto; }
+
+        /* ---- Navigation ---- */
+        nav {
+            position: fixed;
+            top: 0; left: 0; right: 0;
+            z-index: 300;
+            background: rgba(13, 13, 32, 0.7);
+            backdrop-filter: saturate(180%) blur(8px);
+            height: 72px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 48px;
+            border-bottom: 1px solid rgba(255,255,255,0.08);
+        }
+        .nav-logo {
+            font-size: 1.4rem;
+            font-weight: 900;
+            letter-spacing: 0.25em;
+            background: linear-gradient(135deg, var(--neon-cyan) 0%, var(--neon-pink) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        .nav-links {
+            display: flex;
+            gap: 36px;
+            list-style: none;
+        }
+        .nav-links a {
+            color: var(--fg);
+            text-decoration: none;
+            font-size: 0.92rem;
+            font-weight: 500;
+            letter-spacing: 0.04em;
+            position: relative;
+            transition: color 0.2s;
+        }
+        .nav-links a:hover {
+            color: var(--neon-cyan);
+        }
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -4px; left: 0;
+            width: 0; height: 2px;
+            background: var(--neon-cyan);
+            transition: width 0.3s ease;
+        }
+        .nav-links a:hover::after { width: 100%; }
+
+        /* ---- Hero ---- */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 180px 48px 100px;
+            position: relative;
+        }
+        .hero h1 {
+            font-size: clamp(3rem, 10vw, 7.5rem);
+            font-weight: 900;
+            letter-spacing: 0.02em;
+            margin-bottom: 1.2rem;
+            background: linear-gradient(135deg, var(--fg) 0%, var(--desert) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        .hero p {
+            font-size: 1.15rem;
+            max-width: 620px;
+            margin-bottom: 2.4rem;
+            color: rgba(255,255,255,0.55);
+        }
+        .cta-btn {
+            padding: 14px 32px;
+            background: var(--neon-cyan);
+            color: var(--bg);
+            border: none;
+            border-radius: 8px;
+            font-weight: 600;
+            font-size: 0.95rem;
+            cursor: pointer;
+            transition: background 0.2s;
+            display: inline-block;
+            margin-top: 12px;
+        }
+        .cta-btn:hover { background: var(--neon-pink); }
+
+        /* decorative dune SVG in hero */
+        .dune-decor {
+            position: absolute;
+            bottom: 0; left: 0; width: 100%;
+            pointer-events: none;
+        }
+        .dune-decor svg {
+            width: 100%; height: auto;
+        }
+
+        /* ---- Features (3 highlights) ---- */
+        .features {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: var(--section-pad);
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 24px;
+        }
+        .feature {
+            background: var(--card-bg);
+            border: 1px solid rgba(255,255,255,0.07);
+            border-radius: 18px;
+            padding: 32px 24px;
+            display: flex;
+            align-items: flex-start;
+            gap: 20px;
+            transition: transform 0.2s, border-color 0.2s;
+        }
+        .feature:hover { transform: translateY(-4px); border-color: var(--neon-cyan); }
+        .feature-icon {
+            flex: 0 0 44px; width: 44px; height: 44px;
+            stroke: var(--neon-cyan);
+        }
+        .feature h4 { font-size: 1.15rem; margin-bottom: 4px; }
+        .feature p { font-size: 0.85rem; color: rgba(255,255,255,0.5); }
+
+        /* ---- Timetable ---- */
+        .timetable {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: var(--section-pad);
+        }
+        .timetable h2 {
+            font-size: 1.9rem;
+            margin-bottom: 32px;
+            text-align: center;
+            color: var(--neon-cyan);
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+        th, td {
+            padding: 14px 20px;
+            border-bottom: 1px solid rgba(255,255,255,0.07);
+            font-size: 0.88rem;
+        }
+        th {
+            color: var(--neon-cyan);
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            font-size: 0.75rem;
+        }
+        tr:nth-child(even) { background: var(--card-bg); }
+        tr:hover { background: rgba(0, 255, 170, 0.07); }
+        .timetable .cta-btn { padding: 8px 14px; font-size: 0.82rem; }
+
+        /* ---- Pricing (3 tiers) ---- */
+        .pricing {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: var(--section-pad);
+        }
+        .pricing h2 { font-size: 1.9rem; margin-bottom: 32px; text-align: center; color: var(--neon-cyan); }
+        .tier-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+        }
+        .tier {
+            background: var(--card-bg);
+            border: 1px solid rgba(255,255,255,0.07);
+            border-radius: 20px;
+            padding: 32px 24px;
+            text-align: center;
+            transition: transform 0.2s, border-color 0.2s;
+        }
+        .tier:hover { transform: translateY(-5px); border-color: var(--neon-cyan); }
+        .tier.popular { border-color: var(--neon-cyan); position: relative; }
+        .tier.popular::before {
+            content: 'MOST POPULAR';
+            position: absolute; top: -8px; left: 50%;
+            transform: translateX(-50%);
+            background: var(--neon-cyan);
+            color: var(--bg);
+            font-size: 0.68rem;
+            font-weight: 700;
+            letter-spacing: 0.1em;
+            padding: 2px 8px;
+            border-radius: 4px;
+        }
+        .tier-name {
+            font-size: 1.15rem;
+            font-weight: 600;
+            margin: 16px 0 12px;
+        }
+        .tier-price {
+            font-size: 2.2rem;
+            font-weight: 700;
+            margin-bottom: 4px;
+        }
+        .tier-period { color: rgba(255,255,255,0.35); font-size: 0.82rem; }
+        .tier-features {
+            list-style: none;
+            padding: 0;
+            margin: 20px 0 28px;
+        }
+        .tier-features li {
+            padding: 8px 0;
+            border-top: 1px solid rgba(255,255,255,0.05);
+            border-bottom: 1px solid rgba(255,255,255,0.05);
+            font-size: 0.85rem;
+        }
+        .tier-features li:first-child { border-top: none; }
+        .tier-features li:last-child { border-bottom: none; }
+        .tier .cta-btn { width: 100%; padding: 12px 0; font-size: 0.92rem; }
+
+        /* ---- Testimonial ---- */
+        .testimonial {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: var(--section-pad);
+            position: relative;
+        }
+        .testimonial h2 { font-size: 1.9rem; margin-bottom: 8px; text-align: center; color: var(--neon-cyan); }
+        .testimonial-quote {
+            font-size: 1.25rem;
+            line-height: 1.7;
+            color: rgba(255,255,255,0.75);
+            max-width: 680px;
+            margin: 0 auto 24px;
+            text-align: center;
+        }
+        .testimonial-author {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            flex-wrap: wrap;
+            color: rgba(255,255,255,0.55);
+            font-size: 0.88rem;
+        }
+        .author-avatar {
+            width: 38px; height: 38px;
+            border-radius: 50%;
+            background: var(--desert);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: 0.8rem;
+        }
+        .stars { color: #f9d56a; font-size: 1rem; }
+
+        /* ---- Footer ---- */
+        footer {
+            background: #0a0a14;
+            padding: 60px 48px 24px;
+        }
+        .footer-grid {
+            max-width: 1100px;
+            margin: 0 auto 40px;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 32px;
+        }
+        .footer-brand {
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+        }
+        .footer-brand .logo-text {
+            font-size: 1.3rem;
+            font-weight: 900;
+            letter-spacing: 0.2em;
+            background: linear-gradient(135deg, var(--neon-cyan) 0%, var(--neon-pink) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 8px;
+        }
+        .footer-brand p { font-size: 0.87rem; color: rgba(255,255,255,0.45); margin: 4px 0 0; }
+        .footer-links {
+            list-style: none;
+            padding: 0;
+        }
+        .footer-links li { margin-bottom: 10px; }
+        .footer-links a {
+            color: rgba(255,255,255,0.5);
+            text-decoration: none;
+            font-size: 0.85rem;
+            transition: color 0.2s;
+        }
+        .footer-links a:hover { color: var(--neon-cyan); }
+        .footer-bottom {
+            padding-top: 24px;
+            border-top: 1px solid rgba(255,255,255,0.05);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            color: rgba(255,255,255,0.35);
+            font-size: 0.78rem;
+        }
+
+        /* ---- Responsive kindness at 1280px ---- */
+        @media (min-width: 1200px) {
+            .container { max-width: 1200px; margin: 0 auto; padding: 0 24px; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Navigation -->
+    <nav>
+        <div class="nav-logo">DUNE LINE</div>
+        <ul class="nav-links">
+            <li><a href="#hero">Journey</a></li>
+            <li><a href="#schedule">Schedule</a></li>
+            <li><a href="#pricing">Pricing</a></li>
+            <li><a href="#testimonial">Reviews</a></li>
+        </ul>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="hero" class="hero">
+        <div>
+            <h1>Cross the Dunes<br>to the Neon</h1>
+            <p>Overnight departure · Desert crossing · Arrive in light</p>
+            <button class="cta-btn">Reserve Your Seat</button>
+        </div>
+
+        <!-- Drawn dune silhouette -->
+        <svg class="dune-decor" viewBox="0 0 100 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+                <linearGradient id="duneGrad" x1="0" y1="0" x2="0" y2="100">
+                    <stop offset="0" stop-color="#E8C48A"/>
+                    <stop offset="1" stop-color="#D28B4E"/>
+                </linearGradient>
+            </defs>
+            <path d="M0 100 Q50 50 100 100 L100 0 Z" fill="url(#duneGrad)"/>
+        </svg>
+    </section>
+
+    <!-- Feature Highlights (3) -->
+    <section id="features" class="features">
+        <div class="feature">
+            <svg class="feature-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+            </svg>
+            <div>
+                <h4>Comfortable Suites</h4>
+                <p>Private berths with premium linens, climate control, and ambient lighting for the entire desert crossing.</p>
+            </div>
+        </div>
+
+        <div class="feature">
+            <svg class="feature-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/>
+            </svg>
+            <div>
+                <h4>Neon Arrival</h4>
+                <p>Step into the city as the desert fades. Midnight neon skyline, instant transit, electric energy.</p>
+            </div>
+        </div>
+
+        <div class="feature">
+            <svg class="feature-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><circle cx="12" cy="12" r="3"/>
+            </svg>
+            <div>
+                <h4>Gourmet Dining</h4>
+                <p>Desert-inspired cuisine served in the dining car, with sunset views and star‑lit skies.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Timetable (4 departures) -->
+    <section id="schedule" class="timetable">
+        <h2>Departure Schedule</h2>
+        <table>
+            <thead>
+                <tr>
+                    <th>Departure</th>
+                    <th>Destination</th>
+                    <th>Platform</th>
+                    <th>Book</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr><td>22:00</td><td>Sahara Edge</td><td>A1</td><td><button class="cta-btn">Book</button></td></tr>
+                <tr><td>23:30</td><td>Dune Hollow</td><td>B2</td><td><button class="cta-btn">Book</button></td></tr>
+                <tr><td>01:15</td><td>Bedouin Oasis</td><td>C1</td><td><button class="cta-btn">Book</button></td></tr>
+                <tr><td>04:45</td><td>Neon City</td><td>D3</td><td><button class="cta-btn">Book</button></td></tr>
+            </tbody>
+        </table>
+    </section>
+
+    <!-- Pricing (3 tiers) -->
+    <section id="pricing" class="pricing">
+        <h2>Select Your Journey</h2>
+        <div class="tier-grid">
+            <div class="tier">
+                <div class="tier-name">Economy</div>
+                <div class="tier-price">$89<span class="tier-period">/ night</span></div>
+                <ul class="tier-features">
+                    <li>Standard berth</li>
+                    <li>Basic amenity kit</li>
+                    <li>Desert view lounge access</li>
+                    <li>Digital ticket</li>
+                </ul>
+                <button class="cta-btn">Select</button>
+            </div>
+
+            <div class="tier popular">
+                <div class="tier-name">Premium</div>
+                <div class="tier-price">$149<span class="tier-period">/ night</span></div>
+                <ul class="tier-features">
+                    <li>Lie‑flat berth</li>
+                    <li>Premium amenity kit</li>
+                    <li>Exclusive lounge &amp; meals</li>
+                    <li>Priority boarding</li>
+                    <li>Chromatic ambient lighting</li>
+                </ul>
+                <button class="cta-btn">Select</button>
+            </div>
+
+            <div class="tier">
+                <div class="tier-name">Luxe</div>
+                <div class="tier-price">$299<span class="tier-period">/ night</span></div>
+                <ul class="tier-features">
+                    <li>Suite with private bathroom</li>
+                    <li>Gourmet chef‑curated menu</li>
+                    <li>Personal steward</li>
+                    <li>Access to neon city rooftop</li>
+                    <li>Limited edition keepsake</li>
+                </ul>
+                <button class="cta-btn">Select</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonial -->
+    <section id="testimonial" class="testimonial">
+        <h2>Traveler Stories</h2>
+        <blockquote class="testimonial-quote">
+            "The most serene yet exhilarating journey I've ever taken. The desert silence at dusk, then the neon burst at dawn — pure magic."
+        </blockquote>
+        <div class="testimonial-author">
+            <div class="author-avatar">JM</div>
+            <span>Maya R.</span>
+            <span>• Verified Traveler</span>
+        </div>
+        <div style="text-align: center; margin-top: 12px;">
+            <span class="stars">★★★★★</span>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-grid">
+            <div class="footer-brand">
+                <div class="logo-text">DUNE LINE</div>
+                <p>Overnight desert transit to the neon city.</p>
+            </div>
+            <ul class="footer-links">
+                <li><a href="#schedule">Schedule</a></li>
+                <li><a href="#pricing">Pricing</a></li>
+                <li><a href="#testimonial">Reviews</a></li>
+                <li><a href="#faq">Help</a></li>
+            </ul>
+        </div>
+        <div class="footer-bottom">
+            <span>2025 Dune Line. All rights reserved.</span>
+        </div>
+    </footer>
+
+</body>
+</html>

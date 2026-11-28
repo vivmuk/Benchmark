@@ -36,6 +36,7 @@ MODELS = [
     "muse-wonder",
     "pareto",
     "qwen3-6-27b",
+    "nvidia-nemotron-3-5-lightning-30b-a3b",
 ]
 ICONS = [("qwen", "qwen-color"), ("gemini", "gemini-color"), ("glm", "zai"), ("claude", "claude-color"),
          ("deepseek", "deepseek-color"), ("openai", "openai"), ("kimi", "kimi-color"),
