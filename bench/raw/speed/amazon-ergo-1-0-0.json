@@ -1,0 +1,22 @@
+{
+ "text": "A suspension bridge carries load by converting the weight of its deck and traffic into tension in the main cables, then transferring that tension to towers and anchorages. The ground ultimately supplies the opposing forces. The load does not travel straight down through the roadway; it is gathered, redirected, and spread through the structure. The deck\u2019s own weight acts continuously, while traffic, pedestrians, snow, and wind add changing loads. Stiffening girders or trusses keep the deck from bending and twisting excessively, allowing these loads to be shared among many hangers rather than concentrated at one point.\n\nThe roadway is supported by a floor system, often including stringers and cross beams. These members bend under local wheel loads and deliver their reactions to the stiffening girders or trusses. Suspender cables, or hangers, connect the deck structure to the main cables at regular intervals. Each hanger is placed in tension: the deck pulls down on it, and it pulls down on the main cable with nearly the same force. Because the stiffening system is continuous, a heavy truck also changes forces in neighboring hangers, distributing the disturbance over a considerable length of the bridge.\n\nThe main cables carry these hanger forces primarily by axial tension. Between the towers, each cable adopts a curved shape that changes with the loading; under a uniform deck load it is close to a parabola. At any point, cable tension acts along the cable. Its vertical component supports the hangers and deck, while its horizontal component can be very large, especially where the cable is relatively flat near midspan. The cable therefore need not resist the load mainly by bending. Instead, it funnels force toward the towers and end anchorages, with the deck and towers helping control deformations caused by moving or uneven loads.\n\nAt each tower, the main cable passes over a saddle, which redirects its path and transfers large forces into the tower. When the horizontal pulls from the main span and side span are approximately balanced, their difference is comparatively small, but the downward components from both sides add. The tower consequently carries substantial compression, together with bending from unbalanced cable pulls, wind, temperature effects, and saddle movements. This compression travels down the tower legs into a pier and foundation. A spread footing bears directly on soil or rock, while a caisson or piles may carry the force to deeper, stronger material.\n\nNear the ends of the bridge, the cables descend through side spans to anchorages. There the cable tension pulls inward and generally upward, so the anchorage must be more than a simple vertical support. A gravity anchorage resists through its great weight, bearing pressure, and friction against the ground; other designs use rock anchors or structural frames. In a self-anchored bridge, much of the horizontal thrust instead becomes compression in the deck. Equilibrium is finally completed at the ground: tower foundations push downward, anchorages pull against their restraints, and soil or rock pushes back. Every vehicle load is thus carried by a continuous chain of bending members, tension hangers and cables, compressed towers or deck elements, and foundations.",
+ "reasoning_chars": 254,
+ "usage": {
+  "prompt_tokens": 105,
+  "completion_tokens": 7038,
+  "total_tokens": 7143,
+  "prompt_tokens_details": {
+   "cached_tokens": 0
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 6425,
+   "image_tokens": 0,
+   "audio_tokens": 0
+  }
+ },
+ "finish": "stop",
+ "t_first_delta": 1.2154745180159807,
+ "t_first_content": 16.201751607004553,
+ "t_total": 28.412659156951122,
+ "cost": 0.021219
+}

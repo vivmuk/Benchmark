@@ -1,0 +1,830 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Alpaca — High Meadow Walk</title>
+<style>
+  html, body {
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    overflow: hidden;
+    background: #ccdcd8;
+  }
+  body {
+    display: grid;
+    place-items: center;
+  }
+  svg {
+    display: block;
+    width: 100vw;
+    height: 100vh;
+  }
+  .cloud-one {
+    animation: cloudOne 30s ease-in-out infinite alternate;
+  }
+  .cloud-two {
+    animation: cloudTwo 38s ease-in-out infinite alternate;
+  }
+  .sun-halo {
+    animation: sunBreathe 9s ease-in-out infinite;
+  }
+  .bird-drift {
+    animation: birdDrift 24s ease-in-out infinite alternate;
+  }
+  @keyframes cloudOne {
+    from { transform: translateX(-22px); }
+    to   { transform: translateX(38px); }
+  }
+  @keyframes cloudTwo {
+    from { transform: translateX(25px); }
+    to   { transform: translateX(-35px); }
+  }
+  @keyframes sunBreathe {
+    0%, 100% { opacity: .72; transform: scale(.97); transform-origin: 1025px 146px; }
+    50%      { opacity: .95; transform: scale(1.04); transform-origin: 1025px 146px; }
+  }
+  @keyframes birdDrift {
+    from { transform: translate(-12px, 3px); }
+    to   { transform: translate(28px, -8px); }
+  }
+</style>
+</head>
+<body>
+<svg id="scene" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720"
+     preserveAspectRatio="xMidYMid slice" role="img" aria-labelledby="sceneTitle sceneDesc">
+  <title id="sceneTitle">A fluffy alpaca walking through an Andean meadow</title>
+  <desc id="sceneDesc">At sunrise, a cream-colored alpaca with a long neck, upright ears and four articulated legs walks in a continuous, gentle gait. Clouds drift, grasses sway, and small tufts pass beneath its feet.</desc>
+
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#91b8c3"/>
+      <stop offset=".46" stop-color="#d8d8ca"/>
+      <stop offset=".78" stop-color="#f3cfad"/>
+      <stop offset="1" stop-color="#f8e5c5"/>
+    </linearGradient>
+
+    <radialGradient id="sunGlow">
+      <stop offset="0" stop-color="#fff9dc" stop-opacity=".98"/>
+      <stop offset=".24" stop-color="#ffeec0" stop-opacity=".78"/>
+      <stop offset=".58" stop-color="#ffdda4" stop-opacity=".25"/>
+      <stop offset="1" stop-color="#ffdba4" stop-opacity="0"/>
+    </radialGradient>
+
+    <linearGradient id="farMountain" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#aaa4af"/>
+      <stop offset="1" stop-color="#c6b9b1"/>
+    </linearGradient>
+
+    <linearGradient id="nearMountain" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#778587"/>
+      <stop offset="1" stop-color="#a5aaa0"/>
+    </linearGradient>
+
+    <linearGradient id="farHill" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#879b88"/>
+      <stop offset="1" stop-color="#718a74"/>
+    </linearGradient>
+
+    <linearGradient id="meadow" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#789276"/>
+      <stop offset=".45" stop-color="#617d65"/>
+      <stop offset="1" stop-color="#355a4d"/>
+    </linearGradient>
+
+    <linearGradient id="trail" x1="0" y1="0" x2=".75" y2="1">
+      <stop offset="0" stop-color="#ddcba5" stop-opacity=".72"/>
+      <stop offset=".55" stop-color="#cbb78f" stop-opacity=".8"/>
+      <stop offset="1" stop-color="#b7a47e" stop-opacity=".64"/>
+    </linearGradient>
+
+    <linearGradient id="mist" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#fff7df" stop-opacity="0"/>
+      <stop offset=".55" stop-color="#fff7df" stop-opacity=".2"/>
+      <stop offset="1" stop-color="#fff7df" stop-opacity="0"/>
+    </linearGradient>
+
+    <linearGradient id="fleece" gradientUnits="userSpaceOnUse" x1="0" y1="285" x2="0" y2="470">
+      <stop offset="0" stop-color="#fff9e9"/>
+      <stop offset=".38" stop-color="#f5e7ca"/>
+      <stop offset=".75" stop-color="#e6cda9"/>
+      <stop offset="1" stop-color="#cfa97f"/>
+    </linearGradient>
+
+    <linearGradient id="neckFleece" gradientUnits="userSpaceOnUse" x1="650" y1="150" x2="735" y2="410">
+      <stop offset="0" stop-color="#fff9e9"/>
+      <stop offset=".45" stop-color="#f3e3c4"/>
+      <stop offset="1" stop-color="#d6b58b"/>
+    </linearGradient>
+
+    <linearGradient id="headFleece" gradientUnits="userSpaceOnUse" x1="720" y1="125" x2="790" y2="225">
+      <stop offset="0" stop-color="#fff9e8"/>
+      <stop offset=".6" stop-color="#efddba"/>
+      <stop offset="1" stop-color="#d6b48a"/>
+    </linearGradient>
+
+    <linearGradient id="nearLeg" gradientUnits="userSpaceOnUse" x1="0" y1="405" x2="0" y2="560">
+      <stop offset="0" stop-color="#ead6b5"/>
+      <stop offset=".58" stop-color="#dfc39e"/>
+      <stop offset="1" stop-color="#b79573"/>
+    </linearGradient>
+
+    <linearGradient id="farLeg" gradientUnits="userSpaceOnUse" x1="0" y1="405" x2="0" y2="555">
+      <stop offset="0" stop-color="#c5ad8e"/>
+      <stop offset="1" stop-color="#927c68"/>
+    </linearGradient>
+
+    <linearGradient id="earInner" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#c99586"/>
+      <stop offset="1" stop-color="#e6b9a3"/>
+    </linearGradient>
+
+    <radialGradient id="groundShadow">
+      <stop offset="0" stop-color="#183b32" stop-opacity=".42"/>
+      <stop offset=".5" stop-stop-color="#183b32" stop-color="#183b32" stop-opacity=".23"/>
+      <stop offset="1" stop-color="#183b32" stop-opacity="0"/>
+    </radialGradient>
+
+    <radialGradient id="vignette" cx="50%" cy="44%" r="72%">
+      <stop offset=".58" stop-color="#152c2b" stop-opacity="0"/>
+      <stop offset="1" stop-color="#152c2b" stop-opacity=".28"/>
+    </radialGradient>
+
+    <filter id="bodyShadow" x="-25%" y="-20%" width="155%" height="155%">
+      <feDropShadow dx="0" dy="7" stdDeviation="6" flood-color="#393c30" flood-opacity=".18"/>
+    </filter>
+
+    <filter id="tinyBlur" x="-60%" y="-200%" width="220%" height="500%">
+      <feGaussianBlur stdDeviation="2.5"/>
+    </filter>
+
+    <filter id="cloudSoft" x="-20%" y="-40%" width="140%" height="180%">
+      <feGaussianBlur stdDeviation=".7"/>
+    </filter>
+  </defs>
+
+  <!-- Dawn sky -->
+  <rect width="1280" height="720" fill="url(#sky)"/>
+
+  <g>
+    <circle class="sun-halo" cx="1025" cy="146" r="137" fill="url(#sunGlow)"/>
+    <circle cx="1025" cy="146" r="37" fill="#fff5d5" opacity=".9"/>
+    <circle cx="1015" cy="135" r="24" fill="#fffbed" opacity=".48"/>
+  </g>
+
+  <!-- Slow, quiet clouds -->
+  <g transform="translate(133 116)">
+    <g class="cloud-one" fill="#fffaf0" opacity=".3" filter="url(#cloudSoft)">
+      <ellipse cx="75" cy="28" rx="88" ry="17"/>
+      <ellipse cx="46" cy="20" rx="40" ry="20"/>
+      <ellipse cx="102" cy="16" rx="48" ry="24"/>
+      <ellipse cx="143" cy="29" rx="55" ry="13"/>
+    </g>
+  </g>
+  <g transform="translate(845 73) scale(.72)">
+    <g class="cloud-two" fill="#fffaf0" opacity=".25" filter="url(#cloudSoft)">
+      <ellipse cx="75" cy="28" rx="102" ry="16"/>
+      <ellipse cx="44" cy="20" rx="43" ry="20"/>
+      <ellipse cx="107" cy="14" rx="52" ry="25"/>
+      <ellipse cx="157" cy="29" rx="54" ry="12"/>
+    </g>
+  </g>
+
+  <g class="bird-drift" fill="none" stroke="#536c6d" stroke-width="2" stroke-linecap="round" opacity=".48">
+    <path d="M917 241 q8-8 16 0 q8-8 16 0"/>
+    <path d="M962 267 q6-6 12 0 q6-6 12 0"/>
+  </g>
+
+  <!-- Layered mountain ranges -->
+  <path d="M0 405 V342 L112 275 L178 309 L318 172 L405 268 L453 237 L602 375
+           L714 258 L843 369 L964 245 L1110 355 L1210 280 L1280 330 V472 Z"
+        fill="url(#farMountain)" opacity=".72"/>
+
+  <g fill="#f5eee4" opacity=".7">
+    <path d="M318 172 L272 224 L302 215 L319 232 L338 211 L363 224 Z"/>
+    <path d="M714 258 L678 297 L705 287 L719 303 L735 284 L753 297 Z"/>
+    <path d="M964 245 L925 289 L954 278 L968 295 L984 275 L1005 290 Z"/>
+  </g>
+
+  <path d="M0 438 V391 L145 318 L238 376 L372 286 L531 411 L681 329
+           L817 414 L985 313 L1115 385 L1280 318 V487 Z"
+        fill="url(#nearMountain)" opacity=".76"/>
+
+  <g fill="#e9e5dc" opacity=".42">
+    <path d="M372 286 L337 326 L365 316 L379 331 L393 313 L411 326 Z"/>
+    <path d="M985 313 L947 352 L976 342 L990 357 L1005 339 L1025 353 Z"/>
+  </g>
+
+  <path d="M0 438 C152 398 257 422 385 443 C526 466 631 414 785 422
+           C951 431 1062 471 1280 414 V541 H0 Z"
+        fill="url(#farHill)"/>
+
+  <path d="M0 473 C170 433 310 467 448 477 C611 489 706 447 876 456
+           C1044 465 1139 441 1280 462 V568 H0 Z"
+        fill="#66816a" opacity=".9"/>
+
+  <rect x="0" y="365" width="1280" height="150" fill="url(#mist)"/>
+
+  <!-- Meadow and winding trail -->
+  <path d="M0 492 C226 461 377 498 566 489 C782 478 975 452 1280 484 V720 H0 Z"
+        fill="url(#meadow)"/>
+
+  <path d="M754 458
+           C719 489 766 511 737 538
+           C704 569 571 566 455 592
+           C351 615 283 658 214 720
+           H844
+           C778 643 800 603 846 556
+           C888 514 810 491 780 458 Z"
+        fill="url(#trail)"/>
+
+  <path d="M766 470 C749 498 783 517 763 542" fill="none" stroke="#f4e6c5" stroke-width="4" opacity=".25"/>
+  <path d="M293 672 C406 615 573 610 701 575" fill="none" stroke="#8f875f" stroke-width="3" opacity=".18"/>
+
+  <g id="meadowTufts"/>
+  <g id="passingDetails"/>
+
+  <!-- A few quiet stones and meadow flowers -->
+  <g opacity=".8">
+    <ellipse cx="950" cy="581" rx="25" ry="9" fill="#536d59" opacity=".35"/>
+    <path d="M928 579 Q944 561 968 575 Q972 584 950 587 Q935 588 928 579Z" fill="#9ca18a"/>
+    <path d="M936 576 Q949 568 962 575" fill="none" stroke="#c3c2aa" stroke-width="2" opacity=".5"/>
+
+    <g transform="translate(264 548)">
+      <path d="M0 17 Q2 4 0-10 M0 7 Q-9-1-12-8 M1 4 Q11-3 13-11" fill="none" stroke="#355e49" stroke-width="2"/>
+      <circle cx="0" cy="-11" r="3.5" fill="#f3d6a0"/>
+      <circle cx="-12" cy="-9" r="3" fill="#d9a58c"/>
+      <circle cx="13" cy="-12" r="3" fill="#e8c98e"/>
+    </g>
+    <g transform="translate(1070 529) scale(.8)">
+      <path d="M0 17 Q-1 3 1-11 M0 6 Q-10-1-12-9 M1 5 Q10-3 14-9" fill="none" stroke="#416a52" stroke-width="2"/>
+      <circle cx="1" cy="-12" r="3.5" fill="#f1d5a2"/>
+      <circle cx="-12" cy="-10" r="3" fill="#d6a18b"/>
+      <circle cx="14" cy="-10" r="3" fill="#e5c78f"/>
+    </g>
+  </g>
+
+  <!-- Alpaca's contact shadow -->
+  <ellipse id="groundShadow" cx="579" cy="562" rx="202" ry="29" fill="url(#groundShadow)"/>
+
+  <!-- The legs are articulated here by JavaScript. Both pairs remain behind the fleece. -->
+  <g id="farLegs"/>
+  <g id="nearLegs"/>
+
+  <!-- Alpaca body, neck and head -->
+  <g id="alpacaBody" filter="url(#bodyShadow)">
+    <!-- Tail -->
+    <g id="tail">
+      <path d="M437 342
+               C415 326 391 329 386 344
+               C367 343 359 360 372 372
+               C365 388 383 399 399 390
+               C413 397 430 383 438 367 Z"
+            fill="url(#fleece)"/>
+      <circle cx="390" cy="345" r="20" fill="url(#fleece)"/>
+      <circle cx="376" cy="363" r="19" fill="url(#fleece)"/>
+      <circle cx="390" cy="381" r="19" fill="url(#fleece)"/>
+      <path d="M379 350 q12-9 22 2 M380 374 q12-9 23 0" fill="none"
+            stroke="#bc9874" stroke-width="2.4" stroke-linecap="round" opacity=".35"/>
+    </g>
+
+    <!-- Main cloud-like fleece silhouette -->
+    <path d="M414 369
+             C417 327 459 302 514 296
+             C574 289 638 306 667 339
+             C696 372 687 416 647 439
+             C607 462 539 459 484 444
+             C435 431 405 405 414 369 Z"
+          fill="url(#fleece)"/>
+
+    <g fill="url(#fleece)">
+      <circle cx="432" cy="348" r="31"/>
+      <circle cx="448" cy="323" r="29"/>
+      <circle cx="478" cy="307" r="30"/>
+      <circle cx="512" cy="300" r="28"/>
+      <circle cx="548" cy="298" r="29"/>
+      <circle cx="584" cy="303" r="29"/>
+      <circle cx="617" cy="313" r="30"/>
+      <circle cx="645" cy="329" r="30"/>
+      <circle cx="664" cy="354" r="29"/>
+      <circle cx="670" cy="382" r="28"/>
+      <circle cx="659" cy="409" r="29"/>
+      <circle cx="635" cy="430" r="28"/>
+      <circle cx="606" cy="441" r="27"/>
+      <circle cx="572" cy="445" r="26"/>
+      <circle cx="538" cy="443" r="27"/>
+      <circle cx="504" cy="446" r="26"/>
+      <circle cx="472" cy="437" r="27"/>
+      <circle cx="445" cy="420" r="27"/>
+      <circle cx="425" cy="394" r="28"/>
+      <circle cx="417" cy="370" r="26"/>
+    </g>
+
+    <!-- Soft body modelling -->
+    <path d="M424 392 C456 430 535 449 607 431 C645 422 668 404 673 379
+             C664 429 608 461 545 454 C486 448 441 427 424 392Z"
+          fill="#a87f5e" opacity=".09"/>
+    <path d="M447 323 C487 292 570 294 618 315" fill="none"
+          stroke="#fffdf3" stroke-width="7" stroke-linecap="round" opacity=".3"/>
+
+    <!-- Fleece curls -->
+    <g fill="none" stroke="#b89773" stroke-width="2.5" stroke-linecap="round" opacity=".34">
+      <path d="M443 348 q11-16 25-2 q-10 13-24 5"/>
+      <path d="M477 324 q13-15 27 0 q-12 12-26 4"/>
+      <path d="M519 316 q12-14 26-1 q-10 13-25 5"/>
+      <path d="M561 321 q13-13 26 1 q-12 11-25 2"/>
+      <path d="M604 334 q12-12 24 1 q-11 12-24 3"/>
+      <path d="M454 382 q11-15 25-2 q-9 14-25 6"/>
+      <path d="M497 363 q13-14 27 0 q-12 12-27 3"/>
+      <path d="M543 355 q13-13 27 1 q-12 11-27 2"/>
+      <path d="M588 372 q12-13 25 0 q-11 12-25 3"/>
+      <path d="M625 395 q10-12 22-1 q-9 12-22 4"/>
+      <path d="M477 414 q12-12 24 0 q-11 11-24 3"/>
+      <path d="M525 420 q12-12 24 0 q-11 11-24 3"/>
+      <path d="M572 419 q11-12 23-1 q-10 12-23 4"/>
+    </g>
+    <g fill="none" stroke="#fff9e9" stroke-width="2" stroke-linecap="round" opacity=".4">
+      <path d="M434 337 q8-10 17-10"/>
+      <path d="M488 302 q9-8 18-5"/>
+      <path d="M563 303 q9-6 18-1"/>
+      <path d="M636 331 q8-6 15-1"/>
+    </g>
+
+    <!-- Long, fluffy neck -->
+    <path d="M641 385
+             C654 351 659 318 657 283
+             C655 248 660 215 673 184
+             C683 161 702 151 724 155
+             L756 199
+             C739 198 729 207 728 226
+             C726 259 731 294 731 329
+             C732 363 720 393 695 410
+             C678 421 656 413 641 385 Z"
+          fill="url(#neckFleece)"/>
+
+    <g fill="url(#neckFleece)">
+      <circle cx="657" cy="350" r="21"/>
+      <circle cx="657" cy="317" r="19"/>
+      <circle cx="661" cy="283" r="18"/>
+      <circle cx="666" cy="249" r="18"/>
+      <circle cx="674" cy="217" r="17"/>
+      <circle cx="690" cy="188" r="18"/>
+      <circle cx="726" cy="352" r="20"/>
+      <circle cx="730" cy="321" r="18"/>
+      <circle cx="728" cy="289" r="17"/>
+      <circle cx="726" cy="257" r="16"/>
+      <circle cx="678" cy="386" r="23"/>
+      <circle cx="660" cy="382" r="20"/>
+    </g>
+
+    <path d="M714 204 C705 248 713 284 712 324 C711 361 701 387 681 405
+             C713 405 729 374 729 337 C730 296 724 252 728 218 Z"
+          fill="#a77e5d" opacity=".08"/>
+    <path d="M675 191 C664 224 663 256 664 289" fill="none"
+          stroke="#fffbed" stroke-width="5" stroke-linecap="round" opacity=".43"/>
+
+    <g fill="none" stroke="#b79571" stroke-width="2.2" stroke-linecap="round" opacity=".34">
+      <path d="M675 227 q10-12 21-1 q-9 11-21 4"/>
+      <path d="M672 260 q10-12 21-1 q-9 11-21 4"/>
+      <path d="M675 295 q10-12 21-1 q-9 11-21 4"/>
+      <path d="M679 330 q10-11 21 0 q-10 10-21 2"/>
+      <path d="M675 365 q10-11 21 0 q-10 10-21 2"/>
+      <path d="M697 239 q8-9 17 0"/>
+      <path d="M701 278 q8-9 17 0"/>
+      <path d="M702 319 q8-9 17 0"/>
+      <path d="M695 357 q8-9 17 0"/>
+    </g>
+
+    <!-- Small head with upright ears -->
+    <g id="head">
+      <!-- Rear ear -->
+      <g>
+        <path d="M713 146
+                 C700 132 695 109 701 91
+                 C705 80 713 76 720 82
+                 C732 94 734 119 728 140 Z"
+              fill="#ddc39f"/>
+        <path d="M711 128 C705 115 705 99 710 90
+                 C715 96 720 111 720 126 Z"
+              fill="url(#earInner)" opacity=".78"/>
+      </g>
+
+      <!-- Front ear -->
+      <g id="frontEar">
+        <path d="M745 140
+                 C737 119 737 94 746 80
+                 C751 71 760 72 764 81
+                 C773 99 770 123 761 141 Z"
+              fill="url(#headFleece)"/>
+        <path d="M750 122 C746 107 748 92 753 84
+                 C759 94 760 111 756 124 Z"
+              fill="url(#earInner)" opacity=".82"/>
+        <path d="M747 84 Q753 75 760 83" fill="none" stroke="#fff9e8" stroke-width="3" stroke-linecap="round" opacity=".6"/>
+      </g>
+
+      <!-- Skull, cheeks and muzzle -->
+      <path d="M704 164
+               C704 143 719 131 741 132
+               C761 132 775 146 776 163
+               C790 165 807 174 814 186
+               C822 199 814 210 799 211
+               L774 209
+               C765 223 746 226 731 215
+               C716 204 704 186 704 164 Z"
+            fill="url(#headFleece)"/>
+
+      <circle cx="714" cy="172" r="16" fill="url(#headFleece)"/>
+      <circle cx="724" cy="194" r="14" fill="url(#headFleece)"/>
+      <circle cx="743" cy="207" r="13" fill="url(#headFleece)"/>
+      <circle cx="723" cy="145" r="16" fill="url(#headFleece)"/>
+      <circle cx="742" cy="137" r="16" fill="url(#headFleece)"/>
+
+      <!-- Forelock -->
+      <path d="M716 143
+               C714 129 727 123 736 132
+               C741 119 756 124 755 136
+               C765 132 772 141 767 150
+               C753 143 744 145 735 151
+               C727 145 721 144 716 143 Z"
+            fill="#f7e8ca"/>
+      <path d="M724 139 q7-10 13 0 M741 137 q7-9 13 1" fill="none"
+            stroke="#c3a17b" stroke-width="2" stroke-linecap="round" opacity=".4"/>
+
+      <!-- Muzzle -->
+      <path d="M773 170
+               C790 167 807 175 814 186
+               C821 198 814 208 800 210
+               L777 205
+               C770 193 769 181 773 170 Z"
+            fill="#f6e6c8"/>
+      <path d="M785 199 Q800 205 813 199" fill="none"
+            stroke="#b58f70" stroke-width="2" stroke-linecap="round" opacity=".6"/>
+
+      <!-- Nose -->
+      <path d="M807 179
+               C816 179 822 185 819 192
+               C817 197 810 199 804 195
+               L802 185 Z"
+            fill="#45413e"/>
+      <ellipse cx="813" cy="185" rx="3.2" ry="2.3" fill="#171a19" opacity=".8"/>
+      <path d="M812 181 q4 1 5 4" fill="none" stroke="#8c8074" stroke-width="1.3" stroke-linecap="round"/>
+
+      <!-- Eye and expression -->
+      <path d="M744 158 Q756 149 768 158 Q757 154 744 158Z" fill="#b68f6d" opacity=".28"/>
+      <ellipse cx="757" cy="164" rx="6.2" ry="7" fill="#302d2b"/>
+      <ellipse cx="758" cy="165" rx="3.8" ry="4.5" fill="#151817"/>
+      <circle cx="760" cy="161" r="2" fill="#fffdf3"/>
+      <circle cx="754" cy="167" r=".9" fill="#d7c6a9" opacity=".8"/>
+      <path d="M748 155 Q757 149 766 154" fill="none" stroke="#665044" stroke-width="2.6" stroke-linecap="round"/>
+      <path d="M765 153 l3-3 M767 156 l4-2" fill="none" stroke="#665044" stroke-width="1.4" stroke-linecap="round"/>
+      <path d="M774 180 q5 2 8-1" fill="none" stroke="#7a5846" stroke-width="1.8" stroke-linecap="round"/>
+
+      <!-- Sunlit rim -->
+      <path d="M710 149 C718 134 735 130 748 133" fill="none"
+            stroke="#fffdf1" stroke-width="3.5" stroke-linecap="round" opacity=".58"/>
+      <path d="M778 211 q8-4 13-13" fill="none" stroke="#fff4d9" stroke-width="2.5" stroke-linecap="round" opacity=".42"/>
+    </g>
+  </g>
+
+  <!-- Foreground framing grasses -->
+  <g id="foregroundLeft" fill="none" stroke-linecap="round">
+    <path d="M48 720 Q44 652 72 588 M70 720 Q82 637 128 592 M98 720 Q102 658 151 620
+             M24 720 Q19 672 8 633 M125 720 Q143 667 183 646"
+          stroke="#214b40" stroke-width="8"/>
+    <path d="M54 681 Q26 649 15 623 M75 660 Q102 629 108 601 M104 681 Q132 653 144 628
+             M42 646 Q61 624 67 601 M136 686 Q161 671 176 653"
+          stroke="#2e6250" stroke-width="6"/>
+    <path d="M72 588 q-19-21-27-6 q10 16 27 6 M128 592 q5-24 22-22 q4 20-22 22
+             M151 620 q-17-15-25-3 q13 14 25 3 M8 633 q-10-20-21-14 q10 16 21 14"
+          fill="#2e6250" stroke="none"/>
+    <path d="M183 646 q10-22 26-15 q-3 21-26 15" fill="#214b40" stroke="none"/>
+    <path d="M52 720 Q89 656 82 607 M111 720 Q124 674 119 641"
+          stroke="#87916a" stroke-width="3" opacity=".65"/>
+  </g>
+
+  <g id="foregroundRight" fill="none" stroke-linecap="round">
+    <path d="M1234 720 Q1228 647 1194 590 M1208 720 Q1195 647 1154 614 M1261 720 Q1259 656 1275 609
+             M1181 720 Q1170 670 1135 643 M1274 720 Q1264 676 1239 650"
+          stroke="#1d453b" stroke-width="9"/>
+    <path d="M1228 672 Q1253 643 1263 615 M1202 660 Q1177 632 1168 605 M1185 691 Q1159 668 1145 645
+             M1256 665 Q1236 636 1236 611"
+          stroke="#2b5b49" stroke-width="6"/>
+    <path d="M1194 590 q-7-25 10-30 q13 19-10 30 M1154 614 q-21-13-29 2 q20 12 29-2
+             M1275 609 q14-20 28-10 q-10 22-28 10 M1135 643 q-20-11-28 3 q19 12 28-3"
+          fill="#2b5b49" stroke="none"/>
+    <path d="M1239 650 q-9-24 7-31 q12 20-7 31" fill="#1d453b" stroke="none"/>
+    <path d="M1230 720 Q1209 663 1213 621 M1176 720 Q1189 678 188 651"
+          stroke="#7f8d64" stroke-width="3" opacity=".55"/>
+  </g>
+
+  <!-- A few soft seed motes catching the light -->
+  <g fill="#fff5d6">
+    <circle cx="328" cy="270" r="2.1" opacity=".42"/>
+    <circle cx="883" cy="333" r="1.8" opacity=".48"/>
+    <circle cx="1092" cy="426" r="2.2" opacity=".34"/>
+    <circle cx="210" cy="412" r="1.6" opacity=".35"/>
+    <circle cx="819" cy="208" r="1.5" opacity=".5"/>
+  </g>
+
+  <rect width="1280" height="720" fill="url(#vignette)" pointer-events="none"/>
+</svg>
+
+<script>
+(() => {
+  "use strict";
+
+  const NS = "http://www.w3.org/2000/svg";
+  const byId = id => document.getElementById(id);
+
+  function make(name, attrs, parent) {
+    const node = document.createElementNS(NS, name);
+    for (const key in attrs) node.setAttribute(key, attrs[key]);
+    if (parent) parent.appendChild(node);
+    return node;
+  }
+
+  // Deterministic randomness keeps the composition consistent on every load.
+  let seed = 73421;
+  function random() {
+    seed = (seed * 16807) % 2147483647;
+    return (seed - 1) / 2147483646;
+  }
+
+  // Fine meadow grasses, with atmospheric perspective.
+  const meadow = byId("meadowTufts");
+  for (let i = 0; i < 105; i++) {
+    const x = random() * 1280;
+    const y = 480 + random() * 225;
+    const depth = (y - 480) / 225;
+    const s = .35 + depth * .9;
+    const g = make("g", {
+      transform: `translate(${x.toFixed(1)} ${y.toFixed(1)}) scale(${s.toFixed(2)})`,
+      opacity: (.16 + depth * .28).toFixed(2)
+    }, meadow);
+
+    const color = random() > .45 ? "#294f40" : "#b0a673";
+    make("path", {
+      d: "M0 0 Q-2-12-9-20 M0 0 Q3-16 1-28 M1 0 Q10-11 16-15",
+      fill: "none",
+      stroke: color,
+      "stroke-width": 2,
+      "stroke-linecap": "round"
+    }, g);
+
+    if (i % 17 === 0) {
+      make("circle", { cx: 1, cy: -29, r: 3, fill: "#e6cc94", stroke: "none" }, g);
+    }
+  }
+
+  // Small ground details travel left at different rates, reinforcing the walk.
+  const passingLayer = byId("passingDetails");
+  const passers = [];
+  for (let i = 0; i < 17; i++) {
+    const y = 498 + random() * 177;
+    const depth = (y - 498) / 177;
+    const scale = .4 + depth * .75;
+    const g = make("g", { opacity: .2 + depth * .32 }, passingLayer);
+
+    if (random() > .76) {
+      make("ellipse", {
+        cx: 0, cy: 0, rx: 8, ry: 3.5,
+        fill: "#a59b78"
+      }, g);
+    } else {
+      make("path", {
+        d: "M0 0 Q-2-12-10-19 M0 0 Q2-18 0-29 M1 0 Q10-13 17-17",
+        fill: "none",
+        stroke: random() > .5 ? "#365c47" : "#b2a16e",
+        "stroke-width": 2.2,
+        "stroke-linecap": "round"
+      }, g);
+    }
+
+    passers.push({
+      node: g,
+      x: random() * 1280,
+      y,
+      scale,
+      speed: 22 + depth * 38
+    });
+  }
+
+  // Four independently phased legs: near hind, near fore, far hind, far fore.
+  const legSpecs = [
+    { layer: "far",  hind: true,  hipX: 474, hipY: 417, ground: 549, stride: 72, phase: .50 },
+    { layer: "far",  hind: false, hipX: 638, hipY: 415, ground: 549, stride: 72, phase: .75 },
+    { layer: "near", hind: true,  hipX: 510, hipY: 421, ground: 556, stride: 80, phase: .00 },
+    { layer: "near", hind: false, hipX: 670, hipY: 417, ground: 556, stride: 80, phase: .25 }
+  ];
+
+  const legs = legSpecs.map(spec => {
+    const parent = byId(spec.layer === "far" ? "farLegs" : "nearLegs");
+    const g = make("g", {}, parent);
+    const far = spec.layer === "far";
+
+    const shadow = make("ellipse", {
+      cx: spec.hipX,
+      cy: spec.ground + 4,
+      rx: 19,
+      ry: 5,
+      fill: "#183b32",
+      opacity: ".13",
+      filter: "url(#tinyBlur)"
+    }, g);
+
+    const upper = make("path", {
+      fill: "none",
+      stroke: far ? "url(#farLeg)" : "url(#nearLeg)",
+      "stroke-width": spec.hind ? (far ? 19 : 23) : (far ? 17 : 20),
+      "stroke-linecap": "round",
+      "stroke-linejoin": "round"
+    }, g);
+
+    const lower = make("path", {
+      fill: "none",
+      stroke: far ? "url(#farLeg)" : "url(#nearLeg)",
+      "stroke-width": far ? 9 : 11,
+      "stroke-linecap": "round",
+      "stroke-linejoin": "round"
+    }, g);
+
+    const knee = make("circle", {
+      r: far ? 4.5 : 5.3,
+      fill: far ? "#a18970" : "#c6a783"
+    }, g);
+
+    const foot = make("g", {}, g);
+    make("path", {
+      d: "M-8-7 L4-7 Q9-6 10-3 L13-1 Q14 2 9 2 L-8 2 Q-12 0-10-3 Z",
+      fill: far ? "#62574c" : "#504840"
+    }, foot);
+    make("path", {
+      d: "M4-6 L10-3 L13-1 L12 1 L5 1 Z",
+      fill: far ? "#403d39" : "#353733",
+      opacity: ".8"
+    }, foot);
+    make("path", {
+      d: "M7-5 L7 0",
+      stroke: "#908071",
+      "stroke-width": ".8",
+      opacity: ".55"
+    }, foot);
+
+    return { ...spec, far, nodes: { g, shadow, upper, lower, knee, foot } };
+  });
+
+  function frontKnee(hx, hy, fx, fy) {
+    // Two-bone solve keeps the front leg lengths visually consistent.
+    const upperLength = 76;
+    const lowerLength = 80;
+    const dx = fx - hx;
+    const dy = fy - hy;
+    const rawDistance = Math.max(.001, Math.hypot(dx, dy));
+    const distance = Math.min(rawDistance, upperLength + lowerLength - .01);
+    const ux = dx / rawDistance;
+    const uy = dy / rawDistance;
+    const along = (upperLength * upperLength - lowerLength * lowerLength + distance * distance) / (2 * distance);
+    const height = Math.sqrt(Math.max(0, upperLength * upperLength - along * along));
+    const mx = hx + ux * along;
+    const my = hy + uy * along;
+
+    return {
+      x: mx - uy * height,
+      y: my + ux * height
+    };
+  }
+
+  function updateLeg(leg, time, bodyBob, bodySway) {
+    const cycle = (time * .58 + leg.phase) % 1;
+    const stanceEnd = .62;
+    const stride = leg.stride;
+    let footX;
+    let footY;
+    let lift = 0;
+    let swing = 0;
+
+    if (cycle < stanceEnd) {
+      // Planted foot: travels backward at constant speed relative to the body.
+      const q = cycle / stanceEnd;
+      footX = stride * (.5 - q);
+      footY = leg.ground;
+    } else {
+      // Swing foot: smooth return, with a soft lift and gentle acceleration.
+      swing = (cycle - stanceEnd) / (1 - stanceEnd);
+      const smooth = swing * swing * (3 - 2 * swing);
+      lift = Math.sin(swing * Math.PI);
+      footX = stride * (-.5 + smooth);
+      footY = leg.ground - lift * (leg.hind ? 29 : 25);
+    }
+
+    const hx = leg.hipX + bodySway;
+    const hy = leg.hipY + bodyBob;
+    const fx = hx + footX;
+    const fy = footY;
+    const footAngle = -13 * lift;
+    const n = leg.nodes;
+
+    if (leg.hind) {
+      // Alpaca hind legs have a forward stifle and a distinct rear hock.
+      const stifleX = hx + 20 + footX * .18;
+      const stifleY = hy + 47 - lift * 4;
+      const hockX = hx - 7 + footX * .28;
+      const hockY = hy + 87 - lift * 15;
+
+      n.upper.setAttribute("d",
+        `M${hx.toFixed(2)} ${hy.toFixed(2)}
+         Q${(hx + 12).toFixed(2)} ${(hy + 23).toFixed(2)} ${stifleX.toFixed(2)} ${stifleY.toFixed(2)}
+         L${hockX.toFixed(2)} ${hockY.toFixed(2)}`
+      );
+      n.lower.setAttribute("d",
+        `M${hockX.toFixed(2)} ${hockY.toFixed(2)} L${fx.toFixed(2)} ${(fy - 5).toFixed(2)}`
+      );
+      n.knee.setAttribute("cx", hockX.toFixed(2));
+      n.knee.setAttribute("cy", hockY.toFixed(2));
+    } else {
+      const knee = frontKnee(hx, hy, fx, fy - 4);
+      n.upper.setAttribute("d",
+        `M${hx.toFixed(2)} ${hy.toFixed(2)} L${knee.x.toFixed(2)} ${knee.y.toFixed(2)}`
+      );
+      n.lower.setAttribute("d",
+        `M${knee.x.toFixed(2)} ${knee.y.toFixed(2)} L${fx.toFixed(2)} ${(fy - 5).toFixed(2)}`
+      );
+      n.knee.setAttribute("cx", knee.x.toFixed(2));
+      n.knee.setAttribute("cy", knee.y.toFixed(2));
+    }
+
+    n.foot.setAttribute("transform",
+      `translate(${fx.toFixed(2)} ${fy.toFixed(2)}) rotate(${footAngle.toFixed(2)})`
+    );
+
+    n.shadow.setAttribute("cx", fx.toFixed(2));
+    n.shadow.setAttribute("rx", (20 - lift * 6).toFixed(2));
+    n.shadow.setAttribute("opacity", (.14 - lift * .075).toFixed(3));
+  }
+
+  const alpacaBody = byId("alpacaBody");
+  const head = byId("head");
+  const tail = byId("tail");
+  const frontEar = byId("frontEar");
+  const groundShadow = byId("groundShadow");
+  const foregroundLeft = byId("foregroundLeft");
+  const foregroundRight = byId("foregroundRight");
+
+  const start = performance.now();
+
+  function animate(now) {
+    const time = (now - start) / 1000;
+    const gait = time * .58;
+    const angle = gait * Math.PI * 2;
+
+    // Two gentle vertical impulses per stride, with a little lateral weight shift.
+    const bodyBob = 2.1 * Math.cos(angle * 2) + .65 * Math.sin(angle);
+    const bodySway = 2.4 * Math.sin(angle);
+    const bodyRock = .62 * Math.sin(angle + .35);
+
+    alpacaBody.setAttribute("transform",
+      `translate(${bodySway.toFixed(3)} ${bodyBob.toFixed(3)})
+       rotate(${bodyRock.toFixed(3)} 560 390)`
+    );
+
+    head.setAttribute("transform",
+      `rotate(${(.9 * Math.sin(angle + .7) - bodyRock * .25).toFixed(3)} 713 191)`
+    );
+
+    tail.setAttribute("transform",
+      `rotate(${(4.5 * Math.sin(angle - .8) + 1.4 * Math.sin(angle * 2)).toFixed(3)} 426 356)`
+    );
+
+    frontEar.setAttribute("transform",
+      `rotate(${(2.8 * Math.sin(angle * .5 + .4)).toFixed(3)} 752 139)`
+    );
+
+    for (const leg of legs) updateLeg(leg, time, bodyBob, bodySway);
+
+    groundShadow.setAttribute("rx", (202 - bodyBob * 1.4).toFixed(2));
+    groundShadow.setAttribute("opacity", (.94 - bodyBob * .018).toFixed(3));
+
+    for (const p of passers) {
+      const span = 1560;
+      const x = ((p.x - time * p.speed + 140) % span + span) % span - 140;
+      p.node.setAttribute("transform",
+        `translate(${x.toFixed(2)} ${p.y.toFixed(2)}) scale(${p.scale.toFixed(3)})`
+      );
+    }
+
+    foregroundLeft.setAttribute("transform",
+      `rotate(${(1.5 * Math.sin(time * .72)).toFixed(3)} 85 720)`
+    );
+    foregroundRight.setAttribute("transform",
+      `rotate(${(1.35 * Math.sin(time * .64 + 1.7)).toFixed(3)} 1210 720)`
+    );
+
+    requestAnimationFrame(animate);
+  }
+
+  requestAnimationFrame(animate);
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,106 @@
+{
+ "rubric": "v13",
+ "median": {
+  "anatomy": 4,
+  "craft": 4,
+  "pace": 4,
+  "smoothness": 2
+ },
+ "rationale": {
+  "anatomy": "joints 4/4, under belly; level 3.56",
+  "craft": "level 3.75; No clear shadow is visible directly beneath the hooves.",
+  "pace": "1.67 cycles/s (confidence 0.56), 1.97% change per frame",
+  "smoothness": "frame change [2.2, 1.28, 2.06], spread 0.49",
+  "proportions": "neck 1.25, head 0.51, leg/depth 1.09 (diagnostic, not scored)"
+ },
+ "judges_used": 2,
+ "captioner": "openai-gpt-6-sol",
+ "observations": {
+  "description": "A cream-colored alpaca with a fluffy tail and upright ears faces right as its legs change position against a grassy mountain scene.",
+  "parts": {
+   "legs_visible": 4,
+   "legs_with_visible_joint": 4,
+   "leg_attachment": "under_belly",
+   "ears": "upright_banana",
+   "tail_visible": true,
+   "detached_parts": false,
+   "notes": "Round joints are visible on the legs."
+  },
+  "points": {
+   "chest": [
+    527,
+    559
+   ],
+   "rump": [
+    314,
+    543
+   ],
+   "neck_base": [
+    515,
+    405
+   ],
+   "poll": [
+    569,
+    181
+   ],
+   "muzzle": [
+    633,
+    259
+   ],
+   "belly": [
+    415,
+    650
+   ],
+   "ground": [
+    372,
+    769
+   ]
+  },
+  "gait": {
+   "feet_planted": false,
+   "sliding_or_popping": true,
+   "legs_change_between_frames": true,
+   "notes": "The legs swing and bend while the body stays nearly in place; hoof positions shift between frames."
+  },
+  "craft": {
+   "seams_or_stray_shapes": false,
+   "inconsistent_light": false,
+   "clipped_elements": false,
+   "contact_shadow": false,
+   "notes": "No clear shadow is visible directly beneath the hooves."
+  }
+ },
+ "ratios": {
+  "body_len": 213.6,
+  "neck_len": 250.0,
+  "head_len": 101.2,
+  "leg_len": 120,
+  "neck_body": 1.25,
+  "head_body": 0.506,
+  "leg_depth": 1.091
+ },
+ "smoothness": {
+  "changed": [
+   2.2,
+   1.28,
+   2.06
+  ],
+  "mean": 1.85,
+  "spread": 0.49,
+  "score": 2
+ },
+ "pace": {
+  "cadence": 1.67,
+  "strength": 0.56,
+  "mean_change": 1.97,
+  "score": 4
+ },
+ "motion": {
+  "mean": 1.18,
+  "changed_pct": 2.2,
+  "leg_pct": 2.37
+ },
+ "verdict": {
+  "jev+openai-gpt-6-sol": "A cream-colored alpaca with a fluffy tail and upright ears faces right as its legs change position against a grassy mountain scene."
+ }
+}

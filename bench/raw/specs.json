@@ -3,8 +3,8 @@
   "id": "gemini-4-carbon",
   "name": "Gemini 4 Carbon",
   "created": 1794268800,
-  "in": 2.5,
-  "out": 12.5,
+  "in": 5,
+  "out": 25,
   "max_out": 65536,
   "context": 1000000,
   "vision": true,
@@ -362,5 +362,18 @@
   "reasoning": false,
   "family": "venice",
   "lab": "Venice"
+ },
+ "amazon-ergo-1-0": {
+  "id": "amazon-ergo-1-0",
+  "name": "Amazon Ergo 1.0",
+  "created": 1796169600,
+  "in": 1,
+  "out": 3,
+  "max_out": 131072,
+  "context": 1048568,
+  "vision": false,
+  "reasoning": true,
+  "family": "amazon",
+  "lab": "Amazon"
  }
 }

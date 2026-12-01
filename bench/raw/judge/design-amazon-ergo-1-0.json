@@ -1,0 +1,22 @@
+{
+ "gemini-3-1-pro-preview": {
+  "scores": {
+   "typography": 9.0,
+   "layout": 7.0,
+   "colour": 8.0,
+   "completeness": 5.0,
+   "originality": 8.0
+  },
+  "note": "Beautiful typography and illustration style, but the timetable, pricing tiers, and testimonial content are completely missing from their respective sections."
+ },
+ "openai-gpt-6-sol": {
+  "scores": {
+   "typography": 7.0,
+   "layout": 3.0,
+   "colour": 8.0,
+   "completeness": 3.0,
+   "originality": 8.0
+  },
+  "note": "The distinctive desert-train art direction is strong, but the timetable, pricing tiers and testimonial are effectively missing, leaving enormous empty sections."
+ }
+}

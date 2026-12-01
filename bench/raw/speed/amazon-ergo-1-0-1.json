@@ -1,0 +1,22 @@
+{
+ "text": "A suspension bridge carries load by converting the weight of its deck and traffic into tension in its main cables, then transferring that tension to the towers and anchorages. The load path begins locally. Vehicle wheels press on the roadway, while the bridge also supports its own considerable weight. A system of stringers and floor beams collects these loads and delivers them to the stiffening girders or trusses along the sides of the deck. These longitudinal members spread concentrated loads over a greater length, limit bending and vibration, and help the deck keep its shape. They also connect the deck to the vertical suspenders, or hangers, which are usually spaced at regular intervals.\n\nEach hanger pulls upward on the deck structure and downward on a main cable. The hangers are therefore primarily tension members: they do not prop the deck up from below but suspend it from above. Because the stiffening girder distributes loads among several hangers, a heavy truck does not have to be supported entirely by the nearest one. Instead, its effect is shared, and the cable system responds as a whole.\n\nThe main cables carry these hanger forces by axial tension. Their curved geometry is essential. As the cables sag between the towers, their tension develops upward components that balance the downward loads from the hangers. Near midspan, where a cable is relatively flat, much of its tension is horizontal; nearer a tower, the steeper cable has a larger vertical component. The cables must also accommodate changing loads, temperature movements, and wind without excessive deck deflection, with the stiffening system helping to control local deformations.\n\nAt each tower, the main cable passes over a saddle. The saddle changes the cable\u2019s direction and transfers a large downward force into the tower. The tower acts mainly as a compression member, carrying this force through its legs to its base. Some horizontal force may also arise from differences in cable pull on either side, so the tower and its saddle must resist more than simple vertical squeezing. Bearings, base plates, and reinforced connections spread these forces into the foundation.\n\nThe foundation then delivers the load to the ground. Depending on local conditions, this may involve a massive footing bearing on rock, a caisson extending down to a firm stratum, or piles that transfer force through skin friction and end bearing. The foundation must resist vertical settlement as well as sliding and overturning.\n\nThe cable forces do not all pass through the towers. In a conventional earth-anchored suspension bridge, each main cable continues into a side span and ends at an anchorage. There, the cable strands are separated and secured to anchor rods or other embedded steelwork. The cable pulls upward and outward on the anchorage, which resists through its weight, its connection to rock or soil, and the surrounding ground\u2019s resistance to movement. Thus the ground receives load both as compression beneath the tower foundations and as a combination of tension, shear, and bearing around the anchorages. Together, these paths keep the entire structure in equilibrium.",
+ "reasoning_chars": 170,
+ "usage": {
+  "prompt_tokens": 105,
+  "completion_tokens": 1807,
+  "total_tokens": 1912,
+  "prompt_tokens_details": {
+   "cached_tokens": 0
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 1213,
+   "image_tokens": 0,
+   "audio_tokens": 0
+  }
+ },
+ "finish": "stop",
+ "t_first_delta": 1.1999327590456232,
+ "t_first_content": 5.43454875505995,
+ "t_total": 23.227112103020772,
+ "cost": 0.005526
+}

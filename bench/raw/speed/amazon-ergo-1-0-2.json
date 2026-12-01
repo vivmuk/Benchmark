@@ -1,0 +1,22 @@
+{
+ "text": "A suspension bridge carries load by converting the weight of its deck and traffic into tension in high-strength cables, then delivering that force to towers and anchorages and finally into the ground. The path begins locally. A wheel does not load the entire span at once; it bends the deck and the stiffening girders or trusses beneath it. These members spread a concentrated load across several suspender connections and keep the deck from deforming too sharply. They also carry some bending and shear themselves, so the deck is not merely a passive strip hanging from cables. Under the deck\u2019s permanent weight, however, the suspenders and main cables provide most of the support.\n\nThe suspenders are the short vertical members connecting the deck to the main cables. When the deck pulls downward on them, they go into tension. They pull upward on the deck while pulling downward on the main cables, transferring the load from the stiffening system to the cables. Each suspender carries only its share, and the spacing of the suspenders turns what would otherwise be many separate loads into a fairly continuous pull along the cable.\n\nA cable can resist this transverse pull because it is curved and develops tension along its length. Its tension acts approximately along the cable\u2019s tangent. Since that direction changes from point to point, the tensions on the two sides of a small cable segment do not quite cancel; together they provide an upward resultant that balances the downward loading. The cable therefore sags until its geometry, tension, and load are compatible. Moving traffic changes the force distribution and causes small changes in shape, which the stiffening deck helps control.\n\nNear the towers, the main cables pass over saddles at the tower tops. The cables press down on these saddles and also exert horizontal forces. The towers transmit the resulting loads mainly as compression through their legs to pier foundations. Those foundations spread the force over enough soil or rock to keep settlement within acceptable limits. When loads are uneven, or when the cable forces on the two sides of a tower differ, the tower and its foundation may also have to resist bending and horizontal thrust.\n\nThe cables continue beyond the towers to anchorages near the ends of the bridge. There, the cable strands are separated and secured so that their remaining tension can be transferred to concrete, rock, or piled foundations. The anchorage must resist both the inward horizontal pull and any vertical component of cable force, without sliding, overturning, or pulling out of the ground. In some self-anchored designs, much of the horizontal compression is instead carried back through the deck, but the forces must still ultimately reach the foundations.\n\nThe complete load path is therefore deck to stiffening system and suspenders, suspenders to main cables, and cables to towers and anchorages, with foundations delivering the forces to earth. Upward ground reactions balance the bridge\u2019s weight and traffic. Nothing is supported by cable tension alone: tension works only because the towers hold the cables up, the anchorages restrain their pull, and the ground supplies the final reaction.",
+ "reasoning_chars": 192,
+ "usage": {
+  "prompt_tokens": 105,
+  "completion_tokens": 4713,
+  "total_tokens": 4818,
+  "prompt_tokens_details": {
+   "cached_tokens": 0
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 4103,
+   "image_tokens": 0,
+   "audio_tokens": 0
+  }
+ },
+ "finish": "stop",
+ "t_first_delta": 2.0980949900113046,
+ "t_first_content": 12.508810476050712,
+ "t_total": 26.06813459296245,
+ "cost": 0.014244
+}

@@ -37,13 +37,16 @@ MODELS = [
     "pareto",
     "qwen3-6-27b",
     "nvidia-nemotron-3-5-lightning-30b-a3b",
+    "amazon-ergo-1-0",
 ]
 ICONS = [("qwen", "qwen-color"), ("gemini", "gemini-color"), ("glm", "zai"), ("claude", "claude-color"),
          ("deepseek", "deepseek-color"), ("openai", "openai"), ("kimi", "kimi-color"),
-         ("inkling", "thinkingmachines"), ("hy4", "hy4"), ("minimax", "minimax"), ("nvidia", "nvidia")]
+         ("inkling", "thinkingmachines"), ("hy4", "hy4"), ("minimax", "minimax"), ("nvidia", "nvidia"),
+         ("amazon", "amazon-color")]
 LABS = {"qwen": "Alibaba", "gemini": "Google", "glm": "Z.ai", "claude": "Anthropic",
         "deepseek": "DeepSeek", "openai": "OpenAI", "kimi": "Moonshot AI",
-        "inkling": "Thinking Machines", "hy4": "Tencent", "minimax": "MiniMax", "nvidia": "NVIDIA"}
+        "inkling": "Thinking Machines", "hy4": "Tencent", "minimax": "MiniMax", "nvidia": "NVIDIA",
+        "amazon": "Amazon"}
 IMAGE_MODEL = "nano-banana-2-1"
 JUDGES = ["gemini-3-1-pro-preview", "openai-gpt-6-sol"]  # neither is a contestant
 
