@@ -375,5 +375,18 @@
   "reasoning": true,
   "family": "amazon",
   "lab": "Amazon"
+ },
+ "minimax-m4": {
+  "id": "minimax-m4",
+  "name": "MiniMax M4",
+  "created": 1796256000,
+  "in": 1,
+  "out": 3.875,
+  "max_out": 131072,
+  "context": 1000000,
+  "vision": true,
+  "reasoning": true,
+  "family": "minimax",
+  "lab": "MiniMax"
  }
 }

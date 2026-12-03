@@ -122,6 +122,13 @@ for mid in MODELS:
          "released": datetime.datetime.fromtimestamp(s["created"], datetime.timezone.utc).date().isoformat(), "price_in": s["in"], "price_out": s["out"],
          "vision": s["vision"]}
     m["alpaca"] = gen_task("alpaca", mid)
+    # A submission whose script never yields cannot be photographed: Chrome's main
+    # thread is blocked, so the 90 s capture returns no frames and nothing can be judged.
+    if (m["alpaca"]["status"] in ("ok", "unscored")
+            and not (RAW / "judge" / ("alpaca-%s.json" % mid)).exists()
+            and not any((RAW / "shots").glob("alpaca-%s-*.png" % mid))):
+        m["alpaca"]["status"] = "failed"
+        m["alpaca"]["error"] = "The page blocks the browser: its script never yields, so no frame could be captured."
     if m["alpaca"]["status"] != "failed":
         ms = motion.get(mid) or {}
         if isinstance(ms, dict):
@@ -200,7 +207,7 @@ for mid in MODELS:
 data = {"generated": datetime.date.today().isoformat(), "models": models, "judges": JUDGES, "image_model": IMAGE_MODEL,
         "contestant_spend": round(spend, 2), "questions": len(answers),
         "judge_note": "Alpaca cards are scored differently from the other tabs: a small vision model records what is in the four frames, and Jev, a decision model, maps those observations onto the 0-4 rubric. Design and recreation cards were scored by Claude Opus 5.5 and GPT-6 Sol before 2026-11-25, and by Gemini 3.1 Pro and GPT-6 Sol after Claude Opus 5.5 became a contestant.",
-        "run_note": "The first ten models ran on 2026-11-16; seventeen more ran on 2026-11-25; NVIDIA Nemotron 3.5 Lightning ran on 2026-11-28; Amazon Ergo 1.0 ran on 2026-12-01."}
+        "run_note": "The first ten models ran on 2026-11-16; seventeen more ran on 2026-11-25; NVIDIA Nemotron 3.5 Lightning ran on 2026-11-28; Amazon Ergo 1.0 ran on 2026-12-01; MiniMax M4 ran on 2026-12-03."}
 # Two axes of "value": answers per 1,000 output tokens (parsimony) and answers per dollar (price).
 # The index is their geometric mean, each axis scaled to the best model, so a model has to be good at both.
 scored = [m for m in models if m["value"].get("status") == "ok" and m["value"].get("correct")]

@@ -1,0 +1,21 @@
+{
+ "text": "A suspension bridge carries the weight of its deck, vehicles, pedestrians, wind, and other forces through a chain of structural members. The load path begins at the deck surface. A wheel or pedestrian load is received by the roadway slab or deck plates, then passes into floor beams and stringers, which carry it to the main stiffening girders or trusses. These members spread a concentrated load across several nearby suspenders rather than forcing one small section of deck to carry it alone. The stiffening system also limits bending and twisting, helping the bridge remain usable under uneven traffic.\n\nFrom the stiffening girders, the load is transferred to vertical suspenders, often called hangers. These steel ropes or rods are attached at regular intervals between the deck and the main cables. Each hanger works primarily in tension: the deck pulls down on it, while the cable pulls it upward. The hangers collect loads along the deck and deliver them to the main cables. Their spacing allows the deck to be supported continuously without spanning the entire distance between towers by itself.\n\nThe main cables are the bridge\u2019s principal load-carrying members. They consist of many high-strength steel wires and are draped in a curved shape between the towers. A flexible cable cannot resist bending effectively, but it can carry very large tension forces. Each load applied through the hangers changes the cable\u2019s local slope. The resulting tension has an upward component that balances the applied load and a horizontal component that pulls toward the span. The cable\u2019s sag is important: a flatter cable generally develops greater horizontal tension for the same vertical loading, while a deeper sag reduces that tension but changes the required tower height and cable geometry. The cables carry these forces toward the towers and anchorages.\n\nAt each tower, the main cable passes over a saddle. Its direction changes there, producing a downward force on the tower. The cable segments on either side also exert horizontal pulls in opposite directions. Under balanced loading these largely cancel, but unequal loading can leave a horizontal force and bending moment. The tower legs carry the vertical force mainly in compression and resist bending through their stiffness and bracing. They pass these forces into concrete foundations, which spread the pressure into soil or rock.\n\nAt the ends of the cable system, the cables are held by massive anchorages. Cable tension pulls each anchorage toward the bridge and upward, so the anchorage must resist both horizontal and vertical components. Its weight, friction, and embedment in rock or dense ground provide that resistance, transferring the remaining cable forces into the earth. Wind and earthquake forces follow similar paths, although they may also cause sideways motion and torsion that the deck, towers, and foundations must resist. In simplified terms, the load travels from deck to hangers, from hangers to main cables, from cables to towers and anchorages, and from those supports into the ground.",
+ "reasoning_chars": 24622,
+ "usage": {
+  "prompt_tokens": 234,
+  "completion_tokens": 6011,
+  "total_tokens": 6245,
+  "prompt_tokens_details": {
+   "cached_tokens": 128
+  },
+  "cache_read_input_tokens": 128,
+  "completion_tokens_details": {
+   "reasoning_tokens": 5440
+  }
+ },
+ "finish": "stop",
+ "t_first_delta": 0.9357505079824477,
+ "t_first_content": 44.57492054498289,
+ "t_total": 46.82599194406066,
+ "cost": 0.023526625
+}

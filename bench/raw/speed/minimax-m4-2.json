@@ -1,0 +1,21 @@
+{
+ "text": "A suspension bridge carries traffic, wind, and its own weight through a chain of structural elements that repeatedly redirect the forces into the ground. The process begins at the deck, where vehicles and pedestrians apply downward loads. The deck itself distributes these loads among smaller members such as stringers and floor beams. These members transfer the forces to a stiffening girder or truss running along the bridge. The stiffening structure spreads concentrated loads over a greater length, limits bending and twisting, and helps the deck retain its shape as vehicles move across it.\n\nFrom the stiffening girder, most of the load passes upward through vertical suspenders, also called hangers. Each suspender is a steel rope or rod designed to work in tension. When the deck pushes downward, the suspenders are pulled tight and transmit that force to the main cables above. The suspenders do not carry the deck by resisting compression; instead, they hang from the cables and pull upward on the deck while pulling downward on the cables.\n\nThe main cables are the bridge\ufffd\ufffd\ufffds principal load-carrying elements. They are made of many parallel steel wires and form a curved shape between the towers. This curve allows the cables to carry vertical loads mainly through tension. Every downward pull from a suspender changes the cable\u2019s tension and contributes to its overall force. Because a cable can carry only tension, it must sag. The amount of sag affects both the tension and the forces imposed on the rest of the bridge: a flatter cable generally requires greater tension.\n\nAt the towers, the main cables pass over saddles. The cable tension changes direction at each saddle, producing a large downward force on the tower. The tower carries this force mainly in compression, sending it through its legs or shaft to a foundation. The foundation then spreads the load into rock or soil. Depending on the site, the foundation may consist of a broad concrete footing, deep piles, or a concrete caisson. Towers can also experience bending when traffic or wind creates unequal cable forces on their two sides, so they must be designed for both compression and some lateral or longitudinal bending.\n\nBeyond the towers, the main cables continue downward to anchorages. An anchorage resists the cable\u2019s enormous pull, especially its horizontal component. Massive concrete blocks commonly provide this resistance through their weight, friction with the ground, and sometimes piles or direct connection to bedrock. The cable may also be attached to an anchor frame or splay saddle that spreads its force among many individual strands. The anchorage transfers the remaining cable forces into the ground.\n\nNot every load follows exactly the same path. Some deck weight may go directly into supports at the towers or abutments, and wind can create sideways forces that are carried by the deck\u2019s lateral system, the cables, and the tower foundations. Temperature changes also make the cables and deck expand or contract, so bearings and expansion joints allow controlled movement. Nevertheless, the central principle remains the same: the deck distributes load, suspenders carry it upward in tension, main cables carry it in tension toward the towers and anchorages, towers carry major vertical forces downward in compression, and foundations and anchorages deliver all those forces safely to the earth.",
+ "reasoning_chars": 1407,
+ "usage": {
+  "prompt_tokens": 234,
+  "completion_tokens": 911,
+  "total_tokens": 1145,
+  "prompt_tokens_details": {
+   "cached_tokens": 128
+  },
+  "cache_read_input_tokens": 128,
+  "completion_tokens_details": {
+   "reasoning_tokens": 280
+  }
+ },
+ "finish": "stop",
+ "t_first_delta": 0.9329672019230202,
+ "t_first_content": 5.091633138014004,
+ "t_total": 12.5714558030013,
+ "cost": 0.003764125
+}

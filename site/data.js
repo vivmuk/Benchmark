@@ -1,5 +1,5 @@
 window.BENCH = {
- "generated": "2026-12-01",
+ "generated": "2026-12-03",
  "models": [
   {
    "id": "qwen-4-max",
@@ -143,7 +143,7 @@ window.BENCH = {
     "per_dollar": 515,
     "per_correct_cost": 0.001941,
     "index": 6.6,
-    "index_rank": 21
+    "index_rank": 22
    }
   },
   {
@@ -308,7 +308,7 @@ window.BENCH = {
     "per_dollar": 160,
     "per_correct_cost": 0.006262,
     "index": 2.6,
-    "index_rank": 28
+    "index_rank": 29
    }
   },
   {
@@ -638,7 +638,7 @@ window.BENCH = {
     "per_dollar": 213,
     "per_correct_cost": 0.004696,
     "index": 4.1,
-    "index_rank": 26
+    "index_rank": 27
    }
   },
   {
@@ -803,7 +803,7 @@ window.BENCH = {
     "per_dollar": 309,
     "per_correct_cost": 0.003237,
     "index": 11.0,
-    "index_rank": 17
+    "index_rank": 18
    }
   },
   {
@@ -883,7 +883,7 @@ window.BENCH = {
     "per_dollar": 2739,
     "per_correct_cost": 0.000365,
     "index": 18.2,
-    "index_rank": 11
+    "index_rank": 12
    }
   },
   {
@@ -1048,7 +1048,7 @@ window.BENCH = {
     "per_dollar": 3381,
     "per_correct_cost": 0.000296,
     "index": 21.1,
-    "index_rank": 9
+    "index_rank": 10
    }
   },
   {
@@ -1378,7 +1378,7 @@ window.BENCH = {
     "per_dollar": 476,
     "per_correct_cost": 0.002099,
     "index": 8.2,
-    "index_rank": 18
+    "index_rank": 19
    }
   },
   {
@@ -1543,7 +1543,7 @@ window.BENCH = {
     "per_dollar": 226,
     "per_correct_cost": 0.004433,
     "index": 6.2,
-    "index_rank": 22
+    "index_rank": 23
    }
   },
   {
@@ -1708,7 +1708,7 @@ window.BENCH = {
     "per_dollar": 2979,
     "per_correct_cost": 0.000336,
     "index": 11.4,
-    "index_rank": 16
+    "index_rank": 17
    }
   },
   {
@@ -1852,7 +1852,7 @@ window.BENCH = {
     "per_dollar": 481,
     "per_correct_cost": 0.00208,
     "index": 4.6,
-    "index_rank": 24
+    "index_rank": 25
    }
   },
   {
@@ -2017,7 +2017,7 @@ window.BENCH = {
     "per_dollar": 74,
     "per_correct_cost": 0.013532,
     "index": 1.7,
-    "index_rank": 29
+    "index_rank": 30
    }
   },
   {
@@ -2182,7 +2182,7 @@ window.BENCH = {
     "per_dollar": 627,
     "per_correct_cost": 0.001596,
     "index": 22.7,
-    "index_rank": 8
+    "index_rank": 9
    }
   },
   {
@@ -2347,7 +2347,7 @@ window.BENCH = {
     "per_dollar": 167,
     "per_correct_cost": 0.005971,
     "index": 7.3,
-    "index_rank": 20
+    "index_rank": 21
    }
   },
   {
@@ -2677,7 +2677,7 @@ window.BENCH = {
     "per_dollar": 626,
     "per_correct_cost": 0.001598,
     "index": 13.5,
-    "index_rank": 15
+    "index_rank": 16
    }
   },
   {
@@ -2842,7 +2842,7 @@ window.BENCH = {
     "per_dollar": 308,
     "per_correct_cost": 0.003244,
     "index": 5.9,
-    "index_rank": 23
+    "index_rank": 24
    }
   },
   {
@@ -3007,7 +3007,7 @@ window.BENCH = {
     "per_dollar": 3841,
     "per_correct_cost": 0.00026,
     "index": 22.9,
-    "index_rank": 7
+    "index_rank": 8
    }
   },
   {
@@ -3172,7 +3172,7 @@ window.BENCH = {
     "per_dollar": 655,
     "per_correct_cost": 0.001527,
     "index": 16.5,
-    "index_rank": 12
+    "index_rank": 13
    }
   },
   {
@@ -3337,7 +3337,7 @@ window.BENCH = {
     "per_dollar": 1043,
     "per_correct_cost": 0.000959,
     "index": 18.3,
-    "index_rank": 10
+    "index_rank": 11
    }
   },
   {
@@ -3834,7 +3834,7 @@ window.BENCH = {
     "per_dollar": 3814,
     "per_correct_cost": 0.000262,
     "index": 14.6,
-    "index_rank": 14
+    "index_rank": 15
    }
   },
   {
@@ -3999,7 +3999,7 @@ window.BENCH = {
     "per_dollar": 157,
     "per_correct_cost": 0.006351,
     "index": 4.3,
-    "index_rank": 25
+    "index_rank": 26
    }
   },
   {
@@ -4329,7 +4329,7 @@ window.BENCH = {
     "per_dollar": 424,
     "per_correct_cost": 0.002361,
     "index": 4.1,
-    "index_rank": 27
+    "index_rank": 28
    }
   },
   {
@@ -4473,7 +4473,7 @@ window.BENCH = {
     "per_dollar": 4973,
     "per_correct_cost": 0.000201,
     "index": 14.7,
-    "index_rank": 13
+    "index_rank": 14
    }
   },
   {
@@ -4617,7 +4617,112 @@ window.BENCH = {
     "per_dollar": 807,
     "per_correct_cost": 0.001239,
     "index": 7.6,
-    "index_rank": 19
+    "index_rank": 20
+   }
+  },
+  {
+   "id": "minimax-m4",
+   "name": "MiniMax M4",
+   "lab": "MiniMax",
+   "icon": "logos/minimax.svg",
+   "released": "2026-12-03",
+   "price_in": 1,
+   "price_out": 3.875,
+   "vision": true,
+   "alpaca": {
+    "out_tokens": 97687,
+    "cost": 0.378898125,
+    "seconds": 735.4,
+    "finish": "stop",
+    "status": "failed",
+    "error": "The page blocks the browser: its script never yields, so no frame could be captured."
+   },
+   "design": {
+    "out_tokens": 87787,
+    "cost": 0.340510625,
+    "seconds": 604.1,
+    "finish": "stop",
+    "status": "ok",
+    "score": 68.0,
+    "criteria": {
+     "typography": 7.5,
+     "layout": 5.0,
+     "colour": 8.5,
+     "completeness": 5.0,
+     "originality": 8.0
+    },
+    "by_judge": {
+     "gemini-3-1-pro-preview": 76.0,
+     "openai-gpt-6-sol": 60.0
+    },
+    "notes": {
+     "gemini-3-1-pro-preview": "Beautiful aesthetics and strong theme, but misses the pricing tiers and testimonial sections.",
+     "openai-gpt-6-sol": "The distinctive illustrations and palette are strong, but the pricing tiers and testimonial are missing, leaving two enormous blank sections."
+    },
+    "judges": 2
+   },
+   "recreate": {
+    "out_tokens": 1735,
+    "cost": 0.008186125,
+    "seconds": 22.0,
+    "finish": "stop",
+    "status": "ok",
+    "score": 71.0,
+    "criteria": {
+     "subjects": 9.0,
+     "layout": 6.5,
+     "colour": 7.0,
+     "style": 6.5,
+     "overall": 6.5
+    },
+    "by_judge": {
+     "gemini-3-1-pro-preview": 74.0,
+     "openai-gpt-6-sol": 68.0
+    },
+    "notes": {
+     "gemini-3-1-pro-preview": "The recreation includes all key elements in similar positions, but the saguaro lacks its neon outline, the monorail track goes up into the sky, and the style is more illustrative and less photorealistic.",
+     "openai-gpt-6-sol": "Nearly all key elements are present, but the raised track, enlarged pool, shifted figures and tower ring, and smoother rendering make the recreation visibly different."
+    },
+    "judges": 2,
+    "prompt": "Wide 16:9 cinematic sci-fi concept-art matte painting of a futuristic desert oasis at twilight, viewed from a low, distant vantage point. Rolling orange sand dunes fill the foreground, with fine wind ripples, warm peach highlights, and deep violet-brown shadows. On the left third, a shaggy tan-brown llama and a lone traveler in a long dark red-brown cloak stand side by side on a dune crest, seen from behind, facing the distant city. The city sits slightly right of center on the horizon: a glowing turquoise-white complex with layered circular terraces, small dark low-rise buildings and warm window lights, dominated by three slender glass spires. The tallest central needle tower reaches near the top edge and has one bright cyan glowing halo ring around its upper section. The left spire carries a vertical cyan neon sign reading \u201cOASIS,\u201d letters stacked downward; the right spire glows magenta-purple. Two pale cyan searchlight beams rise diagonally outward from the city toward the upper left and upper right. A thin elevated roadway or monorail with glowing amber edge lines and narrow support posts enters from the bottom-right corner, sweeps diagonally left, curves in an S-shape toward the city, and carries one small sleek cyan-lit vehicle. In the lower right, a vivid turquoise pond reflects the sky; in front stands one tall green saguaro cactus with two raised arms and pink rim lighting, plus one much smaller cactus near the far-right bank. The sky grades from star-speckled deep navy overhead through purple to glowing orange-pink at the horizon. Upper left hangs a huge faint dark moon with a bright crescent along its lower-right edge. Soft atmospheric haze, neon bloom, crisp silhouettes, no other text."
+   },
+   "speed": {
+    "status": "ok",
+    "runs": 3,
+    "tps": 73.6,
+    "tps_min": 72.5,
+    "tps_max": 128.4,
+    "ttft": 5.14,
+    "seconds": 12.9,
+    "out_tokens": 952
+   },
+   "value": {
+    "out_tokens": 1260,
+    "cost": 0.0053735,
+    "seconds": 11.9,
+    "finish": "stop",
+    "status": "ok",
+    "correct": 12,
+    "total": 12,
+    "per_q": [
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true
+    ],
+    "per_1k": 9.52,
+    "per_dollar": 2233,
+    "per_correct_cost": 0.000448,
+    "index": 24.7,
+    "index_rank": 7
    }
   }
  ],
@@ -4626,8 +4731,8 @@ window.BENCH = {
   "openai-gpt-6-sol"
  ],
  "image_model": "nano-banana-2-1",
- "contestant_spend": 22.54,
+ "contestant_spend": 23.31,
  "questions": 12,
  "judge_note": "Alpaca cards are scored differently from the other tabs: a small vision model records what is in the four frames, and Jev, a decision model, maps those observations onto the 0-4 rubric. Design and recreation cards were scored by Claude Opus 5.5 and GPT-6 Sol before 2026-11-25, and by Gemini 3.1 Pro and GPT-6 Sol after Claude Opus 5.5 became a contestant.",
- "run_note": "The first ten models ran on 2026-11-16; seventeen more ran on 2026-11-25; NVIDIA Nemotron 3.5 Lightning ran on 2026-11-28; Amazon Ergo 1.0 ran on 2026-12-01."
+ "run_note": "The first ten models ran on 2026-11-16; seventeen more ran on 2026-11-25; NVIDIA Nemotron 3.5 Lightning ran on 2026-11-28; Amazon Ergo 1.0 ran on 2026-12-01; MiniMax M4 ran on 2026-12-03."
 };

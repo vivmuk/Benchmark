@@ -1,0 +1,21 @@
+{
+ "text": "A suspension bridge carries loads through a chain of structural elements that gradually transfers the weight of the deck, vehicles, pedestrians, and the bridge\u2019s own materials to the ground. The process begins at the deck, where the roadway or railway is supported by floor beams and stringers. These smaller members collect the concentrated loads from wheels and distribute them along the bridge. A stiffening girder or truss usually runs beneath or alongside the deck. It spreads vehicle loads over several nearby suspenders, reduces local bending and twisting, and helps the bridge remain stable as traffic moves across it.\n\nFrom the stiffening girder, the loads pass into the suspenders, also called hangers. These are vertical or nearly vertical steel cables or rods that connect the deck to the main cables above. Each suspender is primarily in tension: the deck pulls downward on it, while the main cable pulls upward. Because the suspenders are spaced regularly along the span, they transfer the deck\u2019s weight to the main cables at many points rather than concentrating it in one location.\n\nThe main cables are the bridge\u2019s principal load-carrying members. They hang in a curved shape between the towers and are made of many strands of high-strength steel wire. Under load, the cables are in tension, meaning they are pulled tight. Their curved shape allows them to carry vertical loads while also developing substantial horizontal forces. The cable\u2019s sag is therefore not merely a visual feature; it is essential to the way the bridge works. A cable with too little sag would experience very large tension, while one with excessive sag would require taller towers and could be less efficient.\n\nAt the towers, the main cables pass over saddles. The downward components of the cable forces are transferred into the towers, which carry them mainly as compression. The towers act like tall columns, sending these forces down through their legs to foundations at the ground. The foundations may consist of large concrete blocks, piles, or caissons, depending on the soil and rock conditions. They spread the concentrated tower loads over enough material to prevent excessive settlement or failure.\n\nThe horizontal components of the cable forces continue beyond the towers through the side spans and into the anchorages. Anchorages are massive blocks, usually made of reinforced concrete, that resist the pull of the cables by transferring it into the surrounding ground or bedrock. In some bridges, the cables are anchored directly into rock; in others, the anchorage relies on its weight, friction, and embedded foundations. The anchorages must resist both the horizontal pull of the main cables and any downward or upward components associated with their angle.\n\nThe ground therefore receives the bridge\u2019s loads through two main routes: tower foundations carry primarily vertical compression, while anchorages resist the cable\u2019s horizontal tension and its associated vertical forces. The ground also provides the reactions that keep the entire system in equilibrium. Wind, earthquakes, temperature changes, and moving vehicles can alter the forces, so the bridge is designed with stiffness, flexibility, and damping to control vibration and movement. Even so, the basic load path remains the same: deck to stiffening structure, suspenders, main cables, towers and anchorages, and finally foundations and supporting ground.",
+ "reasoning_chars": 1516,
+ "usage": {
+  "prompt_tokens": 234,
+  "completion_tokens": 952,
+  "total_tokens": 1186,
+  "prompt_tokens_details": {
+   "cached_tokens": 128
+  },
+  "cache_read_input_tokens": 128,
+  "completion_tokens_details": {
+   "reasoning_tokens": 320
+  }
+ },
+ "finish": "stop",
+ "t_first_delta": 0.9309270970989019,
+ "t_first_content": 5.1418020609999076,
+ "t_total": 12.933962039998733,
+ "cost": 0.003923
+}
