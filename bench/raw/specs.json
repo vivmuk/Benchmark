@@ -388,5 +388,18 @@
   "reasoning": true,
   "family": "minimax",
   "lab": "MiniMax"
+ },
+ "qwen-4-35b-a3b": {
+  "id": "qwen-4-35b-a3b",
+  "name": "Qwen 4 35B A3B",
+  "created": 1796342400,
+  "in": 0.04,
+  "out": 0.3,
+  "max_out": 65536,
+  "context": 500000,
+  "vision": true,
+  "reasoning": true,
+  "family": "qwen",
+  "lab": "Alibaba"
  }
 }

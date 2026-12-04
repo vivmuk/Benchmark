@@ -39,6 +39,7 @@ MODELS = [
     "nvidia-nemotron-3-5-lightning-30b-a3b",
     "amazon-ergo-1-0",
     "minimax-m4",
+    "qwen-4-35b-a3b",
 ]
 ICONS = [("qwen", "qwen-color"), ("gemini", "gemini-color"), ("glm", "zai"), ("claude", "claude-color"),
          ("deepseek", "deepseek-color"), ("openai", "openai"), ("kimi", "kimi-color"),
