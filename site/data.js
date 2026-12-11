@@ -5063,6 +5063,7 @@ window.BENCH = {
  "image_model": "nano-banana-2-1",
  "contestant_spend": 25.75,
  "questions": 12,
+ "pairwise_pairs": 394,
  "judge_note": "Alpaca cards are scored differently from the other tabs: a small vision model records what is in the four frames, and Jev, a decision model, maps those observations onto the 0-4 rubric. Design and recreation cards were scored by Claude Opus 5.5 and GPT-6 Sol before 2026-11-25, and by Gemini 3.1 Pro and GPT-6 Sol after Claude Opus 5.5 became a contestant.",
- "run_note": "The first ten models ran on 2026-11-16; seventeen more ran on 2026-11-25; NVIDIA Nemotron 3.5 Lightning ran on 2026-11-28; Amazon Ergo 1.0 ran on 2026-12-01; MiniMax M4 ran on 2026-12-03; Qwen 4 35B A3B ran on 2026-12-04."
+ "run_note": "The first ten models ran on 2026-11-16; seventeen more ran on 2026-11-25; NVIDIA Nemotron 3.5 Lightning ran on 2026-11-28; Amazon Ergo 1.0 ran on 2026-12-01; MiniMax M4 ran on 2026-12-03; Qwen 4 35B A3B ran on 2026-12-04; GPT-6.3 Astra ran on 2026-12-11."
 };

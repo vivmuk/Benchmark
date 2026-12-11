@@ -1,5 +1,7 @@
 (function () {
   var B = window.BENCH, main = document.getElementById('main');
+  var mc = document.getElementById('modelCount');
+  if (mc) mc.textContent = B.models.length;
   var esc = function (s) { return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); };
   var money = function (v) { return v == null ? 'n/a' : '$' + (v < 0.01 ? v.toFixed(4) : v.toFixed(2)); };
   var num = function (v) { return v == null ? 'n/a' : Number(v).toLocaleString('en-US'); };
@@ -8,7 +10,7 @@
     alpaca: {
       title: 'Alpaca walking',
       lede: 'One prompt, one attempt: an animated alpaca drawn in code. Every card below is the model\'s own HTML, running live.',
-      how: 'The prompt asks for one self-contained HTML file drawing an alpaca in code, walking in a believable loop, in a small tasteful scene, filling 1280x720. Scoring is pairwise rather than absolute, because a 0-4 judgement moves between runs while a comparison does not: 207 head-to-head matchups across the field. In each matchup a vision judge sees both stills side by side and picks the better anatomy and the better craft, and Jev compares the two fact sheets - jointed legs, where the legs attach, ears, tail, detached parts, artifacts - and casts two more votes. A model\'s score is its smoothed win rate over the matchups it played, so a score of 88 means it beat 88% of what it faced. Measured cadence, smoothness and neck-to-body ratios stay on the card as diagnostics and do not vote.'
+      how: 'The prompt asks for one self-contained HTML file drawing an alpaca in code, walking in a believable loop, in a small tasteful scene, filling 1280x720. Scoring is pairwise rather than absolute, because a 0-4 judgement moves between runs while a comparison does not: ' + (B.pairwise_pairs || 0) + ' head-to-head matchups across the field. In each matchup a vision judge sees both stills side by side and picks the better anatomy and the better craft, and Jev compares the two fact sheets - jointed legs, where the legs attach, ears, tail, detached parts, artifacts - and casts two more votes. A model\'s score is its smoothed win rate over the matchups it played, so a score of 88 means it beat 88% of what it faced. Measured cadence, smoothness and neck-to-body ratios stay on the card as diagnostics and do not vote.'
     },
     design: {
       title: 'Front-end design',
