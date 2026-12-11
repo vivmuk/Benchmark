@@ -1,0 +1,17 @@
+{
+ "text": "A suspension bridge carries the weight of its deck and the traffic on it to the ground through a system of beams, vertical hangers, main cables, towers, and anchorages. The hangers and cables carry their loads by resisting a pulling force, known as tension. The towers carry most of their load by resisting a squeezing force, known as compression.\n\nWhen a truck crosses the bridge, its wheels press down on a small area of the roadway. The deck and the beams beneath it spread that load across the width of the bridge. Long, stiff girders or trusses running along the bridge also spread the load along its length. This allows several nearby hangers to share the weight of the truck and keeps the deck from dipping sharply beneath it.\n\nThe hangers are usually steel rods or wire ropes that connect the deck to the main cables overhead. Each hanger pulls upward on the deck and downward on a main cable. The main cables run along the bridge, passing over the tops of the towers and curving down toward the deck in the middle of the span.\n\nThe curve of each main cable allows it to support the downward pull of the hangers. At the lowest point of the cable, for example, the cable slopes upward on both sides. Tension pulls along each of those slopes, so each side pulls both upward and outward. The outward pulls balance each other, while the upward pulls combine to support the load hanging from that point. All along the span, the gradual change in the direction of the cable produces the upward force needed to support the deck.\n\nAt the top of each tower, the main cables pass over curved steel supports called saddles. On one side of the tower, each cable slopes down toward the middle of the bridge. On the other, it slopes down toward an anchorage near the end of the bridge. The cable pulls downward on both sides of the saddle. The horizontal pulls in opposite directions largely balance, leaving the tower to carry a mostly vertical force down to its foundation.\n\nThe tower foundations spread this force over a large enough area of soil or rock to support the load without excessive settlement. Where the ground near the surface is soft, deep foundations can carry the load down to stronger layers below.\n\nThe anchorages at the ends of the main cables provide the other part of the load path to the ground. Each cable pulls its anchorage upward and toward the bridge. On a conventional suspension bridge, the anchorage typically consists of a massive concrete block embedded in the ground or a structure secured directly to bedrock. Its weight and the resistance of the surrounding soil or rock hold the cable end in place. This gives the cable the horizontal restraint it needs to remain in tension and support the suspended deck.",
+ "reasoning_chars": 3464,
+ "usage": {
+  "prompt_tokens": 43,
+  "completion_tokens": 614,
+  "total_tokens": 657,
+  "completion_tokens_details": {
+   "reasoning_tokens": 62
+  }
+ },
+ "finish": "stop",
+ "t_first_delta": 2.7564183468930423,
+ "t_first_content": 2.756419125944376,
+ "t_total": 14.379031104966998,
+ "cost": 0.024904
+}

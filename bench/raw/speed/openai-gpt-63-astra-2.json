@@ -1,0 +1,17 @@
+{
+ "text": "When a truck crosses a suspension bridge, its weight presses down on the roadway through its tires. The pavement and the structural deck beneath it spread this force over a wider area. In a typical steel suspension bridge, beams running lengthwise beneath the deck transfer the load to floor beams that extend across the width of the roadway. The ends of these floor beams rest on large girders or trusses running along the sides of the bridge.\n\nThe girders give the deck much of its stiffness. Without them, the section of roadway directly beneath the truck would tend to dip as the truck passed over it. By resisting bending, the girders spread the truck\u2019s weight along the bridge so that several of the vertical cables supporting the deck share the load.\n\nThese vertical cables, called hangers, connect the deck structure to the main cables that curve between the towers. Each hanger is under tension, meaning that forces at its ends pull it lengthwise in opposite directions. The hanger pulls upward on the deck, supporting a portion of its weight and that of the traffic above it. At its upper end, the hanger pulls downward on the main cable.\n\nTo see how the main cable supports this downward pull, consider a hanger attached at the lowest point of the cable. On either side of the attachment, the cable slopes upward toward a tower. Each side therefore pulls both upward and outward on the attachment. The two outward pulls balance each other, while the upward pulls add together to support the load carried by the hanger.\n\nThe amount of sag in the main cable affects how much tension it must bear. The flatter the cable, the smaller the share of its pull that acts upward. A cable with very little sag must therefore carry much greater tension than a more deeply curved cable supporting the same load over the same span.\n\nAt the top of each tower, the main cable passes over a curved steel support called a saddle. Beyond the tower, the cable slopes down toward an anchorage. The sections of cable on either side of the saddle pull downward on the tower. Their horizontal pulls act in opposite directions and largely balance each other. The tower carries the combined downward force mainly through compression, passing it through its legs to foundations that spread the load into the soil or rock below.\n\nThe anchorages secure the ends of the main cables. Each cable pulls its anchorage upward and toward the nearest tower. In a conventional suspension bridge, the anchorage is often a massive concrete block embedded in the ground. The weight of the block helps resist the upward pull, while the surrounding soil or rock helps keep it from sliding toward the tower. Together, the anchorages and tower foundations transfer the forces carried by the main cables into the ground.",
+ "reasoning_chars": 8732,
+ "usage": {
+  "prompt_tokens": 43,
+  "completion_tokens": 1018,
+  "total_tokens": 1061,
+  "completion_tokens_details": {
+   "reasoning_tokens": 473
+  }
+ },
+ "finish": "stop",
+ "t_first_delta": 12.213127939030528,
+ "t_first_content": 12.213128214003518,
+ "t_total": 20.794966086978093,
+ "cost": 0.041064
+}

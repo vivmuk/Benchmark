@@ -1,0 +1,106 @@
+{
+ "rubric": "v13",
+ "median": {
+  "anatomy": 2,
+  "craft": 4,
+  "pace": 1,
+  "smoothness": 4
+ },
+ "rationale": {
+  "anatomy": "joints 2/4, chest and rump; level 2.01",
+  "craft": "level 3.96; none",
+  "pace": "0.0 cycles/s (confidence 0.25), 15.98% change per frame",
+  "smoothness": "frame change [16.76, 13.87, 15.87], spread 0.19",
+  "proportions": "neck 1.33, head 0.68, leg/depth 1.46 (diagnostic, not scored)"
+ },
+ "judges_used": 2,
+ "captioner": "openai-gpt-6-sol",
+ "observations": {
+  "description": "A cream-colored alpaca wearing a patterned blanket walks in place against a mountain sunset.",
+  "parts": {
+   "legs_visible": 4,
+   "legs_with_visible_joint": 2,
+   "leg_attachment": "chest_and_rump",
+   "ears": "upright_banana",
+   "tail_visible": true,
+   "detached_parts": false,
+   "notes": "none"
+  },
+  "points": {
+   "chest": [
+    526,
+    630
+   ],
+   "rump": [
+    325,
+    600
+   ],
+   "neck_base": [
+    520,
+    460
+   ],
+   "poll": [
+    575,
+    195
+   ],
+   "muzzle": [
+    650,
+    310
+   ],
+   "belly": [
+    445,
+    685
+   ],
+   "ground": [
+    540,
+    825
+   ]
+  },
+  "gait": {
+   "feet_planted": true,
+   "sliding_or_popping": false,
+   "legs_change_between_frames": true,
+   "notes": "The legs alternate positions; some hooves lift while others touch the ground."
+  },
+  "craft": {
+   "seams_or_stray_shapes": false,
+   "inconsistent_light": false,
+   "clipped_elements": false,
+   "contact_shadow": true,
+   "notes": "none"
+  }
+ },
+ "ratios": {
+  "body_len": 203.2,
+  "neck_len": 270.6,
+  "head_len": 137.3,
+  "leg_len": 160,
+  "neck_body": 1.332,
+  "head_body": 0.676,
+  "leg_depth": 1.455
+ },
+ "smoothness": {
+  "changed": [
+   16.76,
+   13.87,
+   15.87
+  ],
+  "mean": 15.5,
+  "spread": 0.19,
+  "score": 4
+ },
+ "pace": {
+  "cadence": 0.0,
+  "strength": 0.25,
+  "mean_change": 15.98,
+  "score": 1
+ },
+ "motion": {
+  "mean": 7.34,
+  "changed_pct": 16.76,
+  "leg_pct": 32.25
+ },
+ "verdict": {
+  "jev+openai-gpt-6-sol": "A cream-colored alpaca wearing a patterned blanket walks in place against a mountain sunset."
+ }
+}

@@ -1,0 +1,17 @@
+{
+ "text": "When a truck drives onto a suspension bridge, its tires press down on a small area of the roadway. The deck beneath the pavement spreads that force over a wider area and passes it to beams that run across the width of the bridge. These beams are connected to long, stiff girders or trusses that run along the bridge. Together, they distribute the truck\u2019s weight among several of the vertical steel ropes, called hangers, that support the deck.\n\nEach hanger connects the deck to one of the main cables that curve high above the roadway. The weight of the deck and the traffic on it pulls down on the hangers, putting them in tension. A hanger under tension pulls upward on the deck at its lower end and downward on the main cable at its upper end.\n\nThe main cables also carry their loads in tension. To see how a curved cable can support a downward load, imagine looking at the lowest point of the cable near the middle of the bridge. From that point, the cable slopes upward in both directions. The pull from each side is partly sideways and partly upward. The sideways pulls balance each other, while the upward pulls combine to support the weight hanging from the cable.\n\nFarther along the span, where the cable climbs toward a tower, the same principle applies. At each hanger, the stretch of cable leading toward the tower rises more steeply than the stretch leading back toward the middle descends. The upward pull on one side therefore exceeds the downward pull on the other. The difference supports the load from the hanger.\n\nAt the top of each tower, the main cables pass over curved steel supports called saddles. On a typical suspension bridge, the cables then slope down toward massive anchorages at either end of the bridge. The cable on each side of a tower pulls downward on the saddle. The two sides also pull in opposite horizontal directions, so much of the sideways pull cancels out. The combined downward force presses on the tower.\n\nUnlike the cables, which are stretched by the load, the towers are mainly squeezed. They carry this force, called compression, down to their foundations. Depending on the ground beneath the bridge, the foundations may rest directly on solid rock or use long piles to transfer the load into deeper layers of soil or rock.\n\nThe anchorages take the pull at the ends of the main cables. Each cable pulls its anchorage upward and toward the bridge. A large concrete anchorage can resist that pull through its own weight and its grip on the surrounding ground. Where solid bedrock is available, engineers may fasten the cables directly into it. Together, the anchorages and tower foundations transfer the forces carried by the cables into the ground.",
+ "reasoning_chars": 3700,
+ "usage": {
+  "prompt_tokens": 43,
+  "completion_tokens": 623,
+  "total_tokens": 666,
+  "completion_tokens_details": {
+   "reasoning_tokens": 80
+  }
+ },
+ "finish": "stop",
+ "t_first_delta": 5.016155684133992,
+ "t_first_content": 5.016156221041456,
+ "t_total": 15.908004943979904,
+ "cost": 0.025264
+}

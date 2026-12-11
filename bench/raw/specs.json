@@ -401,5 +401,18 @@
   "reasoning": true,
   "family": "qwen",
   "lab": "Alibaba"
+ },
+ "openai-gpt-63-astra": {
+  "id": "openai-gpt-63-astra",
+  "name": "GPT-6.3 Astra",
+  "created": 1796947200,
+  "in": 8,
+  "out": 40,
+  "max_out": 128000,
+  "context": 1050000,
+  "vision": true,
+  "reasoning": true,
+  "family": "openai",
+  "lab": "OpenAI"
  }
 }

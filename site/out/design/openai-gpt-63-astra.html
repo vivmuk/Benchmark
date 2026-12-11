@@ -1,0 +1,1317 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#11101e">
+<title>Dune Line — Desert dusk. Neon dawn.</title>
+<style>
+:root{
+  --ink:#11101c;
+  --paper:#f8f1e5;
+  --muted:#aaa6b5;
+  --accent:#ff996e;
+  --line:rgba(248,241,229,.14);
+  --serif:Georgia,"Times New Roman",serif;
+  --sans:"Helvetica Neue",Helvetica,Arial,sans-serif;
+  --mono:"Courier New",monospace;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:24px}
+body{margin:0;background:var(--ink);color:var(--paper);font-family:var(--sans);-webkit-font-smoothing:antialiased}
+button,input,select{font:inherit}
+button,a{color:inherit;-webkit-tap-highlight-color:transparent}
+button{cursor:pointer;background:none;border:0}
+a{text-decoration:none}
+button:focus-visible,a:focus-visible,select:focus-visible,input:focus-visible{outline:2px solid var(--accent);outline-offset:5px}
+svg{display:block;flex-shrink:0}
+h1,h2,h3,p,figure,blockquote{margin:0}
+::selection{color:#17101c;background:#ffae86}
+.wrap{width:87.5%;max-width:1440px;margin-inline:auto}
+.icon{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.defs{position:absolute;width:0;height:0;overflow:hidden;pointer-events:none}
+.pill{display:inline-flex;align-items:center;justify-content:center;gap:24px;min-height:55px;padding:0 26px;border-radius:100px;font-weight:500;font-size:15px;letter-spacing:-.2px;transition:background .25s,color .25s,border-color .25s,transform .25s}
+.pill:hover{transform:translateY(-2px)}
+.pill svg{transition:transform .25s}
+.pill:hover svg{transform:translate(2px,-2px)}
+.pill.solid{background:var(--accent);color:#21151e}
+.pill.solid:hover{background:#ffb28c}
+.pill.outline{border:1px solid rgba(249,239,229,.56)}
+.pill.outline:hover{background:var(--paper);color:var(--ink);border-color:var(--paper)}
+.eyebrow{display:flex;align-items:center;gap:13px;font-size:11px;line-height:1.4;letter-spacing:2.2px;text-transform:uppercase;font-weight:600;color:var(--accent)}
+.eyebrow:before{content:"";width:28px;height:1px;background:currentColor}
+.display{font-family:var(--serif);font-weight:400;font-size:clamp(48px,5.2vw,82px);line-height:1.05;letter-spacing:-.055em}
+.display em{font-weight:400}
+.section-title{display:flex;justify-content:space-between;align-items:end;gap:28px;margin-bottom:50px}
+.section-title .eyebrow{margin-bottom:18px}
+.section-aside{color:var(--muted);font-size:15px;line-height:1.6;max-width:275px;margin-bottom:4px}
+.hero{
+  position:relative;isolation:isolate;overflow:hidden;
+  min-height:720px;height:58.33vw;max-height:1010px;
+  background:#111020;
+  --sky1:#101026;--sky2:#382038;--sky3:#99404f;--sky4:#fc7958;
+  --sky5:#ffb36d;--glow:#ff6746;--sun1:#fff2b1;--sun2:#ffad53;--sun3:#ff6745;
+  --rock1:#b6534e;--rock2:#743548;--rock3:#42233c;--ridge:#ef8254;
+  --sand:#b24b41;--sandlit:#f1844b;--sanddark:#582337;
+  --haze:#ff9755;--city1:#b6515b;--city2:#71344e;--city3:#342039;
+  --citylight:#ff9d6b;--neon:#ff668d;--beam:#ffae75;
+}
+.hero[data-scene="1"]{
+  --sky1:#070e22;--sky2:#141c42;--sky3:#343967;--sky4:#765080;
+  --sky5:#e78a99;--glow:#9e87f2;--sun1:#fcf6df;--sun2:#e2d7ef;--sun3:#b3a3e2;
+  --rock1:#624572;--rock2:#40365c;--rock3:#23203e;--ridge:#a87598;
+  --sand:#50334f;--sandlit:#ad668b;--sanddark:#251e39;--haze:#b777a5;
+  --city1:#56436f;--city2:#36335c;--city3:#1b1a36;--citylight:#ffc196;
+  --neon:#e574ff;--beam:#e1c2f9;
+}
+.hero[data-scene="2"]{
+  --sky1:#10182d;--sky2:#38304d;--sky3:#a45578;--sky4:#ff9390;
+  --sky5:#ffca8f;--glow:#ffc384;--sun1:#fff9d4;--sun2:#ffdf93;--sun3:#ffa063;
+  --rock1:#c86e71;--rock2:#92556c;--rock3:#512d4a;--ridge:#fca67a;
+  --sand:#ba5e56;--sandlit:#f9ab77;--sanddark:#652f43;--haze:#ffb588;
+  --city1:#b66578;--city2:#844461;--city3:#462b4b;--citylight:#ffe1a1;
+  --neon:#ff96a6;--beam:#ffca92;
+}
+.hero-art{position:absolute;inset:0;z-index:-3;height:100%;width:100%;pointer-events:none}
+.hero-art *{transition:stop-color 1s ease,fill 1s ease,stroke 1s ease}
+.hero-art #celestial{transform-origin:982px 368px;transition:transform 1.1s cubic-bezier(.4,0,.18,1)}
+.hero[data-scene="1"] #celestial{transform:translate(66px,-105px) scale(.56)}
+.hero[data-scene="2"] #celestial{transform:translate(-90px,44px) scale(1.14)}
+#sunBands,#moonShade,#nightStars{transition:opacity .8s}
+#moonShade,#nightStars{opacity:0}
+.hero[data-scene="1"] #moonShade,.hero[data-scene="1"] #nightStars{opacity:1}
+.hero[data-scene="1"] #sunBands{opacity:0}
+.hero:before{
+  content:"";position:absolute;inset:0;z-index:-2;pointer-events:none;
+  background:linear-gradient(90deg,rgba(14,13,27,.97) 0%,rgba(15,13,28,.92) 16%,rgba(16,13,28,.76) 29%,rgba(16,13,28,.38) 40%,rgba(16,13,28,.07) 53%,transparent 65%),
+  linear-gradient(0deg,rgba(13,12,24,.95) 0%,rgba(13,12,24,.32) 12%,transparent 26%),
+  linear-gradient(180deg,rgba(12,11,24,.5),transparent 23%);
+}
+.hero:after{content:"";position:absolute;inset:0;z-index:-1;opacity:.047;pointer-events:none;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 170 170' xmlns='http://www.w3.org/2000/svg' width='170' height='170'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.83' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Cpath fill='%23fff' filter='url(%23n)' opacity='1' d='M0 0h170v170H0z'/%3E%3C/svg%3E")}
+.header{height:clamp(86px,7.4vw,114px);display:grid;grid-template-columns:1fr auto 1fr;align-items:center;position:relative;z-index:5}
+.brand{display:inline-flex;align-items:center;gap:11px;justify-self:start;white-space:nowrap;font-size:25px;font-weight:600;letter-spacing:-1.3px}
+.brand-mark{width:43px;height:36px;color:var(--accent)}
+.nav-links{display:flex;align-items:center;gap:clamp(32px,3.5vw,60px)}
+.nav-links a{font-size:14px;letter-spacing:-.15px;color:#e1dce1;position:relative;padding:12px 0;transition:color .2s}
+.nav-links a:hover{color:var(--accent)}
+.nav-links a:after{content:"";position:absolute;bottom:5px;left:0;right:0;height:1px;transform:scaleX(0);background:currentColor;transform-origin:left;transition:transform .2s}
+.nav-links a:hover:after{transform:scaleX(1)}
+.header-actions{justify-self:end;display:flex;align-items:center;gap:16px}
+.header .pill{font-size:14px;gap:19px;padding:0 21px;min-height:43px}
+.header .pill .icon{width:17px;height:17px}
+.menu-toggle{display:none;width:32px;height:40px;padding:0;align-items:center;justify-content:center;flex-direction:column;gap:6px}
+.menu-toggle span{display:block;width:23px;height:1px;background:var(--paper);transition:transform .2s}
+.hero-content{position:absolute;left:0;right:0;top:23.5%;pointer-events:none}
+.hero-content>*{pointer-events:auto}
+.route{display:flex;align-items:center;gap:14px;font-size:11px;letter-spacing:2.45px;text-transform:uppercase;font-weight:600;color:#ffb08a}
+.route-map{display:flex;align-items:center;width:89px;gap:0}
+.route-map:before,.route-map:after{content:"";display:block;width:5px;height:5px;border-radius:50%;border:1px solid currentColor;flex-shrink:0}
+.route-map i{height:1px;flex:1;background:currentColor;opacity:.7}
+.route-map svg{width:15px;height:15px;margin:0 3px;fill:currentColor}
+.hero h1{font-family:var(--serif);font-size:clamp(89px,8.25vw,144px);font-weight:400;line-height:.93;letter-spacing:-.065em;margin:30px 0 25px -5px;width:fit-content}
+.hero h1 em{color:#ffae85;font-weight:400;letter-spacing:-.068em}
+.hero-copy{font-size:clamp(16px,1.31vw,21px);line-height:1.62;font-weight:400;color:#c9c3cf;letter-spacing:-.18px;max-width:25em}
+.hero-cta{margin-top:32px;gap:31px;min-height:56px;padding:0 25px 0 28px}
+.hero-cta:hover svg{transform:translateY(3px)}
+.hero-bottom{position:absolute;bottom:5.1%;left:0;right:0;display:flex;align-items:center;justify-content:space-between}
+.scene-info{display:flex;align-items:center;gap:11px;color:#b9b0be;font-size:12px;letter-spacing:.28px}
+.scene-info svg{width:19px;height:19px;color:#e9a186;stroke-width:1.45}
+.scene-info .dot{width:3px;height:3px;border-radius:50%;background:#a799a8}
+.scene-info .time{font-variant-numeric:tabular-nums}
+.scene-controls{display:flex;align-items:center;gap:10px}
+.slide-counter{display:flex;align-items:center;gap:12px;margin-right:15px;font-size:12px;font-variant-numeric:tabular-nums;letter-spacing:.7px}
+.slide-counter .total{color:#a69aa9}
+.slide-track{width:74px;height:1px;background:#ffffff42}
+.slide-track i{display:block;width:33.333%;height:1px;background:#ffad82;transition:transform .5s}
+.circle-btn{width:43px;height:43px;border:1px solid #ffffff59;border-radius:50%;display:grid;place-items:center;transition:color .2s,background .2s,border-color .2s}
+.circle-btn:hover{background:var(--paper);border-color:var(--paper);color:var(--ink)}
+.circle-btn .icon{width:19px;height:19px;stroke-width:1.4}
+.features{background:#151421;border-top:1px solid #ffffff10;border-bottom:1px solid #ffffff10}
+.features-grid{display:grid;grid-template-columns:repeat(3,1fr);padding:52px 0 55px}
+.feature{display:grid;grid-template-columns:48px 1fr;align-items:start;gap:21px;padding-right:10%}
+.feature+.feature{border-left:1px solid var(--line);padding-left:12%;padding-right:7%}
+.feature:last-child{padding-right:0}
+.feature-icon{width:46px;height:46px;stroke:var(--accent);stroke-linecap:round;stroke-linejoin:round;fill:none;stroke-width:1.45}
+.feature h3{font:400 clamp(23px,2vw,30px)/1.13 var(--serif);letter-spacing:-.8px;margin:0 0 10px}
+.feature p{color:var(--muted);font-size:14px;line-height:1.6;letter-spacing:-.09px;max-width:250px}
+.schedule{padding:116px 0 122px;background:#f4eee3;color:#221d29}
+.schedule .eyebrow{color:#a14b34}
+.schedule .section-aside{color:#6f6671}
+.schedule-heading-route{display:flex;align-items:center;gap:12px;font-size:14px;margin-bottom:7px}
+.schedule-heading-route .icon{color:#a14b34}
+.schedule-heading-route .mini-line{width:65px;border-top:1px dashed #ad8e7c}
+.table-wrap{width:100%}
+table{border-collapse:collapse;width:100%;text-align:left;white-space:nowrap}
+th{font-size:11px;letter-spacing:1.5px;text-transform:uppercase;color:#837782;font-weight:500;padding:0 0 19px}
+td{font-size:16px;letter-spacing:-.3px;padding:24px 0;border-top:1px solid #30213428}
+tr:last-child td{border-bottom:1px solid #30213428}
+td:first-child{width:22%}
+td .day{color:#80717b;font-size:13px;display:inline-block;margin-right:15px;min-width:31px}
+td .clock{font-size:22px;letter-spacing:-.7px;font-variant-numeric:tabular-nums}
+td sup{color:#ac503c;font-size:11px;font-weight:500;vertical-align:top;position:relative;top:3px;margin-left:3px}
+td .duration{font-size:14px;color:#776a76}
+td .price{font-weight:500}
+td:last-child{text-align:right}
+.select-trip{display:inline-flex;align-items:center;justify-content:center;gap:21px;border:1px solid #30213445;border-radius:50px;padding:12px 18px;font-weight:500;font-size:14px;transition:all .2s}
+.select-trip .icon{width:16px;height:16px}
+.select-trip:hover{background:#251c2a;color:#fff1e3;border-color:#251c2a}
+.schedule-note{margin-top:22px;color:#82737b;font-size:13px}
+.fares{padding:116px 0 126px}
+.fare-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:23px}
+.fare-card{border:1px solid var(--line);border-radius:17px;overflow:hidden;background:#191824;display:flex;flex-direction:column;position:relative}
+.fare-card.featured{border-color:#ff9a706b;background:#211a27}
+.fare-photo{position:relative;aspect-ratio:2.3;overflow:hidden}
+.fare-photo svg{width:100%;height:100%}
+.fare-badge{position:absolute;right:17px;top:17px;display:flex;align-items:center;gap:7px;padding:9px 13px;background:#ffab80;color:#241825;border-radius:100px;font-size:10px;font-weight:600;text-transform:uppercase;letter-spacing:1.2px}
+.fare-badge svg{height:11px;width:11px;fill:currentColor}
+.fare-body{padding:29px clamp(23px,2.3vw,39px) 32px;flex:1;display:flex;flex-direction:column}
+.fare-body h3{font:400 clamp(29px,2.65vw,39px)/1.1 var(--serif);letter-spacing:-1.2px}
+.fare-desc{color:var(--muted);font-size:14px;line-height:1.55;margin-top:10px;min-height:44px}
+.fare-price{display:flex;align-items:baseline;gap:9px;margin:22px 0}
+.fare-price strong{font-size:38px;font-weight:400;letter-spacing:-1.9px}
+.fare-price span{font-size:13px;color:var(--muted)}
+.fare-list{padding:22px 0 27px;margin:0;list-style:none;border-top:1px solid var(--line);display:grid;gap:15px;font-size:14px;color:#d1cad6}
+.fare-list li{display:flex;gap:12px;align-items:center}
+.fare-list svg{width:15px;height:15px;stroke:var(--accent)}
+.fare-body .pill{margin-top:auto;width:100%;min-height:49px;font-size:14px}
+.fare-body .outline{border-color:#ffffff45}
+.quote-section{position:relative;isolation:isolate;overflow:hidden;text-align:center;padding:111px 0 118px;background:linear-gradient(180deg,#1e1931,#44243e 70%,#a24b54)}
+.quote-landscape{position:absolute;z-index:-1;inset:0;width:100%;height:100%}
+.quote-section figure{max-width:842px;margin:auto;padding:0 35px}
+.quote-star{width:32px;height:32px;color:#ffae84;fill:currentColor;margin:0 auto 30px}
+.quote-section blockquote{font:italic 400 clamp(32px,3.4vw,54px)/1.22 var(--serif);letter-spacing:-1.4px;text-wrap:balance}
+.quote-section figcaption{display:flex;flex-direction:column;gap:7px;font-size:14px;margin-top:32px}
+.quote-section figcaption span{font-size:12px;color:#cbb4c1;letter-spacing:.35px}
+.footer{padding:53px 0 32px}
+.footer-top,.footer-bottom{display:flex;justify-content:space-between;align-items:center;gap:25px}
+.footer-top{padding-bottom:43px;border-bottom:1px solid var(--line)}
+.footer-top .brand{font-size:24px}
+.footer-top .nav-links{gap:36px}
+.footer-bottom{padding-top:24px;color:#928d9e;font-size:12px}
+.footer-bottom a{display:flex;align-items:center;gap:8px;transition:color .2s}
+.footer-bottom a:hover{color:var(--accent)}
+.footer-bottom .icon{width:15px;height:15px}
+dialog{border:1px solid #514152;overflow:visible;background:#1b1826;color:var(--paper);width:min(490px,92vw);padding:0;border-radius:22px;box-shadow:0 20px 100px #0008}
+dialog::backdrop{background:#090711bf;backdrop-filter:blur(7px)}
+body:has(dialog[open]){overflow:hidden}
+.dialog-inner{padding:36px;max-height:90dvh;overflow:auto;border-radius:22px}
+.dialog-close{position:absolute;right:23px;top:23px;width:34px;height:34px;z-index:2}
+.dialog-close .icon{width:16px}
+.dialog-inner .eyebrow{font-size:10px;margin:7px 0 18px}
+.dialog-inner h2{font:400 42px/1.05 var(--serif);letter-spacing:-2px;margin-bottom:15px}
+.dialog-route{font-size:14px;color:#c1b4c6;display:flex;align-items:center;gap:10px;margin-bottom:28px}
+.dialog-route svg{color:var(--accent);width:17px}
+.dialog-field{display:grid;gap:9px;margin:0 0 20px}
+.dialog-field label,.traveler-row label{font-size:13px;color:#c8c0ce}
+.dialog-field select{appearance:none;min-width:0;width:100%;color:var(--paper);border-radius:10px;padding:14px 37px 14px 14px;font-size:15px;background:#282231;border:1px solid #ffffff24;cursor:pointer}
+.select-box{position:relative}
+.select-box>.icon{position:absolute;right:14px;top:15px;pointer-events:none;width:17px;height:17px}
+.traveler-row,.total-row{display:flex;justify-content:space-between;align-items:center}
+.traveler-count{display:flex;align-items:center;gap:14px}
+.traveler-count output{font-variant-numeric:tabular-nums;min-width:17px;text-align:center}
+.traveler-count .circle-btn{height:32px;width:32px;font-size:19px}
+.traveler-count .circle-btn:disabled{opacity:.3;cursor:default}
+.total-row{padding:24px 0;margin-top:25px;border-top:1px solid var(--line);font-size:15px}
+.total-row strong{font-size:26px;font-weight:400;letter-spacing:-1px}
+.dialog-inner .pill{width:100%}
+.dialog-note{font-size:12px;color:#a39aaa;text-align:center;line-height:1.5;margin-top:15px}
+.confirmed{padding-top:15px}
+.confirmed p{font-size:15px;line-height:1.6;color:#c1b4c6}
+.ticket{border:1px dashed #ffb18d75;padding:22px 20px;margin:25px 0;background:#ff996e09;border-radius:11px}
+.ticket-row{display:flex;justify-content:space-between;padding:7px 0;gap:14px;font-size:14px}
+.ticket-row span{color:#b5a6b8}
+.ticket-row strong{font-weight:400;text-align:right}
+[hidden]{display:none!important}
+@media(min-width:1732px){
+  .hero-content{top:23%}
+  .hero-art{width:100%;height:auto;min-height:100%;top:50%;transform:translateY(-50%)}
+}
+@media(max-width:1100px){
+  .wrap{width:89%}
+  .hero{height:70vw;min-height:700px}
+  .hero h1{font-size:clamp(78px,8.8vw,96px)}
+  .hero-content{top:24%}
+  .hero-copy{max-width:345px}
+  .feature{grid-template-columns:38px 1fr;gap:14px;padding-right:6%}
+  .feature+.feature{padding-left:7%;padding-right:4%}
+  .feature:last-child{padding-right:0}
+  .feature-icon{width:38px;height:38px}
+  .hero:before{background:linear-gradient(90deg,#100e1deF 0%,#100e1ddd 25%,#100e1d8c 39%,transparent 64%),linear-gradient(0deg,#0d0c18f5 0%,transparent 23%),linear-gradient(180deg,#0c0b1855,transparent 25%)}
+}
+@media(max-width:850px){
+  .header{height:80px}
+  .brand{font-size:22px;gap:8px}
+  .brand-mark{width:37px}
+  .nav-links{gap:25px}
+  .nav-links a{font-size:13px}
+  .header .pill{min-height:40px;padding:0 16px;gap:12px;font-size:13px}
+  .hero{min-height:680px}
+  .hero-content{top:23%}
+  .hero h1{font-size:77px}
+  .hero-copy{font-size:16px;max-width:315px}
+  .hero-art{width:112%;left:-8%}
+  .features-grid{gap:0;padding:42px 0}
+  .feature{display:block}
+  .feature-icon{margin-bottom:17px}
+  .feature h3{font-size:23px}
+  .feature p{font-size:13px}
+  .feature+.feature{padding-left:9%}
+  .schedule,.fares{padding:82px 0}
+  .fare-grid{gap:13px}
+  .fare-body{padding:22px 18px}
+  .fare-body h3{font-size:27px}
+  .fare-list{font-size:13px}
+  .fare-desc{font-size:13px;min-height:60px}
+  .fare-list li{gap:7px}
+  .fare-badge{top:10px;right:10px;font-size:9px;letter-spacing:1px;padding:8px 10px}
+  .fare-body .pill{gap:12px;padding:0 12px}
+  .schedule-heading-route{display:none}
+  th{font-size:10px}
+  td .day{display:none}
+  .footer-top .nav-links{gap:23px}
+}
+@media(max-width:700px){
+  .wrap{width:88%}
+  .header{height:74px;display:flex;justify-content:space-between}
+  .header-actions{gap:15px}
+  .brand{font-size:22px}
+  .header .pill{font-size:12px;padding:0 15px;min-height:37px;gap:10px}
+  .header .pill .icon{width:15px;height:15px}
+  .menu-toggle{display:flex}
+  .menu-toggle[aria-expanded="true"] span:first-child{transform:translateY(3.5px) rotate(45deg)}
+  .menu-toggle[aria-expanded="true"] span:last-child{transform:translateY(-3.5px) rotate(-45deg)}
+  .header .nav-links{position:absolute;top:69px;left:0;right:0;border-radius:14px;padding:12px 22px;background:#211d30;border:1px solid #ffffff22;flex-direction:column;align-items:stretch;gap:0;box-shadow:0 15px 40px #0004;display:none}
+  .header .nav-links.open{display:flex}
+  .header .nav-links a{font-size:16px;padding:15px 0}
+  .header .nav-links a+a{border-top:1px solid #ffffff14}
+  .hero{height:auto;min-height:0;max-height:none;padding-bottom:clamp(320px,75vw,465px);background:linear-gradient(#101020,#21162e 55%,#311e37)}
+  .hero-content{position:relative;top:auto;left:auto;right:auto;margin:53px auto 0}
+  .hero h1{font-size:clamp(65px,14vw,88px);margin:24px 0 20px -3px;line-height:.95;letter-spacing:-.065em}
+  .route{font-size:10px;letter-spacing:2px;gap:11px}
+  .route-map{width:72px}
+  .hero-copy{font-size:16px;max-width:365px}
+  .hero-cta{min-height:50px;margin-top:25px;font-size:14px;padding:0 23px;gap:28px}
+  .hero-art{inset:auto -4% 0 auto;width:175%;height:auto;aspect-ratio:1440/840;min-width:690px;max-width:1060px;mask-image:linear-gradient(transparent,#000 26%);-webkit-mask-image:linear-gradient(transparent,#000 26%)}
+  .hero:before{background:linear-gradient(0deg,#0f0d1dea 0%,transparent 16%),linear-gradient(120deg,#100e1d77 11%,transparent 64%)}
+  .hero-bottom{bottom:20px}
+  .scene-info{font-size:11px;gap:7px}
+  .scene-info svg{width:17px;height:17px}
+  .scene-controls{gap:8px}
+  .scene-controls .circle-btn{width:37px;height:37px}
+  .slide-counter{font-size:11px;gap:7px;margin-right:5px}
+  .slide-track{width:35px}
+  .features-grid{display:block;padding:18px 0}
+  .feature,.feature+.feature{padding:27px 0;display:grid;grid-template-columns:42px 1fr;gap:20px}
+  .feature+.feature{border-left:none;border-top:1px solid var(--line)}
+  .feature h3{font-size:25px;margin-bottom:7px}
+  .feature p{font-size:14px;max-width:350px}
+  .feature-icon{width:40px;height:40px}
+  .schedule,.fares{padding:70px 0}
+  .section-title{display:block;margin-bottom:36px}
+  .section-title .eyebrow{margin-bottom:15px;font-size:10px}
+  .section-aside{margin-top:18px}
+  .display{font-size:clamp(42px,9.3vw,60px)}
+  th{font-size:9px;letter-spacing:.9px;padding-bottom:15px}
+  td{font-size:14px;padding:20px 0;letter-spacing:-.2px}
+  td .clock{font-size:17px}
+  td sup{font-size:9px;top:1px;margin-left:1px}
+  td:first-child{width:23%}
+  th:nth-child(4),td:nth-child(4){display:none}
+  .select-trip{width:34px;height:34px;padding:0;border-radius:50%;gap:0}
+  .select-trip span{display:none}
+  .schedule-note{font-size:12px;margin-top:17px}
+  .fare-grid{grid-template-columns:1fr;gap:24px}
+  .fare-body{padding:26px}
+  .fare-body h3{font-size:32px}
+  .fare-desc{min-height:0;font-size:14px}
+  .fare-list{font-size:14px}
+  .fare-photo{aspect-ratio:2.65}
+  .fare-badge{top:17px;right:17px;font-size:10px;padding:9px 13px}
+  .quote-section{padding:85px 0 100px}
+  .quote-section figure{padding:0 25px}
+  .quote-section blockquote{font-size:clamp(30px,6vw,41px);letter-spacing:-1px}
+  .footer{padding:40px 0 30px}
+  .footer-top{flex-wrap:wrap;gap:30px;justify-content:space-between;padding-bottom:32px}
+  .footer-top .nav-links{order:3;width:100%;gap:27px}
+  .footer-top .pill{font-size:13px;padding:0 16px;min-height:40px;gap:10px}
+  .footer-bottom{font-size:11px}
+}
+@media(max-width:380px){
+  .brand{font-size:20px;gap:6px}
+  .brand-mark{width:33px}
+  .header-actions{gap:10px}
+  .hero-content{margin-top:40px}
+  .hero h1{font-size:61px}
+  .hero-copy{font-size:15px}
+  .hero-art{right:-10%}
+  .scene-info{font-size:10px}
+  .slide-counter{display:none}
+  .dialog-inner{padding:28px 22px}
+  .dialog-inner h2{font-size:37px}
+  .footer-top .nav-links{gap:20px}
+}
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{scroll-behavior:auto!important;transition:none!important;animation:none!important}
+}
+</style>
+</head>
+<body>
+<svg class="defs" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <symbol id="brand" viewBox="0 0 48 38">
+      <path fill="currentColor" d="M8.2 18.8a17 17 0 0 1 33.8 0H8.2Zm-2.6 3h37.9l-2.4 3.6H3.2l2.4-3.6Zm-3.3 6.1h35.4l-3.2 3.6H0l2.3-3.6Zm6.1 6.1h22.1l-2.9 2.8H6.3L8.4 34Z"/>
+      <path d="M13 22 26.5 11 34 22H13Z" fill="#151324"/>
+      <path d="m17 20 9.5-9-3.8 9H17Z" fill="currentColor"/>
+    </symbol>
+    <symbol id="arrow-up-right" viewBox="0 0 24 24"><path d="M5 19 19 5M5 5h14v14"/></symbol>
+    <symbol id="arrow-right" viewBox="0 0 24 24"><path d="M3 12h18m-7-7 7 7-7 7"/></symbol>
+    <symbol id="arrow-left" viewBox="0 0 24 24"><path d="M21 12H3m7 7-7-7 7-7"/></symbol>
+    <symbol id="arrow-down" viewBox="0 0 24 24"><path d="M12 3v18m-7-7 7 7 7-7"/></symbol>
+    <symbol id="arrow-up" viewBox="0 0 24 24"><path d="M12 21V3m-7 7 7-7 7 7"/></symbol>
+    <symbol id="check" viewBox="0 0 24 24"><path d="m4 12 5 5L20 6"/></symbol>
+    <symbol id="star" viewBox="0 0 24 24"><path d="M12 0c1.4 8.7 3.3 10.6 12 12-8.7 1.4-10.6 3.3-12 12C10.6 15.3 8.7 13.4 0 12 8.7 10.6 10.6 8.7 12 0Z"/></symbol>
+    <symbol id="sunset" viewBox="0 0 24 24"><path d="M2 17h20M5 21h14M6 17a6 6 0 0 1 12 0M12 3v4M3.5 8l2.8 2.5M20.5 8l-2.8 2.5M1 13l2 .5m20-.5-2 .5"/></symbol>
+    <symbol id="moon" viewBox="0 0 24 24"><path d="M20.5 14.7A9 9 0 0 1 9.3 3.5a9 9 0 1 0 11.2 11.2ZM17 3v5m-2.5-2.5h5"/></symbol>
+    <symbol id="chevron" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+  </defs>
+</svg>
+
+<main>
+<section class="hero" id="top" data-scene="0" aria-label="Dune Line overnight train">
+  <svg class="hero-art" id="landscape" viewBox="0 0 1440 840" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="An ivory and vermilion express train sweeps across desert dunes beneath a striped setting sun, with the glowing towers of Nova City on the horizon.">
+    <defs>
+      <linearGradient id="sky" x2="0" y2="1">
+        <stop stop-color="var(--sky1)"/>
+        <stop offset=".18" stop-color="var(--sky2)"/>
+        <stop offset=".395" stop-color="var(--sky3)"/>
+        <stop offset=".515" stop-color="var(--sky4)"/>
+        <stop offset=".595" stop-color="var(--sky5)"/>
+        <stop offset=".79" stop-color="var(--sanddark)"/>
+        <stop offset="1" stop-color="#141020"/>
+      </linearGradient>
+      <radialGradient id="sunAura">
+        <stop stop-color="var(--glow)" stop-opacity=".83"/>
+        <stop offset=".42" stop-color="var(--glow)" stop-opacity=".48"/>
+        <stop offset="1" stop-color="var(--glow)" stop-opacity="0"/>
+      </radialGradient>
+      <linearGradient id="sunColor" x2="0" y2="1">
+        <stop stop-color="var(--sun1)"/>
+        <stop offset=".49" stop-color="var(--sun2)"/>
+        <stop offset="1" stop-color="var(--sun3)"/>
+      </linearGradient>
+      <linearGradient id="sunStripes" x2="0" y2="1">
+        <stop stop-color="var(--sky4)"/>
+        <stop offset="1" stop-color="var(--sky5)"/>
+      </linearGradient>
+      <linearGradient id="cloudPaint">
+        <stop stop-color="var(--haze)" stop-opacity="0"/>
+        <stop offset=".5" stop-color="var(--haze)"/>
+        <stop offset="1" stop-color="var(--haze)" stop-opacity="0"/>
+      </linearGradient>
+      <linearGradient id="shoot">
+        <stop stop-color="#ffdfb5" stop-opacity="0"/>
+        <stop offset="1" stop-color="#ffdfb5"/>
+      </linearGradient>
+      <linearGradient id="cityFog" x2="0" y2="1">
+        <stop stop-color="var(--haze)" stop-opacity="0"/>
+        <stop offset="1" stop-color="var(--haze)" stop-opacity=".8"/>
+      </linearGradient>
+      <linearGradient id="tower" x2="1" y2=".3">
+        <stop stop-color="var(--city2)"/>
+        <stop offset=".4" stop-color="var(--city3)"/>
+        <stop offset="1" stop-color="#271b36"/>
+      </linearGradient>
+      <linearGradient id="dune" x2=".12" y2="1">
+        <stop stop-color="var(--sandlit)"/>
+        <stop offset=".25" stop-color="var(--sand)"/>
+        <stop offset="1" stop-color="var(--sanddark)"/>
+      </linearGradient>
+      <linearGradient id="duneShade" x2=".1" y2="1">
+        <stop stop-color="var(--sanddark)"/>
+        <stop offset="1" stop-color="#21182b"/>
+      </linearGradient>
+      <linearGradient id="earth" x2=".18" y2="1">
+        <stop stop-color="#8a3c3b"/>
+        <stop offset=".4" stop-color="#3a1f30"/>
+        <stop offset="1" stop-color="#10101e"/>
+      </linearGradient>
+      <linearGradient id="frontTrain" x1=".2" y1="0" x2=".4" y2="1">
+        <stop stop-color="#fff4cc"/>
+        <stop offset=".26" stop-color="#f2c095"/>
+        <stop offset=".55" stop-color="#fbe2b5"/>
+        <stop offset=".75" stop-color="#d29072"/>
+        <stop offset="1" stop-color="#664051"/>
+      </linearGradient>
+      <linearGradient id="trainSide" x1="0" y1="0" x2="0" y2="1">
+        <stop stop-color="#ffe2b0"/>
+        <stop offset=".23" stop-color="#de9f7e"/>
+        <stop offset=".52" stop-color="#fbcda1"/>
+        <stop offset=".75" stop-color="#cc816d"/>
+        <stop offset="1" stop-color="#61394b"/>
+      </linearGradient>
+      <linearGradient id="roof" x2=".04" y2="1">
+        <stop stop-color="#fff1c5"/>
+        <stop offset=".31" stop-color="#ffcf96"/>
+        <stop offset=".7" stop-color="#b96c64"/>
+        <stop offset="1" stop-color="#704054"/>
+      </linearGradient>
+      <linearGradient id="glass" x1=".1" y1="0" x2=".8" y2="1">
+        <stop stop-color="#ad5d61"/>
+        <stop offset=".22" stop-color="#5b3953"/>
+        <stop offset=".55" stop-color="#29223c"/>
+        <stop offset="1" stop-color="#121426"/>
+      </linearGradient>
+      <linearGradient id="glassShine" x2=".3" y2="1">
+        <stop stop-color="#ffb175"/>
+        <stop offset=".3" stop-color="#b95f64"/>
+        <stop offset="1" stop-color="#4b2a47"/>
+      </linearGradient>
+      <linearGradient id="windows" x2=".12" y2="1">
+        <stop stop-color="#ff9b51"/>
+        <stop offset=".27" stop-color="#ffe6a2"/>
+        <stop offset=".71" stop-color="#ffb962"/>
+        <stop offset="1" stop-color="#ed6a43"/>
+      </linearGradient>
+      <linearGradient id="stripe" x2=".2" y2="1">
+        <stop stop-color="#ff9c58"/>
+        <stop offset=".35" stop-color="#ff6446"/>
+        <stop offset="1" stop-color="#b33238"/>
+      </linearGradient>
+      <linearGradient id="headBeam">
+        <stop stop-color="#ffb978" stop-opacity="0"/>
+        <stop offset="1" stop-color="#ffd793" stop-opacity=".65"/>
+      </linearGradient>
+      <radialGradient id="lampGlow">
+        <stop stop-color="#fffedc"/>
+        <stop offset=".21" stop-color="#ffdc8b" stop-opacity=".85"/>
+        <stop offset=".5" stop-color="#ff9250" stop-opacity=".34"/>
+        <stop offset="1" stop-color="#ff803b" stop-opacity="0"/>
+      </radialGradient>
+      <linearGradient id="railGlow">
+        <stop stop-color="#ff7042" stop-opacity="0"/>
+        <stop offset=".44" stop-color="#ff8b4a"/>
+        <stop offset=".8" stop-color="#ffc16d"/>
+        <stop offset="1" stop-color="#ee6142"/>
+      </linearGradient>
+      <clipPath id="sunClip"><circle cx="982" cy="368" r="151"/></clipPath>
+      <clipPath id="windshieldClip"><path d="M677 559C712 522 746 488 782 474Q803 466 849 469Q829 477 816 493L782 540Q778 546 766 545Q723 543 677 559Z"/></clipPath>
+      <filter id="softGlow" x="-100%" y="-100%" width="300%" height="300%">
+        <feGaussianBlur stdDeviation="3"/>
+      </filter>
+      <filter id="neonGlow" x="-100%" y="-100%" width="300%" height="300%">
+        <feGaussianBlur stdDeviation="1.8" result="blur"/>
+        <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+      </filter>
+    </defs>
+
+    <!-- The sky and the last light of the desert -->
+    <path fill="url(#sky)" d="M0 0h1440v840H0z"/>
+    <ellipse cx="972" cy="389" rx="523" ry="386" fill="url(#sunAura)" opacity=".75"/>
+    <g id="stars"></g>
+    <g id="nightStars"></g>
+    <g fill="#ffe6cb">
+      <use href="#star" x="730" y="145" width="8" height="8" opacity=".8"/>
+      <use href="#star" x="1141" y="117" width="6" height="6" opacity=".9"/>
+      <use href="#star" x="1314" y="178" width="8" height="8" opacity=".75"/>
+      <use href="#star" x="860" y="89" width="5" height="5" opacity=".7"/>
+      <use href="#star" x="603" y="238" width="6" height="6" opacity=".75"/>
+    </g>
+    <g opacity=".67">
+      <path d="m790 132 114-38" stroke="url(#shoot)" stroke-width="1.2"/>
+      <circle cx="904" cy="94" r="1" fill="#fff4df"/>
+      <path d="m1190 189 52-17" stroke="url(#shoot)" stroke-width=".7"/>
+    </g>
+    <g id="celestial">
+      <circle cx="982" cy="368" r="151" fill="url(#sunColor)"/>
+      <g clip-path="url(#sunClip)" id="sunBands" fill="url(#sunStripes)">
+        <path d="M810 354h344v2H810zm0 15h344v3H810zm0 16h344v4H810zm0 17h344v5H810zm0 18h344v7H810zm0 20h344v9H810zm0 22h344v12H810zm0 25h344v15H810z" opacity=".96"/>
+      </g>
+      <g clip-path="url(#sunClip)" id="moonShade">
+        <circle cx="1044" cy="324" r="139" fill="#21274b"/>
+        <circle cx="913" cy="427" r="15" fill="#9c86c0" opacity=".37"/>
+        <circle cx="890" cy="385" r="9" fill="#9c86c0" opacity=".4"/>
+      </g>
+    </g>
+    <g fill="url(#cloudPaint)">
+      <path opacity=".27" d="M476 305q74-7 123-9l54-7 56 3 100 12 91 3-147 3-124-3Z"/>
+      <path opacity=".26" d="m566 321 84-5 55 5 141 4-155 1Z"/>
+      <path opacity=".39" d="m1053 283 84-8 54-1 63-12 34 2 48-4 115 19-99 2-45 5-105-3Z"/>
+      <path opacity=".24" d="m1081 295 85-6 75-1 44 7-113-2Z"/>
+      <path opacity=".34" d="m674 368 57-5 37 2 63 2 85 5-113 1Z"/>
+      <path opacity=".34" d="m878 394 98-2 75 4 66-1 94-4 123 9-211 4Z"/>
+      <path opacity=".25" d="m1203 333 121-8 47 2 69 6v6Z"/>
+      <path opacity=".55" d="m506 412 208-7 52 4 98 4 103 2-107 4-143-5Z"/>
+    </g>
+
+    <!-- Sandstone escarpments -->
+    <path fill="var(--rock1)" d="M0 430 332 386l118 27 79-13 95 36 58-9 49 5 52-14 11-8 18-2 15-29 12-2 5-10 22-2 6 4 12 2 9 40 13 3 9 19 34 4 26-12 32-2 12-12 22-1 10-23 16-1 7 5 11 30 23 4 28 15 79 4 158-53 83 29v150H0Z"/>
+    <path fill="var(--rock2)" d="M0 447 390 395l100 18 30-24 48-13 30 2 15-13 19-2 12-33 31-4 7 4 26-1 10 9 5 41 20 2 17 28 10-1 16 21 34 6 35 20 79 13 65-12 16-19 18-6 7-14 18 3 9 32 37 8 65 9 76 12 183-23 69-44v172H0Z"/>
+    <path fill="var(--ridge)" opacity=".75" d="m599 378 14-13 19-2 12-33 31-4 7 4 26-1 10 9 5 41 20 2 17 28 10-1 16 21-23-16-7 2-19-26-22-4-7-42-22-4-19-5-20 4-9 29Z"/>
+    <path fill="var(--rock3)" opacity=".78" d="m645 343 8-2-5 57-18 30-12 2 15-39Zm20-3 13-3-4 79-12 6 6-53Zm23 1 16 3 9 53 16 20-8 5-16-18-4-24-13-7Z"/>
+    <path fill="var(--rock3)" d="M0 476 328 391l98 13 49-9 23 12 23 17 42 11 7-18 19-12 27 1 14 4 6 32 19 10 7 15 65 5 62 25 63 5 48 13 169-26 153 5 82-22 136-5v131H0Z"/>
+    <path fill="var(--ridge)" opacity=".42" d="M521 424 563 435l7-18 19-12 27 1 14 4 6 32 19 10 7 15 65 5 62 25-68-20-63-5-10-15-20-9-6-34-34-3-12 10-12 18Z"/>
+
+    <!-- Nova City: layered blocks, aerials, and luminous façades -->
+    <g id="cityBack"></g>
+    <g id="cityMid"></g>
+    <g id="towers">
+      <path fill="url(#tower)" d="M1122 465V351h7v-16l9-5 8 6v12h7v14h8v103Z"/>
+      <path fill="var(--citylight)" opacity=".8" d="M1128 351h2v79h-2zm10-22h1v-25h-1zm7 12h1v40h-1Z"/>
+      <path fill="var(--neon)" d="M1134 341h3v48h-3zm7 18h3v33h-3Z" filter="url(#neonGlow)"/>
+      <path fill="url(#tower)" d="M1172 478V318h6v-18l8-5 5-14 6 14 10 6v25h5v152Z"/>
+      <path fill="#f79670" opacity=".7" d="M1176 326h2v95h-2zm10-26h2v98h-2zm5-17h1v-30h-1Z"/>
+      <path d="M1193 300v67m7-56v43" stroke="var(--neon)" stroke-width="2" filter="url(#neonGlow)"/>
+      <path d="M1181 339h22m-22 6h22m-22 6h22m-22 6h22" stroke="var(--citylight)" opacity=".64"/>
+      <path fill="url(#tower)" d="M1228 477V307l8-9v-23l7-5v-21l7-8 5-29 4 29 7 8v30l7 8v23l8 6v161Z"/>
+      <path fill="#351e3c" d="M1255 213v265h26V316l-8-6v-23l-7-8v-30l-7-8Z"/>
+      <path fill="var(--citylight)" d="M1254 214h1v-31h-1zm-12 61h2v72h-2zm-8 34h2v69h-2zm28-53h1v81h-1Z"/>
+      <path d="M1253 239v142m5-133v74m-11-48v45" stroke="var(--neon)" stroke-width="1.9" filter="url(#neonGlow)"/>
+      <path d="M1238 315h32m-31 6h32m-31 6h32m-31 6h32m-31 6h32" stroke="#ff9c92" opacity=".6" stroke-width=".8"/>
+      <circle cx="1254.5" cy="183" r="2" fill="#ffbe9d" filter="url(#neonGlow)"/>
+      <path fill="url(#tower)" d="M1290 470V334l11-1v-17h4v-25h16v24h7v12l7 11v132Z"/>
+      <path d="M1306 294h13v67h-13zm7-4v-31" stroke="var(--citylight)" fill="none" stroke-width="1.3"/>
+      <path d="M1294 342h35m-35 6h35m-35 6h35m-35 6h35m-35 6h35" stroke="var(--neon)" opacity=".8"/>
+      <path fill="url(#tower)" d="M1352 475V307l8-11 5-26 8-5v-23h8v24l11 10 6 38 8 6v155Z"/>
+      <path d="M1376 242v-30m-2 56-4 83m13-74 6 65" fill="none" stroke="var(--citylight)" stroke-width="1.4"/>
+      <path d="M1365 297h24m-25 5h26m-27 5h28m-29 5h30m-31 5h32m-33 5h34" stroke="var(--neon)" filter="url(#neonGlow)"/>
+      <path fill="#271c33" d="M1379 267v210h27V320l-8-6-6-38Z" opacity=".56"/>
+      <path fill="url(#tower)" d="M1414 470V289l9-6 6-32 8 36 8 9v174Z"/>
+      <path d="M1426 290v97m4-123v-37m6 70v45" stroke="var(--neon)" stroke-width="2"/>
+    </g>
+    <g id="cityFront"></g>
+    <path fill="url(#cityFog)" opacity=".55" d="M1000 395h440v96h-440Z"/>
+    <path fill="var(--rock3)" d="m946 474 114-4 95-8 75 3 70-11 73 5 67-9v81H946Z"/>
+    <path fill="var(--ridge)" opacity=".65" d="m1050 473 71-6 72 2 112-10 63 4 72-6v2l-72 6-66-3-104 10-72-3Z"/>
+
+    <!-- The dunes -->
+    <path fill="url(#dune)" d="M0 486q171-56 362-9t299 21q100-25 192-10 70 13 149 17 153 8 274-12t164-18v208H0Z"/>
+    <path fill="var(--sanddark)" d="M175 510q224-58 355-13 85 29 161 20t124-25q-44 37-92 45t-150 11l-208-10Z"/>
+    <path fill="var(--sandlit)" d="M415 483q75 2 131 20t107 16q-50 8-116-11t-122-25Z"/>
+    <path fill="url(#dune)" d="M0 543q129-12 314 16 159 21 303-8 69-13 129-11 102 2 192 36l120 69H0Z"/>
+    <path fill="var(--sanddark)" d="M367 584q111-42 211-35t180-5q-66 16-133 17-91-2-143 19t-115 4Z"/>
+    <path fill="var(--sandlit)" d="M280 600q145-34 246-27 67 8 148-3-69 16-148 10-134-4-246 20Z" opacity=".7"/>
+    <path fill="url(#duneShade)" d="M0 581q107-16 214 16 135 41 276 7 89-24 163-17t145 24l642-38v267H0Z"/>
+    <path fill="var(--sand)" d="M305 619q100 7 185-15 89-24 163-17t145 24q-113-24-162-17t-139 15q-93 26-192 10Z"/>
+    <path fill="#21172a" d="M0 646q204-102 355-34t361 56l724-109v281H0Z"/>
+    <path fill="url(#earth)" d="M0 762q201-51 359-55 123-5 252-14l829-158v305H0Z"/>
+
+    <!-- Ballast, sleepers and converging rails -->
+    <path fill="#171422" d="M0 810 1440 542v35L338 840H0Z"/>
+    <g id="sleepers"></g>
+    <path fill="#2d1a29" d="M0 823 1440 545v7L0 838Z"/>
+    <path fill="url(#railGlow)" d="M0 816 1440 544v2L0 821Z"/>
+    <path fill="#090d19" d="M164 840 1440 553v8L253 840Z"/>
+    <path fill="url(#railGlow)" d="M165 840 1440 551v3L195 840Z"/>
+    <path fill="#2b1828" d="M427 840 1440 564v10L513 840Z"/>
+    <path fill="url(#railGlow)" d="M412 840 1440 562v2L435 840Z"/>
+    <path d="M607 839 1440 591M926 822l514-180M1078 782l362-119M508 783l495-125M180 785l414-83" stroke="#9f3e3b" stroke-width="2" opacity=".56"/>
+    <path d="M837 833l603-219m-208 173 208-77M64 781l470-79m-426 53 272-22" stroke="#ed6d46" opacity=".36"/>
+    <g id="sandSpecks"></g>
+
+    <!-- Dune Line express -->
+    <g id="express">
+      <path fill="#090d19" d="M627 646q15 43 64 47l113-8 636-141v-18L831 583Z"/>
+      <path fill="#27192a" d="m746 659 694-125v13L761 694Z"/>
+      <g id="carriages"></g>
+      <g id="wheelwork">
+        <path d="m749 658 128-21 9 32-111 21-28-7Z" fill="#100f1b"/>
+        <path d="m761 669 123-22m-109 31 113-24" stroke="#5c3340" stroke-width="3"/>
+        <ellipse cx="793" cy="676" rx="22" ry="15" fill="#0a0e19"/>
+        <ellipse cx="793" cy="675" rx="12" ry="9" fill="#332338"/>
+        <ellipse cx="855" cy="665" rx="19" ry="13" fill="#0a0e19"/>
+        <ellipse cx="855" cy="665" rx="10" ry="7" fill="#442839"/>
+        <path d="m916 631 87-16 4 26-87 17Z" fill="#0c0f1b"/>
+        <path d="m925 637 78-13" stroke="#663244" stroke-width="3"/>
+        <path d="m932 646 65-12" stroke="#3c2735" stroke-width="4"/>
+        <ellipse cx="945" cy="648" rx="18" ry="12" fill="#0c0e18"/>
+        <ellipse cx="986" cy="638" rx="16" ry="11" fill="#0c0e18"/>
+        <path d="M754 687 1440 544" stroke="#e37350" stroke-width="1.6" opacity=".63"/>
+      </g>
+      <path fill="url(#frontTrain)" d="M1032 462 863 449q-51-6-85 13c-38 19-77 74-116 103-27 19-43 31-45 51-3 29 26 51 58 60 25 7 61 5 102-2l255-55Z"/>
+      <path fill="url(#roof)" d="M1032 462 863 449q-51-6-85 13c-38 19-77 74-116 103 39-16 60-20 99-23l77-60q10-6 42-6l152 8Z"/>
+      <path fill="#f8ba82" d="M629 592q13-14 33-27c39-29 78-84 116-103q34-19 85-13l169 13v3l-173-12q-47-5-77 12c-41 24-69 68-115 105Z"/>
+      <path fill="url(#trainSide)" d="m1032 479-161-5q-27-2-40 15l-42 54-18 52-18 80 279-56Z"/>
+      <path fill="#342038" d="m1029 462 4 1v155l-4 2Z"/>
+      <path fill="url(#glass)" d="M677 559C712 522 746 488 782 474Q803 466 849 469Q829 477 816 493L782 540Q778 546 766 545Q723 543 677 559Z"/>
+      <g clip-path="url(#windshieldClip)">
+        <path fill="url(#glassShine)" d="m681 545 57-66 79-12-62 64Z"/>
+        <path fill="#f9a36e" opacity=".34" d="M672 554q52-24 115-24l11-13q-56 4-116 27Z"/>
+        <path d="m799 467-65 81m84-85-59 83" stroke="#25182b" stroke-width="3"/>
+        <path d="m783 476-50 57m20-31-22 23m82-52-29 37" stroke="#ffa875" opacity=".55"/>
+        <path d="M716 548q11-4 24-1m12-4 12-3" stroke="#d19c78" stroke-width="1.6"/>
+      </g>
+      <path d="M677 559C712 522 746 488 782 474Q803 466 849 469Q829 477 816 493L782 540Q778 546 766 545Q723 543 677 559Z" fill="none" stroke="#3a2332" stroke-width="3"/>
+      <path d="M679 556q55-68 101-85 18-8 67-6" stroke="#ffe2a3" stroke-width="2" fill="none"/>
+      <path fill="#1b192a" d="M811 522q18-26 29-36 5-5 16-5l33 2q6 1 6 8v41q0 5-6 6l-81 6q-9 0-5-9Z"/>
+      <path fill="url(#glass)" d="M815 522q16-23 27-33 4-4 14-4l30 2q4 1 4 6v35q0 5-5 5l-74 6q-5 0-2-5Z"/>
+      <path d="m849 486-21 51m39-51-6 49" stroke="#221b2c" stroke-width="3.3"/>
+      <path fill="#f39a6e" opacity=".26" d="M813 525q38-12 78-12v7l-80 8Z"/>
+      <path fill="#201a2a" d="M906 486q0-4 4-4l122 5v60l-126 8Z"/>
+      <path d="M909 492l122 4m-122 49 122-7" stroke="#714156" stroke-width="1.6"/>
+      <path d="M921 488v61m49-59v57m45-55v51" stroke="#100f1b" stroke-width="3"/>
+      <path fill="#2f2032" d="M924 497h37v39l-37 2Z"/>
+      <g stroke="#99605b" stroke-width="1.2" opacity=".8">
+        <path d="m930 502 25 1m-25 5 25 1m-25 5h25m-25 6h25m-25 6 25-1m-25 7 25-1"/>
+      </g>
+      <path fill="url(#windows)" d="M979 499h25q3 0 3 3v26q0 3-3 3l-25 1q-3 0-3-3v-27q0-3 3-3Z"/>
+      <path d="M994 500v32" stroke="#593442" stroke-width="2"/>
+      <path d="M975 516h32" stroke="#ffebad" stroke-width="1.6"/>
+      <path d="M810 550q68-8 222-13" stroke="#ffd495" stroke-width="1.8" opacity=".6" fill="none"/>
+      <path d="M902 479v133m63-129v115m49-112v108" stroke="#6d3e49" stroke-width="1.5" opacity=".65"/>
+      <path d="M904 479v134m62-131v113m50-109v108" stroke="#ffd798" stroke-width=".8" opacity=".6"/>
+      <path fill="#51283c" d="M938 552h11v3h-11Z"/>
+      <path d="M854 545c-41 10-59 20-75 43q-21 29-56 38-72 18-106-10" fill="none" stroke="#ffedb5" stroke-width="3" opacity=".94"/>
+      <path fill="url(#stripe)" d="M617 615q33 24 91 13 44-8 78-26 54-28 118-35l128-10v33l-134 17q-45 5-102 26-97 36-157 17-20-17-22-35Z"/>
+      <path fill="#752638" d="M628 639q39 20 108 7 28-4 86-24 44-15 81-17l129-18v6l-136 19q-35 3-88 21-128 48-172 16Z"/>
+      <path fill="#332034" d="M636 650q25 21 94 9 46-7 111-27l191-28v15l-255 55q-62 12-102 2-25-7-39-26Z"/>
+      <path fill="#161628" d="m674 675 42 2 54-6 155-33 107-21v5l-270 58-55 6Z"/>
+      <path d="M627 629q48 21 121-3 36-11 72-28 33-15 82-21l129-13" stroke="#ffbc6e" stroke-width="1.5" fill="none"/>
+      <path d="m802 615 97-23 133-17" stroke="#ffcb8a" stroke-width="1.7" fill="none" opacity=".73"/>
+      <path fill="#e2654b" d="M638 587q12-5 21-6l12 5-16 19-31 6q1-11 14-24Z"/>
+      <path fill="#211729" d="M635 590q8-4 18-4l7 3-10 13-23 5q1-7 8-17Z"/>
+      <path fill="#241b2a" d="M721 586q29-13 54-15l-8 19q-31 14-59 13Z"/>
+      <path d="m722 590 43-12-5 8-44 12Z" fill="#fff5b9"/>
+      <path fill="#fff8c8" d="m634 593 19-3-6 9-18 4Z"/>
+      <path fill="#923a3f" d="m663 597 18-3 21 2-6 6-25 2Z"/>
+      <path fill="#ed8759" d="m669 599 12-2 15 1-4 2-18 1Z"/>
+      <path d="M650 575q41-18 71-18 40-2 76 4" stroke="#fff0bd" opacity=".65" fill="none" stroke-width="1.7"/>
+      <path d="M681 555q-21 22-27 31m89-26q34-2 52-14m-24 26q39-12 54-12m-176 50q15 5 35 4" stroke="#b56359" fill="none" stroke-width="1.4" opacity=".78"/>
+      <path d="M711 607q-33 9-65 4" stroke="#ffdfa2" fill="none" stroke-width="1.6"/>
+      <path d="m829 458 192 13m-161-4 164 9" stroke="#ffe0a7" stroke-width="1.2" opacity=".9"/>
+      <path fill="#884c51" d="m877 450 21-5 36 2 9 7Z"/>
+      <path fill="#ffcf8d" d="m877 450 21-5 36 2-2 2-34-1Z"/>
+      <path fill="#ffbd7c" d="m881 470 10-3 102 6 10 4Z"/>
+      <path d="m812 643 220-36" stroke="#e68b64" fill="none"/>
+      <g transform="translate(838 560) skewY(-5)" fill="#74333c">
+        <path d="M0 0h11L8 4H-3Zm-5 6H7L4 10H-8Z"/>
+        <text x="15" y="8" font-family="Arial,sans-serif" font-weight="700" font-size="10.5" letter-spacing="1.8">DUNE LINE</text>
+      </g>
+      <g fill="#ffde8e">
+        <circle cx="812" cy="565" r="2"/>
+        <circle cx="915" cy="560" r="1.7"/>
+        <circle cx="1022" cy="553" r="1.5"/>
+      </g>
+      <path fill="url(#headBeam)" d="m636 596-392 51 24 65 376-112Z" opacity=".42"/>
+      <path fill="url(#headBeam)" d="m720 591-295 50 68 45 252-98Z" opacity=".26"/>
+      <ellipse cx="641" cy="598" rx="54" ry="32" fill="url(#lampGlow)" opacity=".85"/>
+      <ellipse cx="739" cy="588" rx="53" ry="27" fill="url(#lampGlow)" opacity=".7"/>
+      <path d="m632 599 17-5m72 1 39-12" stroke="#fffae5" stroke-width="3.3" stroke-linecap="round"/>
+      <path d="m550 604 151-11m-46 5 153-16" stroke="#ffe3a0" stroke-width=".7" opacity=".55"/>
+    </g>
+    <path fill="#0b0e1c" opacity=".5" d="M0 695q145-50 281-7 124 33 269 6l148-6L0 840Z"/>
+    <path fill="#151221" d="M0 763q124-69 281-40 54 11 127 7l139-12L0 840Z"/>
+    <g opacity=".45">
+      <path d="M35 736q140-38 286-13m-211 49 321-21m-226 38 248-35" stroke="#a34544" fill="none"/>
+      <path d="m971 829 469-171m-368 147 368-138m-179 86 179-80" stroke="#cc6049" fill="none" stroke-width="2"/>
+    </g>
+  </svg>
+
+  <header class="header wrap">
+    <a href="#top" class="brand" aria-label="Dune Line home">
+      <svg class="brand-mark" aria-hidden="true"><use href="#brand"/></svg>
+      Dune Line
+    </a>
+    <nav class="nav-links" id="navigation" aria-label="Main navigation">
+      <a href="#journey">The journey</a>
+      <a href="#timetable">Timetable</a>
+      <a href="#fares">Fares</a>
+    </nav>
+    <div class="header-actions">
+      <button class="pill outline" type="button" data-book>Book a trip <svg class="icon"><use href="#arrow-up-right"/></svg></button>
+      <button type="button" class="menu-toggle" aria-expanded="false" aria-controls="navigation" aria-label="Toggle navigation"><span></span><span></span></button>
+    </div>
+  </header>
+
+  <div class="hero-content wrap">
+    <div class="route">
+      <span>Solara</span>
+      <span class="route-map" aria-hidden="true"><i></i><svg><use href="#star"/></svg><i></i></span>
+      <span>Nova City</span>
+    </div>
+    <h1>Desert dusk.<br><em>Neon dawn.</em></h1>
+    <p class="hero-copy">Fall asleep beneath a sky full of desert stars.<br>Wake up in the electric glow of Nova City.</p>
+    <a class="pill solid hero-cta" href="#timetable">View departures <svg class="icon"><use href="#arrow-down"/></svg></a>
+  </div>
+  <div class="hero-bottom wrap">
+    <div class="scene-info" aria-live="polite">
+      <svg class="icon"><use id="scene-icon" href="#sunset"/></svg>
+      <span class="time" id="scene-time">18:42</span>
+      <span class="dot"></span><span id="scene-location">Mirage Valley</span>
+    </div>
+    <div class="scene-controls" role="group" aria-label="Journey illustrations">
+      <div class="slide-counter" aria-hidden="true"><span id="scene-current">01</span><span class="slide-track"><i id="scene-progress"></i></span><span class="total">03</span></div>
+      <button class="circle-btn" type="button" id="prev-scene" aria-label="Previous landscape"><svg class="icon"><use href="#arrow-left"/></svg></button>
+      <button class="circle-btn" type="button" id="next-scene" aria-label="Next landscape"><svg class="icon"><use href="#arrow-right"/></svg></button>
+    </div>
+  </div>
+</section>
+
+<section id="journey" class="features" aria-label="On board the Dune Line">
+  <div class="wrap features-grid">
+    <article class="feature">
+      <svg class="feature-icon" viewBox="0 0 48 48" aria-hidden="true">
+        <path d="M31 6a17 17 0 1 0 11 26A18 18 0 0 1 31 6Z"/>
+        <path d="M37 5c.4 5.6 1.4 6.6 7 7-5.6.4-6.6 1.4-7 7-.4-5.6-1.4-6.6-7-7 5.6-.4 6.6-1.4 7-7ZM25 18v7m-3.5-3.5h7M6 7v5m-2.5-2.5h5"/>
+      </svg>
+      <div><h3>Sleep in motion</h3><p>Quiet cabins, soft linens and the gentle rhythm of the rails.</p></div>
+    </article>
+    <article class="feature">
+      <svg class="feature-icon" viewBox="0 0 48 48" aria-hidden="true">
+        <rect x="4" y="7" width="40" height="34" rx="10"/>
+        <path d="M4 29q10-9 20-2t20-1M5 34q12-6 23-2t15-1M28 7v34"/>
+        <circle cx="18" cy="18" r="4.5"/>
+        <path d="M11 45h26"/>
+      </svg>
+      <div><h3>Panoramic views</h3><p>Watch the dunes turn to starlight through wide picture windows.</p></div>
+    </article>
+    <article class="feature">
+      <svg class="feature-icon" viewBox="0 0 48 48" aria-hidden="true">
+        <path d="M6 34a18 18 0 0 1 36 0H6Zm-3 4h42l-4 4H7l-4-4Z"/>
+        <path d="M21 15v-2a3 3 0 0 1 6 0v2M12 30a12 12 0 0 1 9-9M35 3v8m-4-4h8M9 9v5m-2.5-2.5h5"/>
+      </svg>
+      <div><h3>Dining after dark</h3><p>Seasonal plates and midnight drinks in our vintage lounge car.</p></div>
+    </article>
+  </div>
+</section>
+
+<section class="schedule" id="timetable">
+  <div class="wrap">
+    <div class="section-title">
+      <div>
+        <div class="eyebrow">Timetable</div>
+        <h2 class="display">Upcoming <em>departures</em></h2>
+      </div>
+      <div class="schedule-heading-route">
+        <svg class="icon" viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="16" rx="4"/><path d="M5 11h14M12 3v8m-5 11 3-3m7 3-3-3M8.5 15h1m5 0h1"/></svg>
+        Solara <span class="mini-line"></span> Nova City
+      </div>
+    </div>
+    <div class="table-wrap">
+      <table aria-label="Upcoming overnight trains from Solara to Nova City">
+        <thead><tr><th scope="col">Date</th><th scope="col">Departs</th><th scope="col">Arrives</th><th scope="col">Duration</th><th scope="col">From</th><th scope="col" aria-label="Book"></th></tr></thead>
+        <tbody id="departures"></tbody>
+      </table>
+    </div>
+    <p class="schedule-note">All times are local. &nbsp; +1 indicates arrival the following morning.</p>
+  </div>
+</section>
+
+<section class="fares" id="fares">
+  <div class="wrap">
+    <div class="section-title">
+      <div>
+        <div class="eyebrow">Fares &amp; cabins</div>
+        <h2 class="display">Your kind of <em>night.</em></h2>
+      </div>
+      <p class="section-aside">Three ways to cross the desert. One unforgettable sunrise.</p>
+    </div>
+    <div class="fare-grid">
+      <article class="fare-card">
+        <div class="fare-photo">
+          <svg viewBox="0 0 400 174" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Sunset across the sandstone cliffs of Solara">
+            <defs>
+              <linearGradient id="fareDusk" x2="0" y2="1"><stop stop-color="#572b48"/><stop offset=".58" stop-color="#ea7455"/><stop offset="1" stop-color="#ffba69"/></linearGradient>
+              <linearGradient id="fareSand" x2=".2" y2="1"><stop stop-color="#ef9256"/><stop offset="1" stop-color="#8d3742"/></linearGradient>
+            </defs>
+            <path fill="url(#fareDusk)" d="M0 0h400v174H0z"/>
+            <circle cx="267" cy="88" r="49" fill="#ffd888"/>
+            <path d="M215 88h105m-105 8h105m-105 9h105m-105 10h105" stroke="#f3945b" stroke-width="3"/>
+            <path fill="#ed8963" opacity=".45" d="m0 47 73 1 21 5 61 2-38 3-66-1L0 60Zm303 20 32-5 65-1v6Z"/>
+            <path fill="#a64b50" d="M0 106 45 85l27 3 26-8 41 16 32-3 26 13 16-4 10-20 10-4 12 23 23 3 20-5 15-9 16 3 8-15 24-3 10 9 11 5 28-3v88H0Z"/>
+            <path fill="#6a3045" d="M0 78 23 68l9-14 12-2 7-17 27-3 9 4 11 2 4 30 14 6 8 17 30 5 16 16-170 22Z"/>
+            <path fill="#d56550" d="m51 35 27-3 9 4 11 2 4 30 14 6 8 17-11-10-17-8-4-31-13-4-20 2Z"/>
+            <path fill="#54263f" d="m14 91 30-22 11-29 12 1-5 31-16 14 3 19Zm58-46 9-5 6 38 18 10-18-3-5-6Z"/>
+            <path fill="url(#fareSand)" d="M0 112q72-9 155 4t143-4q57-12 102-9v71H0Z"/>
+            <path fill="#a34746" d="M0 123q59-2 107 15 85 27 161-1 75-26 132-21v58H0Z"/>
+            <path fill="#e77b4f" d="M0 129q83-15 180 5t220-4v44H0Z"/>
+            <path fill="#6c2e42" d="M0 132q67-6 123 12 64 21 131 7t146-2v25H0Z"/>
+            <path fill="#351f35" d="M0 157q68-20 148 4t147 0q79-16 105-10v23H0Z"/>
+            <path d="M30 112q69-9 132 6t106 1" stroke="#ffbd73" opacity=".6" fill="none"/>
+            <g fill="#ffd29b"><use href="#star" x="163" y="23" width="5" height="5"/><circle cx="317" cy="20" r="1"/><circle cx="198" cy="44" r=".7"/><circle cx="122" cy="31" r="1"/></g>
+          </svg>
+        </div>
+        <div class="fare-body">
+          <h3>Dune Seat</h3>
+          <p class="fare-desc">A comfortable seat for the unhurried explorer.</p>
+          <div class="fare-price"><strong>$89</strong><span>/ person</span></div>
+          <ul class="fare-list">
+            <li><svg class="icon"><use href="#check"/></svg>Extra-wide reclining seat</li>
+            <li><svg class="icon"><use href="#check"/></svg>Blanket and travel pillow</li>
+            <li><svg class="icon"><use href="#check"/></svg>Morning coffee or tea</li>
+          </ul>
+          <button class="pill outline" type="button" data-book data-fare="0">Choose Dune Seat <svg class="icon"><use href="#arrow-up-right"/></svg></button>
+        </div>
+      </article>
+
+      <article class="fare-card featured">
+        <div class="fare-photo">
+          <svg viewBox="0 0 400 174" preserveAspectRatio="xMidYMid slice" role="img" aria-label="A crescent moon and stars above violet desert dunes">
+            <defs>
+              <linearGradient id="fareNight" x2="0" y2="1"><stop stop-color="#11162f"/><stop offset=".52" stop-color="#37305c"/><stop offset="1" stop-color="#98586e"/></linearGradient>
+              <radialGradient id="fareMoonGlow"><stop stop-color="#fbba91" stop-opacity=".33"/><stop offset="1" stop-color="#fbba91" stop-opacity="0"/></radialGradient>
+              <mask id="crescent"><rect width="400" height="174" fill="white"/><circle cx="122" cy="38" r="32" fill="black"/></mask>
+            </defs>
+            <path fill="url(#fareNight)" d="M0 0h400v174H0z"/>
+            <circle cx="107" cy="53" r="73" fill="url(#fareMoonGlow)"/>
+            <circle cx="107" cy="53" r="33" fill="#ffe8bc" mask="url(#crescent)"/>
+            <g id="fare-stars"></g>
+            <g fill="#ffdeb3">
+              <use href="#star" x="148" y="19" width="7" height="7"/>
+              <use href="#star" x="231" y="54" width="8" height="8"/>
+              <use href="#star" x="40" y="65" width="5" height="5"/>
+              <use href="#star" x="320" y="88" width="6" height="6"/>
+            </g>
+            <path d="m174 72 52-21" stroke="url(#shoot)" stroke-width=".8"/>
+            <path fill="#65426b" d="M0 115 17 104l11 2 28-14 12 5 12-8 30 18 35-1 28 13 19-6 22 4 15-10 25 5 12-3 24-19 21-5 11 9 15-5 23 9 12 10 28 4v62H0Z"/>
+            <path fill="#423059" d="M0 123q72-24 133-9 59 13 145-8 71-19 122 8v60H0Z"/>
+            <path fill="#835376" d="M0 126q67-7 136 10t143-10q54-16 121-12v60H0Z"/>
+            <path fill="#35294b" d="M0 119q56-10 122 12t129 9q63-15 149-14v48H0Z"/>
+            <path d="M0 127q69-17 135 9t135 0q64-22 130-18" fill="none" stroke="#d4848e" opacity=".8"/>
+            <path fill="#201e3b" d="M0 143q74-5 134 13 47 14 118-3t148-13v34H0Z"/>
+            <path fill="#15182d" d="M0 150q59-2 128 15 56 15 123-1t149-5v15H0Z"/>
+            <g stroke="#b77588" opacity=".7" fill="none"><path d="M2 145q66-3 121 12M252 153q84-23 148-12"/></g>
+          </svg>
+          <div class="fare-badge"><svg><use href="#star"/></svg>Most popular</div>
+        </div>
+        <div class="fare-body">
+          <h3>Moon Cabin</h3>
+          <p class="fare-desc">Your own quiet retreat between two horizons.</p>
+          <div class="fare-price"><strong>$189</strong><span>/ person</span></div>
+          <ul class="fare-list">
+            <li><svg class="icon"><use href="#check"/></svg>Private sleeper cabin</li>
+            <li><svg class="icon"><use href="#check"/></svg>Full-length bed and linens</li>
+            <li><svg class="icon"><use href="#check"/></svg>Dinner and breakfast included</li>
+          </ul>
+          <button class="pill solid" type="button" data-book data-fare="1">Choose Moon Cabin <svg class="icon"><use href="#arrow-up-right"/></svg></button>
+        </div>
+      </article>
+
+      <article class="fare-card">
+        <div class="fare-photo">
+          <svg viewBox="0 0 400 174" preserveAspectRatio="xMidYMid slice" role="img" aria-label="The neon skyline of Nova City at first light">
+            <defs>
+              <linearGradient id="fareDawn" x2="0" y2="1"><stop stop-color="#4f315c"/><stop offset=".55" stop-color="#c7657d"/><stop offset="1" stop-color="#ffb177"/></linearGradient>
+              <linearGradient id="fareTower" x2=".8" y2=".2"><stop stop-color="#80415d"/><stop offset="1" stop-color="#301e42"/></linearGradient>
+            </defs>
+            <path fill="url(#fareDawn)" d="M0 0h400v174H0z"/>
+            <circle cx="172" cy="96" r="54" fill="#ffbf88"/>
+            <path d="M105 88h131m-131 7h131m-131 8h131m-131 9h131" stroke="#df7c80" stroke-width="2"/>
+            <path fill="#ed9690" opacity=".4" d="m0 62 50-2 55 5 71 2-70 3-55-2-51 2Zm244-23 110-4 46 5v3Z"/>
+            <g id="fare-city"></g>
+            <g fill="url(#fareTower)">
+              <path d="M278 150V60l6-7 3-18 5-6 4 6 2 24 6 6v85Z"/>
+              <path d="M231 153V83l6-9V53h7v21l8 10v69Z"/>
+              <path d="M331 154V49l7-4 8-25 4 28 6 8v98Z"/>
+              <path d="M70 156V91l7-7 3-18 6-3 5 7 2 17 9 7v62Z"/>
+            </g>
+            <g stroke="#ffb08d" stroke-width="1.2" fill="none">
+              <path d="M292 35V18m-5 33v51m8-48v33m-11-18h16m-16 5h16m-16 5h16m-16 5h16M240 53V35m0 35v36m98-54v53m8-87V9m2 39v33M84 66V50m-4 32v34"/>
+            </g>
+            <g fill="#ff729b"><path d="M343 49h3v60h-3zm-105 28h2v29h-2zm-153 4h2v29h-2zm206-28h2v58h-2Z"/></g>
+            <path fill="#352342" d="M0 131q40-22 94-6t104 10q68-19 119-11t83-8v58H0Z"/>
+            <path fill="#271d37" d="M0 146q76-13 135 0t127-2q80-16 138-2v32H0Z"/>
+            <path d="M0 155q130-15 216-2t184-9" fill="none" stroke="#e06b76" stroke-width="2"/>
+            <path fill="#17192c" d="M0 165q91-19 200-2 78 14 200-11v22H0Z"/>
+          </svg>
+        </div>
+        <div class="fare-body">
+          <h3>Horizon Suite</h3>
+          <p class="fare-desc">A little more room, with the desert all to yourself.</p>
+          <div class="fare-price"><strong>$329</strong><span>/ person</span></div>
+          <ul class="fare-list">
+            <li><svg class="icon"><use href="#check"/></svg>Spacious panoramic suite</li>
+            <li><svg class="icon"><use href="#check"/></svg>Private en-suite and shower</li>
+            <li><svg class="icon"><use href="#check"/></svg>Chef’s dinner and in-suite dining</li>
+          </ul>
+          <button class="pill outline" type="button" data-book data-fare="2">Choose Horizon Suite <svg class="icon"><use href="#arrow-up-right"/></svg></button>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="quote-section" aria-label="Passenger testimonial">
+  <svg class="quote-landscape" viewBox="0 0 1440 480" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+    <g id="quote-stars"></g>
+    <path fill="#653348" d="M0 298 78 275l45 18 17 31 23 1 18 20 58 5 42 31 83 7 42 21 61-9 88 16 82 2 106-18 80 7 42-16 70-2 55-32 65-3 23-33 26-2 14-39 53-2 15 8 4 33 19 2 33 30 49 1 36-22 34 5 39-26 25 10 15 1v160H0Z"/>
+    <path fill="#3b243d" d="M0 265 43 281l12 29 75 16 33 56 76 8 52 36 182 13 223-18 133 8 143-3 95-15 95-55 52-1 20-22 39-8 4-23 13-5 15 1 8-32 29-4 21 7 7 34 27 13 7 36 26 16v143H0Z"/>
+    <path fill="#241c31" d="M0 367q158 24 301 66 125 37 297 17t313-4q128 6 256-27t273-54v115H0Z"/>
+    <path fill="#171522" d="M0 421q132-4 228 25t207 19q129-12 258-3 196 17 387-7t360-45v70H0Z"/>
+    <path d="M0 419q119-2 216 24t227 23m694-18 303-39" fill="none" stroke="#c16b65" opacity=".35"/>
+  </svg>
+  <figure>
+    <svg class="quote-star" aria-hidden="true"><use href="#star"/></svg>
+    <blockquote>“I booked the train to get to Nova City. Somewhere between the last light on the dunes and my first coffee at sunrise, the journey became the whole point.”</blockquote>
+    <figcaption>Elena Marlow<span>Moon Cabin guest</span></figcaption>
+  </figure>
+</section>
+</main>
+
+<footer class="footer">
+  <div class="wrap">
+    <div class="footer-top">
+      <a href="#top" class="brand" aria-label="Dune Line home"><svg class="brand-mark" aria-hidden="true"><use href="#brand"/></svg>Dune Line</a>
+      <nav class="nav-links" aria-label="Footer navigation">
+        <a href="#journey">The journey</a>
+        <a href="#timetable">Timetable</a>
+        <a href="#fares">Fares</a>
+      </nav>
+      <button class="pill outline" type="button" data-book>Book a trip <svg class="icon"><use href="#arrow-up-right"/></svg></button>
+    </div>
+    <div class="footer-bottom">
+      <span>© <span id="year"></span> Dune Line. All rights reserved.</span>
+      <a href="#top">Back to top <svg class="icon"><use href="#arrow-up"/></svg></a>
+    </div>
+  </div>
+</footer>
+
+<dialog id="booking" aria-labelledby="booking-title">
+  <button type="button" class="dialog-close circle-btn" aria-label="Close booking">
+    <svg class="icon" viewBox="0 0 24 24"><path d="M5 5l14 14M19 5 5 19"/></svg>
+  </button>
+  <div class="dialog-inner">
+    <form id="booking-form">
+      <div class="eyebrow">Dune Line</div>
+      <h2 id="booking-title">Book your trip.</h2>
+      <div class="dialog-route">Solara <svg class="icon"><use href="#arrow-right"/></svg> Nova City</div>
+      <div class="dialog-field">
+        <label for="trip-date">Departure</label>
+        <div class="select-box">
+          <select id="trip-date" required></select>
+          <svg class="icon"><use href="#chevron"/></svg>
+        </div>
+      </div>
+      <div class="dialog-field">
+        <label for="trip-fare">Travel class</label>
+        <div class="select-box">
+          <select id="trip-fare" required>
+            <option value="0">Dune Seat · $89</option>
+            <option value="1">Moon Cabin · $189</option>
+            <option value="2">Horizon Suite · $329</option>
+          </select>
+          <svg class="icon"><use href="#chevron"/></svg>
+        </div>
+      </div>
+      <div class="traveler-row">
+        <label for="traveler-number">Travelers</label>
+        <div class="traveler-count">
+          <button id="fewer" type="button" class="circle-btn" aria-label="Remove a traveler">−</button>
+          <output id="traveler-number" aria-live="polite">1</output>
+          <button id="more" type="button" class="circle-btn" aria-label="Add a traveler">+</button>
+        </div>
+      </div>
+      <div class="total-row"><span>Total fare</span><strong id="total-price">$89</strong></div>
+      <button class="pill solid" type="submit">Reserve trip <svg class="icon"><use href="#arrow-right"/></svg></button>
+      <p class="dialog-note">Fictional service · This demo takes no payment.</p>
+    </form>
+    <div class="confirmed" id="confirmation" hidden>
+      <div class="eyebrow">Trip preview</div>
+      <h2>All aboard.</h2>
+      <p>Your sample reservation is ready. Here’s your itinerary for a night on the Dune Line.</p>
+      <div class="ticket" id="ticket"></div>
+      <button class="pill solid" type="button" id="done">Done <svg class="icon"><use href="#check"/></svg></button>
+      <p class="dialog-note">This is a fictional reservation, not a valid travel ticket.</p>
+    </div>
+  </div>
+</dialog>
+
+<script>
+(() => {
+  "use strict";
+  const $ = id => document.getElementById(id);
+  let seed = 14892;
+  const random = () => {
+    seed = (Math.imul(seed, 1664525) + 1013904223) >>> 0;
+    return seed / 4294967296;
+  };
+  const n = v => Math.round(v * 10) / 10;
+  const range = (min, max) => min + random() * (max - min);
+  const rect = (x,y,w,h,fill,opacity=1) =>
+    `<rect x="${n(x)}" y="${n(y)}" width="${n(w)}" height="${n(h)}" fill="${fill}" opacity="${n(opacity)}"/>`;
+  const path = (d, fill, extra="") => `<path d="${d}" fill="${fill}" ${extra}/>`;
+  const line = (x1,y1,x2,y2,stroke,width=1,opacity=1) =>
+    `<path d="M${n(x1)} ${n(y1)}L${n(x2)} ${n(y2)}" fill="none" stroke="${stroke}" stroke-width="${n(width)}" opacity="${n(opacity)}"/>`;
+
+  function makeStars(id,count,width,height,bright=1) {
+    let html = "";
+    for(let i=0;i<count;i++){
+      const x=range(0,width), y=range(0,height);
+      const r=random()>.93?range(.9,1.45):range(.25,.8);
+      const a=range(.23,.88)*bright;
+      html+=`<circle cx="${n(x)}" cy="${n(y)}" r="${n(r)}" fill="${random()>.42?"#ffdfbd":"#e9e0ff"}" opacity="${n(a)}"/>`;
+    }
+    $(id).innerHTML=html;
+  }
+  makeStars("stars",224,1440,322,.86);
+  makeStars("nightStars",510,1440,405,1);
+  makeStars("fare-stars",70,400,104,.9);
+  makeStars("quote-stars",175,1440,350,.72);
+
+  function cityLayer(id,start,end,baseline,minW,maxW,minH,maxH,color,level) {
+    let result="", x=start;
+    while(x<end){
+      const w=range(minW,maxW);
+      const h=range(minH,maxH)*Math.min(1,.44+(x-start)/215);
+      const y=baseline-h;
+      const face=w*range(.18,.43);
+      const cap=random();
+      result+=rect(x,y,w,h,color);
+      result+=rect(x,y,face,h,"#f68a72",level===0?.23:.17);
+      if(cap>.45){
+        result+=rect(x+w*.17,y-range(3,10),w*.58,12,color);
+        if(cap>.78)result+=line(x+w*.5,y-27,x+w*.5,y,color,1.1);
+      }
+      if(level>0){
+        const rows=Math.floor(h/7);
+        const cols=Math.max(1,Math.floor(w/6));
+        for(let i=0;i<rows;i++){
+          if(random()>.81)continue;
+          for(let j=0;j<cols;j++){
+            if(random()>.46)continue;
+            const c=random()>.3?"var(--citylight)":"var(--neon)";
+            result+=rect(x+2.2+j*(w-3)/cols,y+4+i*6,range(1.2,3.3),range(.8,1.8),c,range(.35,.96));
+          }
+        }
+        if(random()>.35){
+          const c=random()>.55?"var(--citylight)":"var(--neon)";
+          result+=rect(x+face,y+3,range(.7,1.8),h*range(.22,.8),c,range(.48,.98));
+        }
+      }
+      if(level===0 && random()>.5)result+=line(x+2,y+2,x+w-1,y+2,"var(--citylight)",.8,.6);
+      x+=w+range(-1.5,3);
+    }
+    $(id).innerHTML=result;
+  }
+  cityLayer("cityBack",975,1444,463,7,23,31,100,"var(--city1)",0);
+  cityLayer("cityMid",1035,1444,469,12,30,49,127,"var(--city2)",1);
+  cityLayer("cityFront",1083,1444,470,13,34,34,91,"var(--city3)",2);
+
+  let miniCity="";
+  for(let x=0;x<400;){
+    const w=range(7,19),y=range(78,125);
+    miniCity+=rect(x,y,w,155-y,random()>.55?"#553052":"#7f3e5c");
+    miniCity+=rect(x,y,w*.24,155-y,"#ff9d84",.18);
+    if(random()>.48)miniCity+=rect(x+w*.4,y-6,w*.3,7,"#623353");
+    for(let yy=y+3;yy<135;yy+=4){
+      for(let xx=x+2;xx<x+w-1;xx+=4){
+        if(random()>.56)miniCity+=rect(xx,yy,1.8,1,"#ffac86",.8);
+      }
+    }
+    x+=w+.7;
+  }
+  $("fare-city").innerHTML=miniCity;
+
+  // Perspective projection: the passenger cars share a single vanishing point.
+  const vx=1640, vy=506;
+  const project=(x,y)=>n(vy+(y-vy)*(vx-x)/785);
+  const quad=(a,b,t,bottom)=>`M${n(a)} ${project(a,t)}L${n(b)} ${project(b,t)}V${project(b,bottom)}L${n(a)} ${project(a,bottom)}Z`;
+  const edge=(a,b,y,color,width,opacity=1)=>line(a,project(a,y),b,project(b,y),color,width,opacity);
+  let train="", x=1034;
+  for(let car=0;car<6 && x<1445;car++){
+    const width=(vx-x)*.303;
+    const end=x+width;
+    const scale=(vx-x)/785;
+    train+=path(quad(x-3,end+2,454,660),"#14121e");
+    train+=path(quad(x,end,449,651),"url(#trainSide)");
+    train+=path(quad(x,end,449,479),"url(#roof)");
+    train+=path(quad(x,end,485,557),"#211a2c");
+    train+=path(quad(x,end,556,563),"#f6c18e");
+    train+=path(quad(x,end,568,610),"url(#stripe)");
+    train+=path(quad(x,end,597,601),"#9f303e");
+    train+=path(quad(x,end,615,640),"#874459");
+    train+=path(quad(x,end,638,653),"#322137");
+    train+=edge(x,end,451,"#ffecb6",1.5*scale);
+    train+=edge(x,end,462,"#ffc284",1.2*scale);
+    train+=edge(x,end,473,"#793947",1.2*scale);
+    train+=edge(x,end,489,"#a65c55",1.3*scale);
+    train+=edge(x,end,548,"#7c434e",1.8*scale);
+    train+=edge(x,end,570,"#ffc478",2*scale);
+    train+=edge(x,end,594,"#ffac69",1.6*scale);
+    train+=edge(x,end,624,"#d68868",1*scale);
+    const gap=width*.05;
+    const step=(width-2*gap)/7;
+    for(let j=0;j<7;j++){
+      const a=x+gap+step*j;
+      const b=a+step*.68;
+      const yTop=project(a,496);
+      const yBottom=project(a,540);
+      const r=Math.max(1,3*scale);
+      const d=`M${n(a+r)} ${yTop}L${n(b-r)} ${project(b,496)}Q${n(b)} ${project(b,496)} ${n(b)} ${n(project(b,496)+r)}V${n(project(b,540)-r)}Q${n(b)} ${project(b,540)} ${n(b-r)} ${project(b,540)}L${n(a+r)} ${yBottom}Q${n(a)} ${yBottom} ${n(a)} ${n(yBottom-r)}V${n(yTop+r)}Q${n(a)} ${yTop} ${n(a+r)} ${yTop}Z`;
+      train+=path(d,"url(#windows)",`opacity="${n(range(.67,1))}"`);
+      train+=edge(a+1,b-1,505,"#fff4bd",1.2*scale,.93);
+      if(random()>.24){
+        const mid=a+(b-a)*range(.25,.76);
+        train+=line(mid,project(mid,497),mid,project(mid,539),"#69303e",Math.max(.6,1.6*scale),.7);
+      }
+      if(random()>.47){
+        train+=path(quad(a+1,b-1,529,540),"#9a433e",`opacity=".48"`);
+      }
+      if(j===0||j===6){
+        train+=line(a-3*scale,project(a,477),a-3*scale,project(a,626),"#703b4b",1.2*scale);
+        train+=line(b+3*scale,project(b,477),b+3*scale,project(b,626),"#efab7b",1.1*scale);
+      }
+    }
+    for(let j=0;j<2;j++){
+      const wa=x+width*(.13+.68*j);
+      const wb=wa+width*.14;
+      train+=path(quad(wa,wb,649,675),"#0c0f19");
+      train+=edge(wa,wb,658,"#683849",2*scale);
+      train+=edge(wa,wb,668,"#382336",1.4*scale);
+    }
+    train+=line(x,project(x,451),x,project(x,650),"#ffb580",1.4*scale);
+    train+=line(end,project(end,453),end,project(end,650),"#25172b",2*scale);
+    x=end+4*scale;
+  }
+  $("carriages").innerHTML=train;
+
+  let sleepers="";
+  for(let i=0;i<43;i++){
+    const t=i/43;
+    const a=1440-(Math.exp(t*2.9)-1)/(Math.exp(2.9)-1)*1160;
+    const b=a+(1640-a)*.14;
+    const y1=project(a,651), y2=project(b,727);
+    const sw=(1640-a)*.011;
+    sleepers+=path(`M${n(a)} ${y1}l${n(sw)} -2L${n(b+sw*1.6)} ${n(y2-3)} ${n(b)} ${y2}Z`,"#54303a");
+    sleepers+=line(a,y1,b,y2,"#ae4d42",.7,.65);
+  }
+  $("sleepers").innerHTML=sleepers;
+  let specks="";
+  for(let i=0;i<320;i++){
+    const x=range(250,1440);
+    const y=range(project(x,680),842);
+    const s=range(.3,2.2);
+    specks+=line(x,y,x+s*range(1,6),y-s*.7,random()>.5?"#db6748":"#100e1a",s*.7,range(.1,.48));
+  }
+  $("sandSpecks").innerHTML=specks;
+
+  // Landscape switcher
+  const scenes=[
+    {time:"18:42",place:"Mirage Valley",icon:"#sunset",description:"An ivory and vermilion express train sweeps across desert dunes beneath a striped setting sun, with the glowing towers of Nova City on the horizon."},
+    {time:"00:16",place:"The Violet Flats",icon:"#moon",description:"The Dune Line crosses violet dunes beneath a crescent moon and a sky full of stars."},
+    {time:"06:08",place:"Nova City outskirts",icon:"#sunset",description:"The first warm rays of sunrise illuminate the train and the distant neon towers of Nova City."}
+  ];
+  let scene=0;
+  function changeScene(delta){
+    scene=(scene+delta+scenes.length)%scenes.length;
+    $("top").dataset.scene=String(scene);
+    $("scene-current").textContent=String(scene+1).padStart(2,"0");
+    $("scene-progress").style.transform=`translateX(${scene*100}%)`;
+    $("scene-icon").setAttribute("href",scenes[scene].icon);
+    $("scene-time").textContent=scenes[scene].time;
+    $("scene-location").textContent=scenes[scene].place;
+    $("landscape").setAttribute("aria-label",scenes[scene].description);
+  }
+  $("prev-scene").addEventListener("click",()=>changeScene(-1));
+  $("next-scene").addEventListener("click",()=>changeScene(1));
+
+  // Mobile navigation
+  const menuButton=document.querySelector(".menu-toggle");
+  const nav=$("navigation");
+  function closeNav(){
+    nav.classList.remove("open");
+    menuButton.setAttribute("aria-expanded","false");
+  }
+  menuButton.addEventListener("click",()=>{
+    const open=nav.classList.toggle("open");
+    menuButton.setAttribute("aria-expanded",String(open));
+  });
+  nav.querySelectorAll("a").forEach(link=>link.addEventListener("click",closeNav));
+  document.addEventListener("click",event=>{
+    if(!nav.contains(event.target)&&!menuButton.contains(event.target))closeNav();
+  });
+  document.addEventListener("keydown",event=>{
+    if(event.key==="Escape")closeNav();
+  });
+
+  // The timetable always displays the next four evenings.
+  const trips=[
+    {depart:"18:30",arrive:"06:15",duration:"11h 45m"},
+    {depart:"19:00",arrive:"06:30",duration:"11h 30m"},
+    {depart:"18:30",arrive:"06:15",duration:"11h 45m"},
+    {depart:"19:15",arrive:"06:45",duration:"11h 30m"}
+  ];
+  const dateFormat=(date,options)=>new Intl.DateTimeFormat("en-US",options).format(date);
+  const today=new Date();
+  $("year").textContent=today.getFullYear();
+  trips.forEach((trip,index)=>{
+    const date=new Date(today.getFullYear(),today.getMonth(),today.getDate()+index+1,12);
+    trip.day=dateFormat(date,{weekday:"short"});
+    trip.date=dateFormat(date,{month:"short",day:"numeric"});
+    trip.fullDate=dateFormat(date,{weekday:"short",month:"short",day:"numeric"});
+    const row=document.createElement("tr");
+    row.innerHTML=`
+      <td><span class="day">${trip.day}</span>${trip.date}</td>
+      <td><span class="clock">${trip.depart}</span></td>
+      <td><span class="clock">${trip.arrive}</span><sup>+1</sup></td>
+      <td><span class="duration">${trip.duration}</span></td>
+      <td><span class="price">$89</span></td>
+      <td><button class="select-trip" type="button" data-book data-trip="${index}" aria-label="Select departure on ${trip.fullDate} at ${trip.depart}"><span>Select</span><svg class="icon"><use href="#arrow-up-right"/></svg></button></td>`;
+    $("departures").appendChild(row);
+    const option=document.createElement("option");
+    option.value=String(index);
+    option.textContent=`${trip.fullDate} · ${trip.depart} – ${trip.arrive} (+1)`;
+    $("trip-date").appendChild(option);
+  });
+
+  // A self-contained demo reservation, without collecting personal information.
+  const fares=[{name:"Dune Seat",price:89},{name:"Moon Cabin",price:189},{name:"Horizon Suite",price:329}];
+  const dialog=$("booking");
+  const form=$("booking-form");
+  const fareSelect=$("trip-fare");
+  const tripSelect=$("trip-date");
+  let travelers=1;
+  const money=value=>"$"+value.toLocaleString("en-US");
+  function updateTotal(){
+    $("traveler-number").value=String(travelers);
+    $("total-price").textContent=money(fares[Number(fareSelect.value)].price*travelers);
+    $("fewer").disabled=travelers<=1;
+    $("more").disabled=travelers>=6;
+  }
+  function openBooking(button){
+    closeNav();
+    tripSelect.value=button.dataset.trip||"0";
+    fareSelect.value=button.dataset.fare||"0";
+    travelers=1;
+    updateTotal();
+    form.hidden=false;
+    $("confirmation").hidden=true;
+    dialog.setAttribute("aria-labelledby","booking-title");
+    dialog.showModal();
+    tripSelect.focus();
+  }
+  document.querySelectorAll("[data-book]").forEach(button=>{
+    button.addEventListener("click",()=>openBooking(button));
+  });
+  fareSelect.addEventListener("change",updateTotal);
+  $("fewer").addEventListener("click",()=>{travelers=Math.max(1,travelers-1);updateTotal()});
+  $("more").addEventListener("click",()=>{travelers=Math.min(6,travelers+1);updateTotal()});
+  document.querySelector(".dialog-close").addEventListener("click",()=>dialog.close());
+  $("done").addEventListener("click",()=>dialog.close());
+  dialog.addEventListener("click",event=>{
+    if(event.target===dialog){
+      const bounds=dialog.getBoundingClientRect();
+      if(event.clientX<bounds.left||event.clientX>bounds.right||event.clientY<bounds.top||event.clientY>bounds.bottom)dialog.close();
+    }
+  });
+  form.addEventListener("submit",event=>{
+    event.preventDefault();
+    const trip=trips[Number(tripSelect.value)];
+    const fare=fares[Number(fareSelect.value)];
+    const rows=[
+      ["From","Solara · "+trip.depart],
+      ["To","Nova City · "+trip.arrive+" (+1)"],
+      ["Departure",trip.fullDate],
+      ["Travel class",fare.name],
+      ["Travelers",String(travelers)],
+      ["Total",money(fare.price*travelers)]
+    ];
+    $("ticket").innerHTML=rows.map(([label,value])=>`<div class="ticket-row"><span>${label}</span><strong>${value}</strong></div>`).join("");
+    form.hidden=true;
+    $("confirmation").hidden=false;
+    dialog.setAttribute("aria-labelledby","confirmation");
+    $("done").focus();
+  });
+})();
+</script>
+</body>
+</html>
