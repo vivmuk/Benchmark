@@ -1,0 +1,20 @@
+{
+ "text": "The deck of a suspension bridge is a stiffened girder, truss, or box that collects the weight of the roadway, vehicles, pedestrians, snow, and equipment and spreads concentrated loads over a longer length. Local loads pass from the deck slab into longitudinal stringers or girders, then into floor beams and the main stiffening member. That stiffening member is important because it carries bending and shear between hangers, limits deck deflection, and shares load among several hangers instead of letting one hanger take a single wheel load. The deck is not normally resting on the towers along its length; it hangs from the main cables through hangers.\n\nThe hangers are tension members. They pull upward on the deck and downward on the main cables. Thus the deck\u2019s downward load becomes an upward pull at each hanger connection, and the hanger transmits it as tension to the main cable. The main cables are the principal spanning elements. They are draped in a curve between towers and anchored at the ends. Under load, the cable tension has a vertical component that supports the hangers and a horizontal component that pulls toward the span. The vertical component grows toward the towers as more hangers contribute load; the horizontal component is carried along the cable to the tower saddles and anchorages. The cable\u2019s sag gives it the geometry needed to carry load in tension, and the cable changes shape slightly as loads move, redistributing force among hangers and between spans. The main cable must be anchored at its ends; otherwise its tension would simply pull the towers inward.\n\nAt each tower, the main cable passes over a saddle. The cable\u2019s downward vertical component presses on the saddle and puts the tower into compression, so the tower acts as a column carrying load toward its foundation. The horizontal components from the cables on either side of a tower often largely cancel; any imbalance is resisted by the tower, the anchorages, or the foundation. The saddle and tower legs transfer the accumulated vertical load down to a foundation, pile group, caisson, or rock socket.\n\nAt the ends, the main cables enter anchorages. These are massive concrete blocks, rock anchors, or a combination that resist the cable\u2019s inward pull and transfer it to the ground. The anchorage may use its own weight, friction against soil, passive soil resistance, or tensioned rock anchors. In a ground-anchored bridge, these anchorages are often among the largest concrete elements and may be placed well back from the water. The cable tension therefore ends as a force into the ground, while the tower loads end as compression into the foundations.\n\nThe final path is thus from deck to stiffening member, to hangers, to main cables, to towers and anchorages, and finally into foundations and ground. The ground receives both downward compression from the towers and outward pull from the anchorages. In a self-anchored suspension bridge the cables are anchored to the deck instead, so cable tension becomes compression in the deck and then passes through bearings to piers and foundations.",
+ "reasoning_chars": 14947,
+ "usage": {
+  "prompt_tokens": 66,
+  "completion_tokens": 4033,
+  "total_tokens": 4099,
+  "prompt_tokens_details": {
+   "cached_tokens": 0
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 3417
+  }
+ },
+ "finish": "stop",
+ "t_first_delta": 0.6125169259030372,
+ "t_first_content": 34.57350624492392,
+ "t_total": 38.03247750084847,
+ "cost": 0.0024297
+}

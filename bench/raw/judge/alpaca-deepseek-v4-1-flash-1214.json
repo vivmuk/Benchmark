@@ -1,0 +1,106 @@
+{
+ "rubric": "v13",
+ "median": {
+  "anatomy": 2,
+  "craft": 4,
+  "pace": 4,
+  "smoothness": 4
+ },
+ "rationale": {
+  "anatomy": "joints 2/4, chest and rump; level 1.96",
+  "craft": "level 3.92; none",
+  "pace": "0.95 cycles/s (confidence 0.41), 7.6% change per frame",
+  "smoothness": "frame change [7.73, 8.18, 7.62], spread 0.07",
+  "proportions": "neck 1.18, head 0.40, leg/depth 1.68 (diagnostic, not scored)"
+ },
+ "judges_used": 2,
+ "captioner": "openai-gpt-6-sol",
+ "observations": {
+  "description": "A cream-colored, curly-fleeced alpaca faces right in a grassy scene with mountains and a bright sun.",
+  "parts": {
+   "legs_visible": 4,
+   "legs_with_visible_joint": 2,
+   "leg_attachment": "chest_and_rump",
+   "ears": "small_pointed",
+   "tail_visible": false,
+   "detached_parts": false,
+   "notes": "none"
+  },
+  "points": {
+   "chest": [
+    590,
+    540
+   ],
+   "rump": [
+    385,
+    520
+   ],
+   "neck_base": [
+    560,
+    390
+   ],
+   "poll": [
+    625,
+    155
+   ],
+   "muzzle": [
+    670,
+    225
+   ],
+   "belly": [
+    495,
+    645
+   ],
+   "ground": [
+    550,
+    835
+   ]
+  },
+  "gait": {
+   "feet_planted": true,
+   "sliding_or_popping": true,
+   "legs_change_between_frames": true,
+   "notes": "The legs change position, and the hooves shift sideways while remaining near the same ground height."
+  },
+  "craft": {
+   "seams_or_stray_shapes": false,
+   "inconsistent_light": false,
+   "clipped_elements": false,
+   "contact_shadow": true,
+   "notes": "none"
+  }
+ },
+ "ratios": {
+  "body_len": 212.1,
+  "neck_len": 243.8,
+  "head_len": 83.2,
+  "leg_len": 190,
+  "neck_body": 1.184,
+  "head_body": 0.404,
+  "leg_depth": 1.677
+ },
+ "smoothness": {
+  "changed": [
+   7.73,
+   8.18,
+   7.62
+  ],
+  "mean": 7.84,
+  "spread": 0.07,
+  "score": 4
+ },
+ "pace": {
+  "cadence": 0.95,
+  "strength": 0.41,
+  "mean_change": 7.6,
+  "score": 4
+ },
+ "motion": {
+  "mean": 3.62,
+  "changed_pct": 8.18,
+  "leg_pct": 16.22
+ },
+ "verdict": {
+  "jev+openai-gpt-6-sol": "A cream-colored, curly-fleeced alpaca faces right in a grassy scene with mountains and a bright sun."
+ }
+}

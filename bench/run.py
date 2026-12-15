@@ -55,7 +55,8 @@ def specs():
             s = x["model_spec"]
             out[x["id"]] = {"id": x["id"], "name": s["name"], "created": x["created"],
                             "in": s["pricing"]["input"]["usd"], "out": s["pricing"]["output"]["usd"],
-                            "max_out": s["maxCompletionTokens"], "context": x.get("context_length"),
+                            "max_out": min(s["maxCompletionTokens"], MAX_OUT_CAP.get(x["id"], 1 << 30)),
+                            "context": x.get("context_length"),
                             "vision": s["capabilities"]["supportsVision"],
                             "reasoning": s["capabilities"]["supportsReasoning"],
                             "family": family(x["id"]), "lab": LABS.get(family(x["id"]), "Venice")}

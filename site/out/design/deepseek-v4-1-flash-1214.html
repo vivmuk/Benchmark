@@ -1,0 +1,220 @@
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Dune Line — The overnight train to Neon City</title>
+  <meta name="description" content="Dune Line is an overnight train across the desert to Neon City. Sleeper berths, dinner under the stars, four departures a night.">
+  <meta name="theme-color" content="#0b0b15">
+  <style>
+    :root {
+      --ink: #11101a;
+      --ink-2: #1a1727;
+      --night: #0b0b15;
+      --sand: #f5efe3;
+      --paper: #fbf8f1;
+      --muted: #6d665e;
+      --coral: #ff8a5b;
+      --coral-deep: #c25d38;
+      --gold: #e5b96d;
+      --cyan: #7cf4ff;
+      --magenta: #ff61b6;
+      --line: rgba(17, 16, 26, 0.11);
+      --serif: "Iowan Old Style", "Palatino Linotype", "Book Antiqua", Palatino, Georgia, serif;
+      --sans: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      --max: 1180px;
+    }
+
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: 96px;
+    }
+
+    body {
+      margin: 0;
+      background: var(--sand);
+      color: var(--ink);
+      font-family: var(--sans);
+      font-size: 15px;
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+
+    body.nav-open {
+      overflow: hidden;
+    }
+
+    ::selection {
+      background: var(--coral);
+      color: var(--ink);
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button,
+    input {
+      font: inherit;
+    }
+
+    button {
+      cursor: pointer;
+    }
+
+    svg {
+      display: block;
+      max-width: 100%;
+    }
+
+    p,
+    h1,
+    h2,
+    h3,
+    h4,
+    blockquote {
+      margin-top: 0;
+    }
+
+    :focus-visible {
+      outline: 2px solid var(--cyan);
+      outline-offset: 3px;
+    }
+
+    .container {
+      width: min(var(--max), calc(100% - 48px));
+      margin-inline: auto;
+    }
+
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
+
+    .skip-link {
+      position: fixed;
+      top: 10px;
+      left: 10px;
+      z-index: 200;
+      padding: 10px 14px;
+      background: var(--sand);
+      color: var(--ink);
+      border-radius: 8px;
+      font-size: 12px;
+      font-weight: 700;
+      transform: translateY(-160%);
+      transition: transform 0.2s ease;
+    }
+
+    .skip-link:focus {
+      transform: none;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      margin: 0 0 18px;
+      font-size: 10.5px;
+      font-weight: 700;
+      letter-spacing: 0.18em;
+      line-height: 1.2;
+      text-transform: uppercase;
+      color: #a45c3c;
+    }
+
+    .eyebrow::before {
+      content: "";
+      width: 26px;
+      height: 1px;
+      background: currentColor;
+      opacity: 0.55;
+    }
+
+    .eyebrow.on-dark {
+      color: var(--gold);
+    }
+
+    .eyebrow.on-night {
+      color: var(--cyan);
+    }
+
+    .section-head {
+      display: grid;
+      grid-template-columns: minmax(0, 1.1fr) minmax(280px, 0.7fr);
+      gap: 80px;
+      align-items: end;
+      margin-bottom: 52px;
+    }
+
+    .section-head h2,
+    .fares-head h2 {
+      margin: 0;
+      font-family: var(--serif);
+      font-weight: 400;
+      font-size: clamp(38px, 4.2vw, 56px);
+      line-height: 0.98;
+      letter-spacing: -0.03em;
+      color: var(--ink);
+    }
+
+    h2 em {
+      color: var(--coral-deep);
+      font-style: italic;
+      font-weight: inherit;
+    }
+
+    .section-lede {
+      max-width: 430px;
+      margin: 0 0 4px;
+      font-size: 15.5px;
+      line-height: 1.7;
+      color: var(--muted);
+    }
+
+    .section-lede.on-dark {
+      color: rgba(247, 241, 230, 0.62);
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      padding: 14px 22px;
+      border: 1px solid transparent;
+      border-radius: 999px;
+      font-family: var(--sans);
+      font-size: 11.5px;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      line-height: 1;
+      text-transform: uppercase;
+      white-space: nowrap;
+      transition: transform 0.25s ease, background 0.25s ease, color 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .btn:hover {
+      transform: translateY(-2px);
+    }
+
+    .btn-primary {
+      background: var(--coral);
+      color: #1b1214;
+      box-shadow: 0 14px 30px -12px rgba(255, 138, 91,

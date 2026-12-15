@@ -1,0 +1,20 @@
+{
+ "text": "The deck of a suspension bridge is not carried directly by the ground; it hangs from a system of cables that gathers its weight and passes it to towers and anchorages. Traffic, the deck\u2019s own weight, and other vertical loads first enter the stiffening girder or truss that forms the deck. This girder distributes concentrated loads, such as a truck, over several hangers and resists bending so the deck does not simply sag between supports. From the deck, the load passes through hangers attached at intervals. Each hanger is in tension and pulls upward on the deck while pulling downward on the main cable. Thus the deck\u2019s weight becomes a series of downward forces on the main cables.\n\nThe main cables are the primary load-carrying members. They sag in a curve between the towers and rise toward the anchorages. Under the downward pull of the hangers, the cables are in tension. The tension has a vertical component that supports the hangers and a horizontal component that pulls the cable inward toward the middle of the span. At each tower, the cable passes over a saddle, so the tower receives a large downward force from the vertical component of cable tension. The tower is essentially a compression member: it carries that downward force to its foundation, where piles, caissons, or spread footings distribute it into the ground. The tower also resists horizontal cable forces, but in a balanced bridge the pulls from adjacent spans largely oppose one another, reducing the net horizontal load on the tower.\n\nAt the ends of the bridge, the main cables continue to anchorages. These anchorages are heavy concrete blocks, rock anchors, or tunnel anchors tied into stable ground. They resist the outward pull of the main cables, transferring the cable tension into the earth as compression, shear, and friction. In a conventional suspension bridge, the anchorage is therefore as important as the tower: it is where the horizontal component of cable tension is finally stopped. If the bridge is self-anchored, the cables are tied into the deck instead, and the deck carries the horizontal thrust in compression, but the vertical load still reaches the ground through towers and bearings.\n\nThe complete route is therefore from deck to hanger to main cable to tower and anchorage to foundation and ground. The hangers act in tension, the main cables act in tension, the towers act mainly in compression, and the anchorages convert cable pull into forces against the ground. The deck\u2019s stiffening girder also spreads loads and limits deformation, while wind bracing and stay cables or dampers may control lateral and dynamic movement. In this way, every wheel load and every tonne of deck weight is collected by the cable system, carried upward to the towers and outward to the anchorages, and finally delivered into the ground as vertical and horizontal forces.",
+ "reasoning_chars": 4790,
+ "usage": {
+  "prompt_tokens": 66,
+  "completion_tokens": 1545,
+  "total_tokens": 1611,
+  "prompt_tokens_details": {
+   "cached_tokens": 0
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 974
+  }
+ },
+ "finish": "stop",
+ "t_first_delta": 0.3796881609596312,
+ "t_first_content": 10.194139885948971,
+ "t_total": 14.120894463034347,
+ "cost": 0.0009369
+}

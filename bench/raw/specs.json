@@ -414,5 +414,18 @@
   "reasoning": true,
   "family": "openai",
   "lab": "OpenAI"
+ },
+ "deepseek-v4-1-flash-1214": {
+  "id": "deepseek-v4-1-flash-1214",
+  "name": "DeepSeek V4.1 Flash (1214)",
+  "created": 1797206400,
+  "in": 0.15,
+  "out": 0.6,
+  "max_out": 65536,
+  "context": 1000000,
+  "vision": true,
+  "reasoning": true,
+  "family": "deepseek",
+  "lab": "DeepSeek"
  }
 }

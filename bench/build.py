@@ -73,6 +73,10 @@ def gen_task(task, mid):
         return {"status": "failed", "error": "%s: %s" % (r["error"], str(r.get("body", ""))[:160])}
     if incomplete(r):
         return {"status": "failed", "error": "Venice closed the stream at %d minutes, before the model finished. Output incomplete, not scored." % round(r["t_total"] / 60)}
+    if r.get("finish") == "length":
+        u = r.get("usage") or {}
+        rt = (u.get("completion_tokens_details") or {}).get("reasoning_tokens")
+        return {"status": "failed", "error": "Spent the whole %s-token output budget thinking (%s reasoning tokens) and stopped mid-page. The artifact is a fragment, so it is not scored." % (u.get("completion_tokens"), rt)}
     d = dict(meta(r), status="ok")
     j = judged(task, mid)
     if j:

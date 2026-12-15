@@ -1,0 +1,20 @@
+{
+ "text": "The deck of a suspension bridge is the receiving surface for the loads that must be carried to the ground. Its own weight, traffic, snow, ice, and the pressure of wind all act on the deck slab and on the stiffening girder or truss beneath or beside it. The deck and stiffening member behave as a continuous beam: they spread a concentrated load, such as a heavy truck, over a group of hangers instead of letting one hanger take the whole force. They also limit twisting and vertical motion, so the roadway remains serviceable and the hangers are not asked to resist large local distortions.\n\nThe hangers are tension members spaced along the deck. Under gravity loading the deck pulls down on them, and they pull down on the main cables. Each hanger delivers its share of the deck load to the cable above it. Because the hangers are hung from a flexible cable rather than from a rigid beam, the load is not carried by bending in the cable; it is carried by tension. The main cables sag in a curve between the towers and are anchored at their ends. When hanger forces pull downward on the cable, the cable responds by developing tension. Its curved profile allows the vertical components of that tension to support the deck while horizontal components run along the cable toward the towers and anchorages.\n\nAt each tower the main cable passes over a saddle and pushes the tower downward and sideways. The tower is primarily a compression structure, so it carries the vertical resultant down to its foundation. The horizontal pull from the main span is partly balanced by the horizontal pull from the side span; any remainder is carried by backstays to anchorages or, in a self-anchored suspension bridge, into the deck acting in compression. The anchorages resist the cable pull by dead weight, rock anchors, piles, friction, or bearing against firm ground. Tower foundations spread the vertical compression into the soil or rock, often through piles or caissons that reach stronger strata. In this way the deck load becomes bearing pressure and shear or friction at the ground. Wind and braking forces travel through the deck, cables, towers, bearings, and anchors in lateral and longitudinal directions, but the gravity load path remains deck to hangers to main cable to towers and anchors to foundations and ground.",
+ "reasoning_chars": 5213,
+ "usage": {
+  "prompt_tokens": 66,
+  "completion_tokens": 1544,
+  "total_tokens": 1610,
+  "prompt_tokens_details": {
+   "cached_tokens": 0
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 1081
+  }
+ },
+ "finish": "stop",
+ "t_first_delta": 1.3296776851639152,
+ "t_first_content": 17.092507081106305,
+ "t_total": 22.874320527072996,
+ "cost": 0.0009362999999999999
+}

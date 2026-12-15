@@ -41,6 +41,7 @@ MODELS = [
     "minimax-m4",
     "qwen-4-35b-a3b",
     "openai-gpt-63-astra",
+    "deepseek-v4-1-flash-1214",
 ]
 ICONS = [("qwen", "qwen-color"), ("gemini", "gemini-color"), ("glm", "zai"), ("claude", "claude-color"),
          ("deepseek", "deepseek-color"), ("openai", "openai"), ("kimi", "kimi-color"),
@@ -51,6 +52,10 @@ LABS = {"qwen": "Alibaba", "gemini": "Google", "glm": "Z.ai", "claude": "Anthrop
         "inkling": "Thinking Machines", "hy4": "Tencent", "minimax": "MiniMax", "nvidia": "NVIDIA",
         "amazon": "Amazon"}
 IMAGE_MODEL = "nano-banana-2-1"
+# A model that reasons without bound will burn the whole 262k budget on one answer.
+# The cap sits above what any model on the board has actually produced (46k), so it
+# bounds wall-clock time without changing the comparison.
+MAX_OUT_CAP = {"deepseek-v4-1-flash-1214": 65536}
 JUDGES = ["gemini-3-1-pro-preview", "openai-gpt-6-sol"]  # neither is a contestant
 
 
