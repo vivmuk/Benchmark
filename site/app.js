@@ -67,10 +67,12 @@
     var rest = src.filter(function (m) { return m[key][field] == null; });
     return { ok: ok, rest: rest, n: src.length };
   }
-  function head(t, r) {
-    var missing = r.rest.length ? '<p class="notice">' + r.rest.length + ' of ' + r.n + ' models ' + (r.rest.length === 1 ? 'has' : 'have') + ' no score here: ' +
+  function notice(r) {
+    return r.rest.length ? '<p class="notice">' + r.rest.length + ' of ' + r.n + ' models ' + (r.rest.length === 1 ? 'has' : 'have') + ' no score here: ' +
       r.rest.map(function (m) { return esc(m.name); }).join(', ') + '. They are listed at the end with the reason.</p>' : '';
-    return '<h1>' + t.title + '</h1><p class="lede">' + t.lede + '</p><details class="how"><summary>How this is scored</summary><p>' + t.how + '</p></details>' + (B.judge_note ? '<p class="lede" style="font-size:13px">' + B.judge_note + '</p>' : '') + missing;
+  }
+  function head(t) {
+    return '<h1>' + t.title + '</h1><p class="lede">' + t.lede + '</p><details class="how"><summary>How this is scored</summary><p>' + t.how + '</p></details>' + (B.judge_note ? '<p class="lede" style="font-size:13px">' + B.judge_note + '</p>' : '');
   }
   function crit(d) {
     if (!d.criteria) return '';
@@ -126,11 +128,11 @@
   // ---- tabs that host cards render a page at a time ----
   function shell(key) {
     var r = ranked(key, key === 'recreate' ? 'score' : 'score');
-    var h = head(TABS[key], r) + chips();
+    var h = head(TABS[key]) + chips();
     if (key === 'recreate') {
       h += '<section class="source"><img src="img/source.jpg" loading="lazy" alt="Original: a neon city rising from desert dunes at dusk"><div><h2>The original</h2><p>A neon city rising out of desert dunes at dusk: three towers, a red-cloaked traveller with an alpaca, a neon cactus by a turquoise pool, a monorail, a crescent moon. Every model below saw only this picture.</p></div></section>';
     }
-    h += '<p class="shown" id="shown"></p><div class="grid" id="grid"></div><div class="more-wrap" id="morewrap"></div>';
+    h += '<p class="shown" id="shown"></p><div class="grid" id="grid"></div>' + notice(r) + '<div class="more-wrap" id="morewrap"></div>';
     return h;
   }
 
@@ -185,7 +187,7 @@
   // ---- tables (no iframes, so they render whole) ----
   function table(key, field, cols, rowFn, barCls, unit) {
     var r = ranked(key, field), max = r.ok.length ? r.ok[0][key][field] : 1;
-    var h = head(TABS[key], r) + chips() + '<p class="lede" style="font-size:13px">Click any column heading to sort; click again to reverse.</p><div class="scroll"><table class="tbl"><thead><tr><th class="sortable" data-col="0" title="Sort by rank">#</th><th class="sortable" data-col="1" title="Sort by model">Model</th><th class="sortable" data-col="2" title="Sort by ' + unit + '">' + unit + '</th>' +
+    var h = head(TABS[key]) + chips() + notice(r) + '<p class="lede" style="font-size:13px">Click any column heading to sort; click again to reverse.</p><div class="scroll"><table class="tbl"><thead><tr><th class="sortable" data-col="0" title="Sort by rank">#</th><th class="sortable" data-col="1" title="Sort by model">Model</th><th class="sortable" data-col="2" title="Sort by ' + unit + '">' + unit + '</th>' +
       cols.map(function (c, i) { return '<th class="sortable" data-col="' + (i + 3) + '" title="Sort by ' + c + '">' + c + '</th>'; }).join('') + '</tr></thead><tbody>';
     r.ok.forEach(function (m, i) {
       var d = m[key];
