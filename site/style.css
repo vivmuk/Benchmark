@@ -246,3 +246,6 @@ h1{font-size:clamp(24px,3vw,32px)}
 .how summary::after{content:"⌄";margin-left:auto;color:var(--faint);transition:transform .2s var(--ease)}
 .how[open] summary::after{transform:rotate(180deg)}
 .toolbar{border-top:0;padding-top:6px}
+
+.eyebrow{margin-top:16px}
+.rank{color:var(--ink);background:var(--surface);border-color:#D5DEEA;font-weight:700}
