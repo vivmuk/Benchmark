@@ -6,6 +6,13 @@
   var money = function (v) { return v == null ? 'n/a' : '$' + (v < 0.01 ? v.toFixed(4) : v.toFixed(2)); };
   var num = function (v) { return v == null ? 'n/a' : Number(v).toLocaleString('en-US'); };
 
+  // Rendering budget. Each alpaca card hosts a live animated document, so the page
+  // earns its speed by showing a page of cards at a time and keeping only a handful
+  // of iframes mounted; everything else is a still poster.
+  var PAGE = 6, MAX_LIVE = 5;
+  var state = { tab: 'alpaca', lab: 'all', shown: 0 };
+  var mounted = [];
+
   var TABS = {
     alpaca: {
       title: 'Alpaca walking',
@@ -34,17 +41,34 @@
     }
   };
 
+  function inLab(m) { return state.lab === 'all' || m.lab === state.lab; }
+  function labs() {
+    var c = {};
+    B.models.forEach(function (m) { c[m.lab] = (c[m.lab] || 0) + 1; });
+    return Object.keys(c).sort(function (a, b) { return c[b] - c[a] || a.localeCompare(b); }).map(function (k) { return { lab: k, n: c[k] }; });
+  }
+  function chips() {
+    var list = labs(), total = B.models.length;
+    var h = '<div class="chips" role="group" aria-label="Filter by lab">';
+    h += '<button class="chip' + (state.lab === 'all' ? ' on' : '') + '" data-lab="all">All labs <small>' + total + '</small></button>';
+    list.forEach(function (x) {
+      h += '<button class="chip' + (state.lab === x.lab ? ' on' : '') + '" data-lab="' + esc(x.lab) + '">' + esc(x.lab) + ' <small>' + x.n + '</small></button>';
+    });
+    return h + '</div>';
+  }
+
   function who(m, extra) {
     return '<div class="who"><img src="' + m.icon + '" alt="' + esc(m.lab) + ' logo"><div><div class="n">' + esc(m.name) +
       '</div><div class="l">' + esc(m.lab) + ' · released ' + m.released + '</div></div>' + (extra || '') + '</div>';
   }
   function ranked(key, field) {
-    var ok = B.models.filter(function (m) { return m[key][field] != null; }).sort(function (a, b) { return b[key][field] - a[key][field]; });
-    var rest = B.models.filter(function (m) { return m[key][field] == null; });
-    return { ok: ok, rest: rest };
+    var src = B.models.filter(inLab);
+    var ok = src.filter(function (m) { return m[key][field] != null; }).sort(function (a, b) { return b[key][field] - a[key][field]; });
+    var rest = src.filter(function (m) { return m[key][field] == null; });
+    return { ok: ok, rest: rest, n: src.length };
   }
   function head(t, r) {
-    var missing = r.rest.length ? '<p class="notice">' + r.rest.length + ' of ' + B.models.length + ' models ' + (r.rest.length === 1 ? 'has' : 'have') + ' no score here: ' +
+    var missing = r.rest.length ? '<p class="notice">' + r.rest.length + ' of ' + r.n + ' models ' + (r.rest.length === 1 ? 'has' : 'have') + ' no score here: ' +
       r.rest.map(function (m) { return esc(m.name); }).join(', ') + '. They are listed at the end with the reason.</p>' : '';
     return '<h1>' + t.title + '</h1><p class="lede">' + t.lede + '</p><details class="how"><summary>How this is scored</summary><p>' + t.how + '</p></details>' + (B.judge_note ? '<p class="lede" style="font-size:13px">' + B.judge_note + '</p>' : '') + missing;
   }
@@ -72,38 +96,95 @@
     return '<article class="card">' + who(m) + '<div class="frame fail">' + esc(d.status === 'unscored' ? 'Produced output, but it was not scored.' : (d.error || 'No result.')) + '</div></article>';
   }
 
-  function live(key, tall) {
-    var r = ranked(key, 'score'), h = head(TABS[key], r) + '<div class="grid">';
-    r.ok.forEach(function (m, i) {
-      var d = m[key], src = 'out/' + key + '/' + m.id + '.html';
-      var inner = key === 'alpaca'
-        ? '<img class="poster" src="img/alpaca/' + m.id + '.jpg" loading="lazy" decoding="async" alt=""><iframe data-src="' + src + '" sandbox="allow-scripts" loading="lazy" title="' + esc(m.name) + ' alpaca"></iframe>'
-        : '<img src="img/design/' + m.id + '.jpg" loading="lazy" decoding="async" alt="' + esc(m.name) + ' landing page">';
-      h += '<article class="card' + (i === 0 ? ' win' : '') + '">' + who(m, badge(d, i)) +
-        '<div class="frame' + (tall ? ' tall' : '') + '">' + inner + '<button data-open="' + src + '" data-name="' + esc(m.name) + '" aria-label="Open ' + esc(m.name) + ' output"></button><span class="hint">Click to open live</span></div>' +
-        '<div class="meta">' + crit(d) + why(d) + note(d) + '<div class="stats">' + num(d.out_tokens) + ' tok · <span class="cost">' + money(d.cost) + '</span> · ' + d.seconds + 's' +
-        (key === 'alpaca' && d.motion != null ? ' · motion ' + d.motion_changed + '%' : '') + '</div></div></article>';
-    });
-    r.rest.forEach(function (m) { h += failCard(m, m[key]); });
-    return h + '</div>';
+  function cardAlpaca(m, d, i, tall) {
+    var src = 'out/alpaca/' + m.id + '.html';
+    return '<article class="card' + (i === 0 && state.lab === 'all' ? ' win' : '') + '">' + who(m, badge(d, i)) +
+      '<div class="frame' + (tall ? ' tall' : '') + '"><img class="poster" src="img/alpaca/' + m.id + '.jpg" loading="lazy" decoding="async" alt="">' +
+      '<iframe data-src="' + src + '" sandbox="allow-scripts" loading="lazy" title="' + esc(m.name) + ' alpaca"></iframe>' +
+      '<button data-open="' + src + '" data-name="' + esc(m.name) + '" aria-label="Open ' + esc(m.name) + ' output"></button><span class="hint">Click to open live</span></div>' +
+      '<div class="meta">' + crit(d) + why(d) + note(d) + '<div class="stats">' + num(d.out_tokens) + ' tok · <span class="cost">' + money(d.cost) + '</span> · ' + d.seconds + 's' +
+      (d.motion != null ? ' · motion ' + d.motion_changed + '%' : '') + '</div></div></article>';
+  }
+  function cardDesign(m, d, i, tall) {
+    var src = 'out/design/' + m.id + '.html';
+    return '<article class="card' + (i === 0 && state.lab === 'all' ? ' win' : '') + '">' + who(m, badge(d, i)) +
+      '<div class="frame' + (tall ? ' tall' : '') + '"><img src="img/design/' + m.id + '.jpg" loading="lazy" decoding="async" alt="' + esc(m.name) + ' landing page">' +
+      '<button data-open="' + src + '" data-name="' + esc(m.name) + '" aria-label="Open ' + esc(m.name) + ' output"></button><span class="hint">Click to open live</span></div>' +
+      '<div class="meta">' + crit(d) + why(d) + note(d) + '<div class="stats">' + num(d.out_tokens) + ' tok · <span class="cost">' + money(d.cost) + '</span> · ' + d.seconds + 's</div></div></article>';
+  }
+  function cardRecreate(m, d, i) {
+    return '<article class="card' + (i === 0 && state.lab === 'all' ? ' win' : '') + '">' + who(m, badge(d, i)) +
+      '<div class="pair"><figure><img src="img/source.jpg" loading="lazy" alt="Original"><figcaption>Original</figcaption></figure><figure><img src="img/recon/' + m.id + '.jpg" loading="lazy" alt="Recreation by ' + esc(m.name) + '"><figcaption>' + esc(m.name) + '</figcaption></figure></div>' +
+      '<div class="meta">' + crit(d) + note(d) + '<details class="p"><summary>Prompt the model wrote</summary><p>' + esc(d.prompt) + '</p></details></div></article>';
   }
 
-  function recreate() {
-    var r = ranked('recreate', 'score');
-    var h = head(TABS.recreate, r) + '<section class="source"><img src="img/source.jpg" alt="Original: a neon city rising from desert dunes at dusk"><div><h2>The original</h2><p>A neon city rising out of desert dunes at dusk: three towers, a red-cloaked traveller with an alpaca, a neon cactus by a turquoise pool, a monorail, a crescent moon. Every model below saw only this picture.</p></div></section><div class="grid">';
-    r.ok.forEach(function (m, i) {
-      var d = m.recreate;
-      h += '<article class="card' + (i === 0 ? ' win' : '') + '">' + who(m, badge(d, i)) +
-        '<div class="pair"><figure><img src="img/source.jpg" loading="lazy" alt="Original"><figcaption>Original</figcaption></figure><figure><img src="img/recon/' + m.id + '.jpg" loading="lazy" alt="Recreation by ' + esc(m.name) + '"><figcaption>' + esc(m.name) + '</figcaption></figure></div>' +
-        '<div class="meta">' + crit(d) + note(d) + '<details class="p"><summary>Prompt the model wrote</summary><p>' + esc(d.prompt) + '</p></details></div></article>';
-    });
-    r.rest.forEach(function (m) { h += failCard(m, m.recreate); });
-    return h + '</div>';
+  function cardHtml(key, m, d, i) {
+    return key === 'alpaca' ? cardAlpaca(m, d, i, true) : key === 'design' ? cardDesign(m, d, i, true) : cardRecreate(m, d, i);
   }
 
+  // ---- tabs that host cards render a page at a time ----
+  function shell(key) {
+    var r = ranked(key, key === 'recreate' ? 'score' : 'score');
+    var h = head(TABS[key], r) + chips();
+    if (key === 'recreate') {
+      h += '<section class="source"><img src="img/source.jpg" loading="lazy" alt="Original: a neon city rising from desert dunes at dusk"><div><h2>The original</h2><p>A neon city rising out of desert dunes at dusk: three towers, a red-cloaked traveller with an alpaca, a neon cactus by a turquoise pool, a monorail, a crescent moon. Every model below saw only this picture.</p></div></section>';
+    }
+    h += '<p class="shown" id="shown"></p><div class="grid" id="grid"></div><div class="more-wrap" id="morewrap"></div>';
+    return h;
+  }
+
+  function currentRank() {
+    var key = state.tab;
+    return ranked(key, 'score');
+  }
+
+  function appendPage() {
+    var key = state.tab, r = currentRank(), grid = document.getElementById('grid');
+    if (!grid) return;
+    var slice = r.ok.slice(state.shown, state.shown + PAGE);
+    if (state.shown === 0 && r.ok.length === 0) {
+      grid.innerHTML = '<p class="empty">No model from this lab has a score here yet.</p>';
+    } else {
+      grid.insertAdjacentHTML('beforeend', slice.map(function (m, i) { return cardHtml(key, m, m[key], state.shown + i); }).join(''));
+    }
+    state.shown += slice.length;
+    // Failures only appear once every scored card has been rendered.
+    if (state.shown >= r.ok.length && r.rest.length) {
+      grid.insertAdjacentHTML('beforeend', r.rest.map(function (m) { return failCard(m, m[key]); }).join(''));
+    }
+    var shown = document.getElementById('shown');
+    if (shown) shown.textContent = 'Showing ' + Math.min(state.shown, r.ok.length) + ' of ' + r.ok.length + ' scored' + (r.rest.length ? ' · ' + r.rest.length + ' without a score' : '');
+    renderMore(r);
+    fit();
+    lazyFrames();
+  }
+
+  function renderMore(r) {
+    var wrap = document.getElementById('morewrap');
+    if (!wrap) return;
+    var left = r.ok.length - state.shown;
+    if (left <= 0) { wrap.innerHTML = ''; return; }
+    wrap.innerHTML = '<button class="more" id="moreBtn">Show ' + Math.min(PAGE, left) + ' more <small>' + left + ' left</small></button>';
+  }
+
+  function show(tab) {
+    if (!TABS[tab]) tab = 'alpaca';
+    state.tab = tab; state.shown = 0;
+    document.querySelectorAll('.tabs button').forEach(function (b) { b.setAttribute('aria-selected', b.dataset.tab === tab); });
+    document.title = TABS[tab].title + ' · BenchmarkViv';
+    unmountAll();
+    if (tab === 'alpaca' || tab === 'design' || tab === 'recreate') {
+      main.innerHTML = shell(tab);
+      appendPage();
+    } else {
+      main.innerHTML = tab === 'speed' ? speed() : value();
+    }
+  }
+
+  // ---- tables (no iframes, so they render whole) ----
   function table(key, field, cols, rowFn, barCls, unit) {
     var r = ranked(key, field), max = r.ok.length ? r.ok[0][key][field] : 1;
-    var h = head(TABS[key], r) + '<p class="lede" style="font-size:13px">Click any column heading to sort; click again to reverse.</p><div class="scroll"><table class="tbl"><thead><tr><th class="sortable" data-col="0" title="Sort by rank">#</th><th class="sortable" data-col="1" title="Sort by model">Model</th><th class="sortable" data-col="2" title="Sort by ' + unit + '">' + unit + '</th>' +
+    var h = head(TABS[key], r) + chips() + '<p class="lede" style="font-size:13px">Click any column heading to sort; click again to reverse.</p><div class="scroll"><table class="tbl"><thead><tr><th class="sortable" data-col="0" title="Sort by rank">#</th><th class="sortable" data-col="1" title="Sort by model">Model</th><th class="sortable" data-col="2" title="Sort by ' + unit + '">' + unit + '</th>' +
       cols.map(function (c, i) { return '<th class="sortable" data-col="' + (i + 3) + '" title="Sort by ' + c + '">' + c + '</th>'; }).join('') + '</tr></thead><tbody>';
     r.ok.forEach(function (m, i) {
       var d = m[key];
@@ -127,21 +208,36 @@
       '<p class="valuenote"><strong>Token thrift and money thrift are different things.</strong> GPT-6.2 Astra spends 35 output tokens per correct answer where Gemini 4 Neon spends 716, so Astra is 20 times more parsimonious. But Astra\'s output costs $40 per million tokens against Neon\'s $18.75, so its lead in dollars is only 8.5 times. GLM 5.3 Flash goes the other way: 142 tokens per correct answer, four times Astra\'s, yet 19 times more correct answers per dollar, because its output price is $0.55 per million. The index rewards the models that are good on both axes — it is the geometric mean, so a model that is wasteful or expensive cannot buy its way out on the other side.</p>';
   }
 
+  // ---- live frames: mount only what is on screen, keep the newest few ----
   var frameObserver = null;
+  function unmountAll() {
+    mounted.forEach(function (f) { f.removeAttribute('src'); });
+    mounted = [];
+  }
+  function mount(f) {
+    if (!f || f.getAttribute('src')) return;
+    f.src = f.dataset.src;
+    mounted.push(f);
+    while (mounted.length > MAX_LIVE) {
+      var old = mounted.shift();
+      if (old !== f) old.removeAttribute('src');
+    }
+  }
   function lazyFrames() {
     if (frameObserver) frameObserver.disconnect();
+    var frames = document.querySelectorAll('iframe[data-src]');
     if (!('IntersectionObserver' in window)) {
-      document.querySelectorAll('iframe[data-src]').forEach(function (f) { f.src = f.dataset.src; });
+      frames.forEach(mount);
       return;
     }
     frameObserver = new IntersectionObserver(function (entries) {
       entries.forEach(function (en) {
         if (!en.isIntersecting) return;
         var f = en.target.querySelector('iframe[data-src]');
-        if (f && !f.getAttribute('src')) f.src = f.dataset.src;
+        mount(f);
         frameObserver.unobserve(en.target);
       });
-    }, { rootMargin: '800px 0px' });
+    }, { rootMargin: '600px 0px' });
     document.querySelectorAll('.frame').forEach(function (el) { frameObserver.observe(el); });
   }
   function fit() {
@@ -149,20 +245,27 @@
       f.style.transform = 'scale(' + f.parentNode.clientWidth / 1280 + ')';
     });
   }
-  function show(tab) {
-    if (!TABS[tab]) tab = 'alpaca';
-    document.querySelectorAll('.tabs button').forEach(function (b) { b.setAttribute('aria-selected', b.dataset.tab === tab); });
-    main.innerHTML = tab === 'alpaca' ? live('alpaca') : tab === 'design' ? live('design', true) : tab === 'recreate' ? recreate() : tab === 'speed' ? speed() : value();
-    document.title = TABS[tab].title + ' · BenchmarkViv';
-    fit();
-    lazyFrames();
-  }
 
   var modal = document.getElementById('modal'), frame = document.getElementById('modal-frame');
   function close() { modal.hidden = true; frame.removeAttribute('src'); }
+
+  function setHash() {
+    var h = '#' + state.tab + (state.lab === 'all' ? '' : '/' + encodeURIComponent(state.lab));
+    if (location.hash !== h) history.replaceState(null, '', h);
+  }
+
   document.addEventListener('click', function (e) {
     var t = e.target.closest('[data-tab]');
-    if (t) { location.hash = t.dataset.tab; return; }
+    if (t) { location.hash = '#' + t.dataset.tab + (state.lab === 'all' ? '' : '/' + encodeURIComponent(state.lab)); return; }
+    var chip = e.target.closest('[data-lab]');
+    if (chip) {
+      state.lab = chip.dataset.lab;
+      setHash();
+      show(state.tab);
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      return;
+    }
+    if (e.target.closest('#moreBtn')) { appendPage(); return; }
     var o = e.target.closest('[data-open]');
     if (o) {
       frame.src = o.dataset.open; modal.hidden = false;
@@ -171,6 +274,7 @@
     }
     if (e.target.id === 'modal-close' || e.target === modal) close();
   });
+
   function sortKey(td) {
     var dots = td.querySelectorAll('.dots .ok').length;
     if (dots) return dots;
@@ -201,12 +305,21 @@
     });
     good.concat(bad).forEach(function (r) { tb.appendChild(r); });
   });
+
   document.addEventListener('load', function (e) {
     if (e.target && e.target.tagName === 'IFRAME') e.target.classList.add('ready');
   }, true);
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape') close(); });
-  window.addEventListener('hashchange', function () { show(location.hash.slice(1)); window.scrollTo(0, 0); });
+  window.addEventListener('hashchange', function () {
+    var h = location.hash.slice(1).split('/');
+    state.lab = h[1] ? decodeURIComponent(h[1]) : 'all';
+    show(h[0] || 'alpaca');
+    window.scrollTo(0, 0);
+  });
   window.addEventListener('resize', fit);
   document.getElementById('foot').textContent = 'Run ' + B.generated + ' through the Venice API. One scored attempt per model per test, nothing cherry-picked. A call was repeated only when the connection failed before the model finished (API spend limit, or Venice closing the stream at 15 minutes). Contestant calls cost $' + B.contestant_spend + '.' + (B.run_note ? ' ' + B.run_note : '');
-  show(location.hash.slice(1));
+
+  var start = location.hash.slice(1).split('/');
+  state.lab = start[1] ? decodeURIComponent(start[1]) : 'all';
+  show(start[0] || 'alpaca');
 })();

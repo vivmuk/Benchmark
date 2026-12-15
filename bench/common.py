@@ -96,13 +96,15 @@ def post(path, body, timeout=300):
         return {"error": e.code, "body": e.read().decode()[:600]}
 
 
-def stream(model, messages, max_tokens=None, timeout=1500):
+def stream(model, messages, max_tokens=None, timeout=1500, reasoning=None):
     """Streamed chat completion with timing. No temperature (some models lock it)."""
     body = {"model": model, "messages": messages, "stream": True,
             "stream_options": {"include_usage": True},
             "venice_parameters": {"include_venice_system_prompt": False}}
     if max_tokens:
         body["max_completion_tokens"] = max_tokens
+    if reasoning:
+        body["reasoning_effort"] = reasoning
     c = http.client.HTTPSConnection("api.venice.ai", timeout=timeout)
     t0 = time.monotonic()
     c.request("POST", "/api/v1/chat/completions", json.dumps(body),

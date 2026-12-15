@@ -112,3 +112,15 @@ details.p p{margin:6px 0 0;color:var(--ink)}
   .source{grid-template-columns:1fr}
   .tbl th:nth-child(n+4),.tbl td:nth-child(n+4){display:none}
 }
+
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:16px 0 4px}
+.chip{border:1px solid var(--line);background:var(--card);border-radius:999px;padding:6px 12px;font:600 13px var(--sans);color:var(--mute);cursor:pointer;transition:border-color .15s,color .15s,background .15s}
+.chip small{font-weight:500;opacity:.65;margin-left:4px}
+.chip:hover{color:var(--ink);border-color:var(--mute)}
+.chip.on{border-color:var(--accent);color:var(--ink);background:rgba(217,84,43,.07)}
+.shown{margin:6px 0 0;color:var(--mute);font-size:12px}
+.more-wrap{display:flex;justify-content:center;margin:24px 0 8px}
+.more{border:1px solid var(--line);background:var(--card);border-radius:999px;padding:10px 20px;font:600 14px var(--sans);color:var(--ink);cursor:pointer}
+.more small{font-weight:500;color:var(--mute);margin-left:4px}
+.more:hover{border-color:var(--accent)}
+.empty{color:var(--mute);padding:28px 0;font-size:14px}

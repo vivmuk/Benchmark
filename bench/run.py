@@ -63,7 +63,7 @@ def specs():
     return out
 
 
-def call(task, sp, messages, suffix=""):
+def call(task, sp, messages, suffix="", reasoning=None):
     p = RAW / task / (sp["id"] + suffix + ".json")
     old = load(p)
     if old and not old.get("error"):
@@ -72,7 +72,7 @@ def call(task, sp, messages, suffix=""):
     for attempt in range(2):
         try:
             # Standing rule: every model gets its full allowed output budget.
-            r = stream(sp["id"], messages, max_tokens=sp["max_out"])
+            r = stream(sp["id"], messages, max_tokens=sp["max_out"], reasoning=reasoning)
         except Exception as e:  # network / timeout
             r = {"error": "exception", "body": repr(e)[:300]}
         if not r.get("error") and r.get("text"):
