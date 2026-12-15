@@ -113,7 +113,18 @@ def analyse(html: str) -> dict:
     low = html.lower()
     found = sorted(k for k, pat in COMPONENTS.items() if re.search(pat, low, re.I))
     # A light page: the most common background colour must be near-white.
-    bgs = re.findall(r"background(?:-color)?\s*:\s*(#[0-9a-f]{3,6})", low)
+    # Resolve CSS custom properties first: models often write background: var(--bg-canvas).
+    vars_ = dict(re.findall(r"(--[a-z0-9-]+)\s*:\s*(#[0-9a-f]{3,6})", low))
+    raw_bgs = re.findall(r"background(?:-color)?\s*:\s*([^;\"'}]{2,40})", low)
+    bgs = []
+    for b in raw_bgs:
+        b = b.strip()
+        m = re.match(r"var\((--[a-z0-9-]+)", b)
+        if m and m.group(1) in vars_:
+            b = vars_[m.group(1)]
+        m2 = re.match(r"(#[0-9a-f]{3,6})", b)
+        if m2:
+            bgs.append(m2.group(1))
     def lum(h):
         h = h.lstrip("#")
         if len(h) == 3: h = "".join(c * 2 for c in h)
