@@ -5133,8 +5133,29 @@ window.BENCH = {
     "method": "pairwise"
    },
    "design": {
-    "status": "failed",
-    "error": "Spent the whole 65536-token output budget thinking (64069 reasoning tokens) and stopped mid-page. The artifact is a fragment, so it is not scored."
+    "out_tokens": 27165,
+    "cost": 0.01632495,
+    "seconds": 470.1,
+    "finish": "stop",
+    "status": "ok",
+    "setting": "reasoning_effort=low",
+    "score": 91.0,
+    "criteria": {
+     "typography": 8.5,
+     "layout": 9.0,
+     "colour": 9.0,
+     "completeness": 10,
+     "originality": 9.0
+    },
+    "by_judge": {
+     "gemini-3-1-pro-preview": 94.0,
+     "openai-gpt-6-sol": 88.0
+    },
+    "notes": {
+     "gemini-3-1-pro-preview": "A beautifully executed design with a strong, evocative color palette and excellent typographic hierarchy that perfectly captures the brief's mood.",
+     "openai-gpt-6-sol": "The illustrated night-train hero and cohesive editorial styling stand out, though some small, muted text is difficult to read."
+    },
+    "judges": 2
    },
    "recreate": {
     "out_tokens": 597,
@@ -5206,7 +5227,7 @@ window.BENCH = {
   "openai-gpt-6-sol"
  ],
  "image_model": "nano-banana-2-1",
- "contestant_spend": 25.84,
+ "contestant_spend": 25.81,
  "questions": 12,
  "pairwise_pairs": 424,
  "judge_note": "Alpaca cards are scored differently from the other tabs: a small vision model records what is in the four frames, and Jev, a decision model, maps those observations onto the 0-4 rubric. Design and recreation cards were scored by Claude Opus 5.5 and GPT-6 Sol before 2026-11-25, and by Gemini 3.1 Pro and GPT-6 Sol after Claude Opus 5.5 became a contestant.",

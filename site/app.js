@@ -110,7 +110,8 @@
     return '<article class="card' + (i === 0 && state.lab === 'all' ? ' win' : '') + '">' + who(m, badge(d, i)) +
       '<div class="frame' + (tall ? ' tall' : '') + '"><img src="img/design/' + m.id + '.jpg" loading="lazy" decoding="async" alt="' + esc(m.name) + ' landing page">' +
       '<button data-open="' + src + '" data-name="' + esc(m.name) + '" aria-label="Open ' + esc(m.name) + ' output"></button><span class="hint">Click to open live</span></div>' +
-      '<div class="meta">' + crit(d) + why(d) + note(d) + '<div class="stats">' + num(d.out_tokens) + ' tok · <span class="cost">' + money(d.cost) + '</span> · ' + d.seconds + 's</div></div></article>';
+      '<div class="meta">' + crit(d) + why(d) + note(d) + '<div class="stats">' + num(d.out_tokens) + ' tok · <span class="cost">' + money(d.cost) + '</span> · ' + d.seconds + 's' +
+      (d.setting ? ' · ' + d.setting.replace('reasoning_effort=', 'reasoning ') : '') + '</div></div></article>';
   }
   function cardRecreate(m, d, i) {
     return '<article class="card' + (i === 0 && state.lab === 'all' ? ' win' : '') + '">' + who(m, badge(d, i)) +

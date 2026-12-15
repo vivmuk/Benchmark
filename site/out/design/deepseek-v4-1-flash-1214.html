@@ -1,220 +1,1235 @@
-```html
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Dune Line — The overnight train to Neon City</title>
-  <meta name="description" content="Dune Line is an overnight train across the desert to Neon City. Sleeper berths, dinner under the stars, four departures a night.">
-  <meta name="theme-color" content="#0b0b15">
-  <style>
-    :root {
-      --ink: #11101a;
-      --ink-2: #1a1727;
-      --night: #0b0b15;
-      --sand: #f5efe3;
-      --paper: #fbf8f1;
-      --muted: #6d665e;
-      --coral: #ff8a5b;
-      --coral-deep: #c25d38;
-      --gold: #e5b96d;
-      --cyan: #7cf4ff;
-      --magenta: #ff61b6;
-      --line: rgba(17, 16, 26, 0.11);
-      --serif: "Iowan Old Style", "Palatino Linotype", "Book Antiqua", Palatino, Georgia, serif;
-      --sans: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-      --max: 1180px;
-    }
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dune Line — Overnight Rail Across the Desert</title>
+<style>
+  :root{
+    --ink:#07060c;
+    --ink-2:#0b0913;
+    --panel:#120e1e;
+    --line:rgba(244,239,230,.09);
+    --text:#f5f0e6;
+    --muted:#a79eb8;
+    --sand:#e9c98a;
+    --amber:#ffb96b;
+    --neon:#ff4d8d;
+    --cyan:#4fe0ff;
+    --serif: ui-serif, Georgia, "Times New Roman", serif;
+    --sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
+  }
 
-    *,
-    *::before,
-    *::after {
-      box-sizing: border-box;
-    }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0;
+    background:var(--ink);
+    color:var(--text);
+    font-family:var(--sans);
+    font-size:16px;
+    line-height:1.62;
+    -webkit-font-smoothing:antialiased;
+    overflow-x:hidden;
+  }
+  img,svg{display:block}
+  a{color:inherit}
 
-    html {
-      scroll-behavior: smooth;
-      scroll-padding-top: 96px;
-    }
+  .container{
+    width:100%;
+    max-width:1180px;
+    margin:0 auto;
+    padding:0 32px;
+  }
 
-    body {
-      margin: 0;
-      background: var(--sand);
-      color: var(--ink);
-      font-family: var(--sans);
-      font-size: 15px;
-      line-height: 1.55;
-      -webkit-font-smoothing: antialiased;
-      overflow-x: hidden;
-    }
+  /* ---------- NAV ---------- */
+  .nav{
+    position:fixed;
+    top:0;left:0;right:0;
+    z-index:100;
+    border-bottom:1px solid var(--line);
+    background:rgba(7,6,12,.6);
+    -webkit-backdrop-filter:blur(16px) saturate(140%);
+    backdrop-filter:blur(16px) saturate(140%);
+    transition:background .35s ease;
+  }
+  .nav.scrolled{background:rgba(7,6,12,.9)}
+  .nav-inner{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    height:68px;
+  }
+  .brand{
+    display:inline-flex;
+    align-items:center;
+    gap:11px;
+    text-decoration:none;
+    letter-spacing:.24em;
+    text-transform:uppercase;
+    font-family:var(--mono);
+    font-size:12.5px;
+    font-weight:600;
+    color:var(--text);
+  }
+  .brand svg{flex:none}
+  .links{
+    display:flex;
+    gap:34px;
+  }
+  .links a{
+    text-decoration:none;
+    font-size:14px;
+    color:#b6adc6;
+    letter-spacing:.01em;
+    transition:color .25s ease;
+    position:relative;
+  }
+  .links a::after{
+    content:"";
+    position:absolute;
+    left:0;right:100%;
+    bottom:-6px;
+    height:1px;
+    background:linear-gradient(90deg,var(--amber),var(--neon));
+    transition:right .35s cubic-bezier(.2,.7,.2,1);
+  }
+  .links a:hover{color:var(--text)}
+  .links a:hover::after{right:0}
 
-    body.nav-open {
-      overflow: hidden;
-    }
+  .btn{
+    display:inline-flex;
+    align-items:center;
+    gap:9px;
+    padding:12px 22px;
+    border-radius:999px;
+    font-size:14px;
+    font-weight:600;
+    letter-spacing:.01em;
+    text-decoration:none;
+    border:1px solid transparent;
+    cursor:pointer;
+    transition:transform .25s ease, box-shadow .25s ease, background .25s ease, border-color .25s ease, color .25s ease;
+    white-space:nowrap;
+  }
+  .btn-primary{
+    background:linear-gradient(135deg,#ffc47a,#ff4d8d 78%);
+    color:#170c12;
+    box-shadow:0 12px 34px -14px rgba(255,77,141,.85);
+  }
+  .btn-primary:hover{
+    transform:translateY(-2px);
+    box-shadow:0 18px 44px -14px rgba(255,77,141,.95);
+  }
+  .btn-ghost{
+    border-color:rgba(233,201,138,.28);
+    color:var(--text);
+    background:rgba(255,255,255,.02);
+  }
+  .btn-ghost:hover{
+    border-color:rgba(233,201,138,.65);
+    background:rgba(233,201,138,.08);
+    transform:translateY(-2px);
+  }
+  .btn .arrow{transition:transform .25s ease}
+  .btn:hover .arrow{transform:translateX(3px)}
 
-    ::selection {
-      background: var(--coral);
-      color: var(--ink);
-    }
+  /* ---------- HERO ---------- */
+  .hero{
+    position:relative;
+    min-height:100vh;
+    min-height:760px;
+    display:flex;
+    align-items:flex-start;
+    overflow:hidden;
+    padding:158px 0 110px;
+  }
+  .scene{
+    position:absolute;
+    inset:0;
+    width:100%;
+    height:100%;
+    z-index:0;
+  }
+  .hero-scrim{
+    position:absolute;
+    inset:0;
+    z-index:1;
+    pointer-events:none;
+    background:
+      linear-gradient(100deg, rgba(7,6,12,.96) 0%, rgba(7,6,12,.9) 24%, rgba(7,6,12,.5) 46%, rgba(7,6,12,0) 66%),
+      linear-gradient(180deg, rgba(7,6,12,.9) 0%, rgba(7,6,12,0) 24%, rgba(7,6,12,0) 66%, rgba(7,6,12,.78) 100%);
+  }
+  .hero-inner{position:relative;z-index:2;width:100%}
+  .hero-copy{max-width:600px}
 
-    a {
-      color: inherit;
-      text-decoration: none;
-    }
+  .eyebrow{
+    font-family:var(--mono);
+    font-size:11px;
+    letter-spacing:.26em;
+    text-transform:uppercase;
+    color:var(--sand);
+    margin:0 0 22px;
+    display:flex;
+    align-items:center;
+    gap:12px;
+  }
+  .eyebrow::before{
+    content:"";
+    width:7px;height:7px;
+    border-radius:50%;
+    background:var(--neon);
+    box-shadow:0 0 12px 2px rgba(255,77,141,.8);
+    flex:none;
+  }
 
-    button,
-    input {
-      font: inherit;
-    }
+  h1{
+    font-family:var(--serif);
+    font-weight:400;
+    font-size:clamp(2.9rem, 5.9vw, 4.75rem);
+    line-height:.97;
+    letter-spacing:-.026em;
+    margin:0 0 26px;
+  }
+  h1 em{
+    font-style:normal;
+    background:linear-gradient(100deg,#ffc47a 0%,#ff4d8d 52%,#b06bff 100%);
+    -webkit-background-clip:text;
+    background-clip:text;
+    color:transparent;
+  }
 
-    button {
-      cursor: pointer;
-    }
+  .lede{
+    font-size:17px;
+    line-height:1.66;
+    color:#b8afc8;
+    max-width:46ch;
+    margin:0 0 34px;
+  }
 
-    svg {
-      display: block;
-      max-width: 100%;
-    }
+  .hero-cta{display:flex;gap:14px;flex-wrap:wrap;margin-bottom:52px}
 
-    p,
-    h1,
-    h2,
-    h3,
-    h4,
-    blockquote {
-      margin-top: 0;
-    }
+  .hero-stats{
+    list-style:none;
+    display:flex;
+    gap:0;
+    margin:0;padding:0;
+    flex-wrap:wrap;
+  }
+  .hero-stats li{
+    padding:0 26px;
+    border-left:1px solid rgba(244,239,230,.14);
+    display:flex;
+    flex-direction:column;
+    gap:3px;
+  }
+  .hero-stats li:first-child{padding-left:0;border-left:0}
+  .hero-stats .k{
+    font-family:var(--mono);
+    font-size:17px;
+    color:var(--text);
+    letter-spacing:-.01em;
+  }
+  .hero-stats .v{
+    font-size:10.5px;
+    letter-spacing:.2em;
+    text-transform:uppercase;
+    color:#8b8299;
+  }
 
-    :focus-visible {
-      outline: 2px solid var(--cyan);
-      outline-offset: 3px;
-    }
+  /* ---------- TICKER ---------- */
+  .ticker{
+    overflow:hidden;
+    border-top:1px solid var(--line);
+    border-bottom:1px solid var(--line);
+    background:rgba(255,255,255,.018);
+    padding:15px 0;
+  }
+  .ticker-track{
+    display:flex;
+    width:max-content;
+    animation:slide 42s linear infinite;
+    font-family:var(--mono);
+    font-size:11px;
+    letter-spacing:.26em;
+    text-transform:uppercase;
+    color:#8b8299;
+    white-space:nowrap;
+  }
+  .ticker-track span{margin-right:38px}
+  .ticker-track span.dot{color:var(--neon);opacity:.75}
+  @keyframes slide{from{transform:translateX(0)}to{transform:translateX(-50%)}}
 
-    .container {
-      width: min(var(--max), calc(100% - 48px));
-      margin-inline: auto;
-    }
+  /* ---------- SECTIONS ---------- */
+  .section{
+    position:relative;
+    padding:clamp(78px,9vw,128px) 0;
+    scroll-margin-top:90px;
+  }
+  .sec-head{
+    display:flex;
+    justify-content:space-between;
+    align-items:flex-end;
+    gap:44px;
+    margin-bottom:58px;
+  }
+  .sec-head h2{
+    font-family:var(--serif);
+    font-weight:400;
+    font-size:clamp(2rem,3.6vw,3rem);
+    line-height:1.06;
+    letter-spacing:-.022em;
+    margin:14px 0 0;
+  }
+  .sec-note{
+    max-width:38ch;
+    color:var(--muted);
+    font-size:15.5px;
+    margin:0 0 6px;
+  }
+  .band{
+    background:radial-gradient(1100px 420px at 50% 0%, rgba(255,77,141,.085), transparent 70%);
+    border-top:1px solid var(--line);
+    border-bottom:1px solid var(--line);
+  }
 
-    .sr-only {
-      position: absolute;
-      width: 1px;
-      height: 1px;
-      padding: 0;
-      margin: -1px;
-      overflow: hidden;
-      clip: rect(0, 0, 0, 0);
-      white-space: nowrap;
-      border: 0;
-    }
+  /* ---------- FEATURES ---------- */
+  .features{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:20px;
+  }
+  .card{
+    position:relative;
+    padding:34px 30px 32px;
+    border-radius:18px;
+    background:linear-gradient(180deg, rgba(255,255,255,.05), rgba(255,255,255,.012));
+    border:1px solid var(--line);
+    overflow:hidden;
+    transition:transform .4s cubic-bezier(.2,.7,.2,1), border-color .4s ease;
+  }
+  .card::after{
+    content:"";
+    position:absolute;
+    inset:0;
+    border-radius:18px;
+    background:radial-gradient(520px 190px at 50% 0%, rgba(255,77,141,.17), transparent 70%);
+    opacity:0;
+    transition:opacity .45s ease;
+    pointer-events:none;
+  }
+  .card:hover{transform:translateY(-5px);border-color:rgba(233,201,138,.32)}
+  .card:hover::after{opacity:1}
+  .card .idx{
+    font-family:var(--mono);
+    font-size:10.5px;
+    letter-spacing:.24em;
+    color:#6f6782;
+  }
+  .card .icon{
+    width:48px;height:48px;
+    border-radius:13px;
+    display:grid;
+    place-items:center;
+    margin:16px 0 22px;
+    color:var(--sand);
+    background:linear-gradient(150deg, rgba(233,201,138,.16), rgba(255,77,141,.1));
+    border:1px solid rgba(233,201,138,.18);
+    position:relative;
+    z-index:1;
+  }
+  .card:nth-child(2) .icon{color:#ffc9dd}
+  .card:nth-child(3) .icon{color:#8fe6ff}
+  .card h3{
+    font-family:var(--serif);
+    font-weight:400;
+    font-size:22px;
+    letter-spacing:-.01em;
+    margin:0 0 10px;
+    position:relative;
+    z-index:1;
+  }
+  .card p{
+    margin:0;
+    color:var(--muted);
+    font-size:15px;
+    line-height:1.65;
+    position:relative;
+    z-index:1;
+  }
 
-    .skip-link {
-      position: fixed;
-      top: 10px;
-      left: 10px;
-      z-index: 200;
-      padding: 10px 14px;
-      background: var(--sand);
-      color: var(--ink);
-      border-radius: 8px;
-      font-size: 12px;
-      font-weight: 700;
-      transform: translateY(-160%);
-      transition: transform 0.2s ease;
-    }
+  /* ---------- TIMETABLE ---------- */
+  .tt-wrap{
+    border:1px solid var(--line);
+    border-radius:20px;
+    overflow:hidden;
+    background:rgba(255,255,255,.016);
+  }
+  .tt{
+    display:grid;
+    grid-template-columns:minmax(190px,1.5fr) 1fr 1fr .9fr .8fr;
+    gap:18px;
+    align-items:center;
+    padding:20px 26px;
+  }
+  .tt-head{
+    font-family:var(--mono);
+    font-size:10px;
+    letter-spacing:.24em;
+    text-transform:uppercase;
+    color:#7d7590;
+    padding-top:18px;
+    padding-bottom:18px;
+    background:rgba(255,255,255,.02);
+  }
+  .tt-row{
+    border-top:1px solid var(--line);
+    transition:background .3s ease;
+  }
+  .tt-row:hover{background:rgba(255,255,255,.035)}
+  .tt-name{display:flex;flex-direction:column;gap:2px}
+  .tt-name .num{
+    font-family:var(--mono);
+    font-size:10.5px;
+    letter-spacing:.22em;
+    color:var(--neon);
+  }
+  .tt-name .nm{
+    font-family:var(--serif);
+    font-size:20px;
+    letter-spacing:-.01em;
+  }
+  .tt-time,.tt-dur{
+    font-family:var(--mono);
+    font-size:17px;
+    letter-spacing:-.01em;
+    color:var(--text);
+  }
+  .tt-dur{color:#c6bcd4;font-size:15px}
+  .lbl{
+    display:none;
+    font-family:var(--mono);
+    font-size:9.5px;
+    letter-spacing:.22em;
+    text-transform:uppercase;
+    color:#7d7590;
+    margin-bottom:4px;
+  }
+  .pill{
+    display:inline-flex;
+    align-items:center;
+    gap:7px;
+    padding:6px 13px;
+    border-radius:999px;
+    font-size:11px;
+    letter-spacing:.12em;
+    text-transform:uppercase;
+    font-family:var(--mono);
+    border:1px solid rgba(79,224,255,.3);
+    color:#9ee9ff;
+    background:rgba(79,224,255,.08);
+  }
+  .pill.amber{border-color:rgba(233,201,138,.32);color:var(--sand);background:rgba(233,201,138,.08)}
+  .pill.dim{border-color:rgba(244,239,230,.14);color:#9a92ab;background:rgba(255,255,255,.03)}
 
-    .skip-link:focus {
-      transform: none;
-    }
+  /* ---------- PRICING ---------- */
+  .tiers{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:20px;
+    align-items:start;
+  }
+  .tier{
+    position:relative;
+    padding:34px 30px 32px;
+    border-radius:20px;
+    border:1px solid var(--line);
+    background:linear-gradient(180deg, rgba(255,255,255,.045), rgba(255,255,255,.01));
+    display:flex;
+    flex-direction:column;
+    gap:20px;
+    transition:border-color .35s ease, transform .35s ease;
+  }
+  .tier:hover{border-color:rgba(244,239,230,.2)}
+  .tier .tname{
+    font-family:var(--mono);
+    font-size:10.5px;
+    letter-spacing:.24em;
+    text-transform:uppercase;
+    color:#8b8299;
+  }
+  .tier .price{
+    font-family:var(--serif);
+    font-size:44px;
+    line-height:1;
+    letter-spacing:-.03em;
+  }
+  .tier .price small{
+    font-family:var(--sans);
+    font-size:12.5px;
+    letter-spacing:.06em;
+    color:#8b8299;
+    margin-left:6px;
+  }
+  .tier .tdesc{
+    color:var(--muted);
+    font-size:14.5px;
+    margin:0;
+    padding-bottom:20px;
+    border-bottom:1px solid var(--line);
+  }
+  .tier ul{
+    list-style:none;
+    margin:0;padding:0;
+    display:flex;
+    flex-direction:column;
+    gap:12px;
+    flex:1;
+  }
+  .tier li{
+    position:relative;
+    padding-left:22px;
+    font-size:14.5px;
+    color:#c6bcd4;
+    line-height:1.5;
+  }
+  .tier li::before{
+    content:"";
+    position:absolute;
+    left:2px;top:8px;
+    width:7px;height:7px;
+    border-radius:50%;
+    background:linear-gradient(135deg,var(--amber),var(--neon));
+    opacity:.85;
+  }
+  .tier.featured{
+    border-color:rgba(255,77,141,.45);
+    background:linear-gradient(180deg, rgba(255,77,141,.14), rgba(255,185,107,.05) 42%, rgba(255,255,255,.012));
+    box-shadow:0 40px 90px -46px rgba(255,77,141,.75);
+    transform:translateY(-12px);
+  }
+  .tier.featured li::before{background:var(--neon);box-shadow:0 0 10px rgba(255,77,141,.9)}
+  .badge{
+    position:absolute;
+    top:-11px;left:30px;
+    padding:5px 13px;
+    border-radius:999px;
+    font-family:var(--mono);
+    font-size:9.5px;
+    letter-spacing:.22em;
+    text-transform:uppercase;
+    color:#180c14;
+    background:linear-gradient(135deg,#ffc47a,#ff4d8d);
+    box-shadow:0 10px 26px -12px rgba(255,77,141,.9);
+  }
+  .tier .btn{justify-content:center;width:100%}
 
-    .eyebrow {
-      display: inline-flex;
-      align-items: center;
-      gap: 10px;
-      margin: 0 0 18px;
-      font-size: 10.5px;
-      font-weight: 700;
-      letter-spacing: 0.18em;
-      line-height: 1.2;
-      text-transform: uppercase;
-      color: #a45c3c;
-    }
+  /* ---------- TESTIMONIAL ---------- */
+  .quote{
+    position:relative;
+    max-width:840px;
+    margin:0 auto;
+    text-align:center;
+    padding:0 8px;
+  }
+  .quote::before{
+    content:"“";
+    position:absolute;
+    top:-64px;left:50%;
+    transform:translateX(-50%);
+    font-family:var(--serif);
+    font-size:170px;
+    line-height:1;
+    color:rgba(255,77,141,.18);
+    pointer-events:none;
+  }
+  .quote p{
+    font-family:var(--serif);
+    font-size:clamp(1.35rem,2.5vw,2rem);
+    line-height:1.4;
+    letter-spacing:-.015em;
+    margin:0 0 32px;
+    position:relative;
+    z-index:1;
+  }
+  .quote p span{
+    background:linear-gradient(100deg,#ffc47a,#ff4d8d);
+    -webkit-background-clip:text;
+    background-clip:text;
+    color:transparent;
+  }
+  .who{
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    gap:14px;
+  }
+  .avatar{
+    width:46px;height:46px;
+    border-radius:50%;
+    display:grid;
+    place-items:center;
+    font-family:var(--mono);
+    font-size:13px;
+    letter-spacing:.06em;
+    color:#180c14;
+    background:linear-gradient(140deg,#ffc47a,#ff4d8d 60%,#b06bff);
+    box-shadow:0 0 0 1px rgba(244,239,230,.18), 0 12px 30px -14px rgba(255,77,141,.9);
+    flex:none;
+  }
+  .who .meta{text-align:left}
+  .who .meta b{display:block;font-weight:600;font-size:14.5px;letter-spacing:.01em}
+  .who .meta span{font-size:12.5px;color:#8b8299;letter-spacing:.04em}
 
-    .eyebrow::before {
-      content: "";
-      width: 26px;
-      height: 1px;
-      background: currentColor;
-      opacity: 0.55;
-    }
+  /* ---------- FOOTER ---------- */
+  .footer{
+    border-top:1px solid var(--line);
+    background:linear-gradient(180deg, rgba(255,255,255,.018), transparent 60%);
+    padding:70px 0 34px;
+  }
+  .foot-grid{
+    display:grid;
+    grid-template-columns:1.7fr 1fr 1fr 1fr;
+    gap:44px;
+    padding-bottom:52px;
+  }
+  .foot-brand p{
+    color:var(--muted);
+    font-size:14.5px;
+    max-width:34ch;
+    margin:20px 0 0;
+  }
+  .foot-col h4{
+    font-family:var(--mono);
+    font-size:10px;
+    letter-spacing:.24em;
+    text-transform:uppercase;
+    color:#7d7590;
+    font-weight:500;
+    margin:4px 0 18px;
+  }
+  .foot-col a{
+    display:block;
+    text-decoration:none;
+    font-size:14.5px;
+    color:#b6adc6;
+    margin-bottom:11px;
+    transition:color .25s ease;
+  }
+  .foot-col a:hover{color:var(--text)}
+  .foot-bottom{
+    border-top:1px solid var(--line);
+    padding-top:26px;
+    display:flex;
+    justify-content:space-between;
+    gap:20px;
+    flex-wrap:wrap;
+    font-family:var(--mono);
+    font-size:11px;
+    letter-spacing:.14em;
+    text-transform:uppercase;
+    color:#6f6782;
+  }
 
-    .eyebrow.on-dark {
-      color: var(--gold);
-    }
+  /* city light glow */
+  .city-lights{filter:drop-shadow(0 0 6px rgba(255,77,141,.85))}
+  .city-lights-cyan{filter:drop-shadow(0 0 6px rgba(79,224,255,.85))}
+  .headlight{filter:drop-shadow(0 0 10px rgba(255,227,172,.95))}
+  .win-lit{filter:drop-shadow(0 0 5px rgba(255,185,107,.7))}
 
-    .eyebrow.on-night {
-      color: var(--cyan);
+  /* ---------- RESPONSIVE ---------- */
+  @media (max-width:1024px){
+    .links{display:none}
+    .foot-grid{grid-template-columns:1fr 1fr;gap:38px}
+  }
+  @media (max-width:900px){
+    .tiers{grid-template-columns:1fr;max-width:470px;margin:0 auto}
+    .tier.featured{transform:none}
+    .features{grid-template-columns:1fr;max-width:560px}
+    .sec-head{flex-direction:column;align-items:flex-start;gap:20px;margin-bottom:44px}
+    .sec-note{margin:0;max-width:52ch}
+  }
+  @media (max-width:760px){
+    .container{padding:0 22px}
+    .hero{padding:132px 0 90px;min-height:0}
+    .hero-scrim{
+      background:
+        linear-gradient(180deg, rgba(7,6,12,.95) 0%, rgba(7,6,12,.86) 38%, rgba(7,6,12,.72) 100%),
+        linear-gradient(180deg, rgba(7,6,12,0) 40%, rgba(7,6,12,.6) 78%);
     }
-
-    .section-head {
-      display: grid;
-      grid-template-columns: minmax(0, 1.1fr) minmax(280px, 0.7fr);
-      gap: 80px;
-      align-items: end;
-      margin-bottom: 52px;
+    .hero-stats{gap:0}
+    .hero-stats li{padding:0 18px}
+    .hero-stats li:first-child{padding-left:0}
+    .tt-head{display:none}
+    .tt{
+      grid-template-columns:1fr 1fr;
+      gap:16px 18px;
+      padding:22px;
     }
+    .tt-name{grid-column:1/-1}
+    .lbl{display:block}
+    .tt-time,.tt-dur{font-size:16px}
+    .tt-op{grid-column:1/-1}
+    .foot-grid{grid-template-columns:1fr;gap:34px}
+    .foot-bottom{flex-direction:column;gap:10px}
+  }
+  @media (max-width:420px){
+    .hero-stats li{padding:0 13px}
+    .hero-stats .k{font-size:15px}
+  }
+  @media (prefers-reduced-motion:reduce){
+    *{animation:none !important;transition:none !important;scroll-behavior:auto !important}
+  }
+</style>
+</head>
+<body>
 
-    .section-head h2,
-    .fares-head h2 {
-      margin: 0;
-      font-family: var(--serif);
-      font-weight: 400;
-      font-size: clamp(38px, 4.2vw, 56px);
-      line-height: 0.98;
-      letter-spacing: -0.03em;
-      color: var(--ink);
+<!-- ============ NAV ============ -->
+<header class="nav" id="nav">
+  <div class="container nav-inner">
+    <a class="brand" href="#top" aria-label="Dune Line home">
+      <svg width="26" height="26" viewBox="0 0 26 26" fill="none" aria-hidden="true">
+        <path d="M2 19.5c3.2-6.3 7.6-9.4 11-9.4s7.8 3.1 11 9.4" stroke="#e9c98a" stroke-width="1.5" stroke-linecap="round"/>
+        <circle cx="18.6" cy="6" r="2.4" fill="#ff4d8d"/>
+        <path d="M2 22.5h22" stroke="rgba(233,201,138,.32)" stroke-width="1.5" stroke-linecap="round"/>
+      </svg>
+      <span>Dune Line</span>
+    </a>
+
+    <nav class="links" aria-label="Primary">
+      <a href="#experience">Experience</a>
+      <a href="#timetable">Timetable</a>
+      <a href="#fares">Fares</a>
+      <a href="#voices">Voices</a>
+    </nav>
+
+    <a class="btn btn-ghost" href="#fares">Reserve a berth</a>
+  </div>
+</header>
+
+<!-- ============ HERO ============ -->
+<section class="hero" id="top">
+  <svg class="scene" viewBox="0 0 1440 820" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+    <defs>
+      <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0%" stop-color="#05040a"/>
+        <stop offset="28%" stop-color="#100a1f"/>
+        <stop offset="52%" stop-color="#2b1137"/>
+        <stop offset="66%" stop-color="#6a2450"/>
+        <stop offset="74%" stop-color="#a53a56"/>
+        <stop offset="100%" stop-color="#180a1a"/>
+      </linearGradient>
+
+      <linearGradient id="duneFar" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0%" stop-color="#301d42"/>
+        <stop offset="100%" stop-color="#1b1129"/>
+      </linearGradient>
+      <linearGradient id="duneMid" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0%" stop-color="#1e132c"/>
+        <stop offset="100%" stop-color="#0f0918"/>
+      </linearGradient>
+      <linearGradient id="duneNear" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0%" stop-color="#0d0816"/>
+        <stop offset="100%" stop-color="#050308"/>
+      </linearGradient>
+
+      <radialGradient id="cityGlow" cx="50%" cy="50%" r="50%">
+        <stop offset="0%" stop-color="#ff4d8d" stop-opacity=".5"/>
+        <stop offset="42%" stop-color="#8b2f7a" stop-opacity=".22"/>
+        <stop offset="100%" stop-color="#000000" stop-opacity="0"/>
+      </radialGradient>
+
+      <radialGradient id="moonGlow" cx="50%" cy="50%" r="50%">
+        <stop offset="0%" stop-color="#f3e4c2" stop-opacity=".32"/>
+        <stop offset="55%" stop-color="#b89bd0" stop-opacity=".08"/>
+        <stop offset="100%" stop-color="#000000" stop-opacity="0"/>
+      </radialGradient>
+
+      <linearGradient id="beam" x1="1" y1="0" x2="0" y2="0">
+        <stop offset="0%" stop-color="#ffe3ac" stop-opacity=".38"/>
+        <stop offset="100%" stop-color="#ffe3ac" stop-opacity="0"/>
+      </linearGradient>
+    </defs>
+
+    <!-- sky -->
+    <rect width="1440" height="820" fill="url(#sky)"/>
+
+    <!-- stars -->
+    <g id="stars"></g>
+
+    <!-- moon -->
+    <circle cx="1128" cy="150" r="150" fill="url(#moonGlow)"/>
+    <circle cx="1128" cy="150" r="44" fill="#f3e4c2"/>
+    <circle cx="1128" cy="150" r="44" fill="none" stroke="#ffffff" stroke-opacity=".28"/>
+
+    <!-- distant neon city glow -->
+    <ellipse cx="1235" cy="545" rx="340" ry="118" fill="url(#cityGlow)"/>
+
+    <!-- city skyline -->
+    <g fill="#0a0713">
+      <rect x="1060" y="512" width="14" height="33"/>
+      <rect x="1078" y="500" width="10" height="45"/>
+      <rect x="1092" y="520" width="18" height="25"/>
+      <rect x="1114" y="486" width="12" height="59"/>
+      <rect x="1130" y="508" width="16" height="37"/>
+      <rect x="1150" y="496" width="11" height="49"/>
+      <rect x="1165" y="474" width="20" height="71"/>
+      <rect x="1189" y="512" width="13" height="33"/>
+      <rect x="1206" y="492" width="17" height="53"/>
+      <rect x="1227" y="505" width="12" height="40"/>
+      <rect x="1243" y="466" width="19" height="79"/>
+      <rect x="1266" y="498" width="14" height="47"/>
+      <rect x="1284" y="514" width="16" height="31"/>
+      <rect x="1304" y="486" width="12" height="59"/>
+      <rect x="1320" y="500" width="18" height="45"/>
+      <rect x="1342" y="520" width="13" height="25"/>
+      <rect x="1359" y="478" width="20" height="67"/>
+      <rect x="1383" y="510" width="14" height="35"/>
+    </g>
+
+    <!-- city neon lights -->
+    <g class="city-lights" fill="#ff4d8d">
+      <rect x="1171" y="480" width="2" height="12"/>
+      <rect x="1181" y="492" width="2" height="18"/>
+      <rect x="1248" y="472" width="2" height="14"/>
+      <rect x="1256" y="486" width="2" height="22"/>
+      <rect x="1364" y="484" width="2" height="16"/>
+      <rect x="1371" y="498" width="2" height="20"/>
+      <rect x="1120" y="492" width="2" height="14"/>
+      <rect x="1310" y="492" width="2" height="18"/>
+    </g>
+    <g class="city-lights-cyan" fill="#4fe0ff">
+      <rect x="1096" y="526" width="2" height="10"/>
+      <rect x="1211" y="498" width="2" height="16"/>
+      <rect x="1272" y="504" width="2" height="14"/>
+      <rect x="1328" y="506" width="2" height="16"/>
+      <rect x="1155" y="502" width="2" height="12"/>
+    </g>
+
+    <!-- dunes -->
+    <path d="M0,558 C 200,508 340,570 520,544 C 700,518 860,574 1040,546 C 1200,522 1330,564 1440,538 L1440,820 L0,820 Z" fill="url(#duneFar)"/>
+    <path d="M0,620 C 180,584 320,646 500,610 C 690,572 820,650 1000,618 C 1180,586 1310,640 1440,606 L1440,820 L0,820 Z" fill="url(#duneMid)"/>
+    <path d="M0,700 C 220,662 400,726 640,698 C 880,670 1020,742 1220,712 C 1320,697 1390,718 1440,706 L1440,820 L0,820 Z" fill="url(#duneNear)"/>
+
+    <!-- dune rim light -->
+    <path d="M0,700 C 220,662 400,726 640,698 C 880,670 1020,742 1220,712 C 1320,697 1390,718 1440,706"
+          fill="none" stroke="#e9c98a" stroke-opacity=".16" stroke-width="1.5"/>
+
+    <!-- headlight beam -->
+    <polygon points="758,634 470,566 470,712" fill="url(#beam)"/>
+
+    <!-- track -->
+    <line x1="600" y1="672" x2="1440" y2="672" stroke="#241a33" stroke-width="3"/>
+    <line x1="600" y1="676" x2="1440" y2="676" stroke="#2f2340" stroke-width="6" stroke-dasharray="3 15" stroke-linecap="round"/>
+
+    <!-- train shadow -->
+    <ellipse cx="1060" cy="678" rx="330" ry="11" fill="#000000" opacity=".55"/>
+
+    <!-- locomotive -->
+    <path d="M758,662 L758,620 L780,600 L866,600 Q878,600 878,612 L878,662 Z"
+          fill="#0d0918" stroke="rgba(233,201,138,.26)" stroke-width="1"/>
+    <g class="win-lit" fill="#ffb96b">
+      <rect x="792" y="614" width="14" height="18" rx="2"/>
+      <rect x="818" y="614" width="14" height="18" rx="2" opacity=".55"/>
+      <rect x="844" y="614" width="14" height="18" rx="2" opacity=".85"/>
+    </g>
+    <circle class="headlight" cx="759" cy="634" r="5" fill="#ffe3ac"/>
+
+    <!-- car 1 -->
+    <rect x="884" y="600" width="116" height="62" rx="7" fill="#0d0918" stroke="rgba(233,201,138,.22)" stroke-width="1"/>
+    <g class="win-lit" fill="#ffb96b">
+      <rect x="900" y="614" width="10" height="18" rx="2"/>
+      <rect x="920" y="614" width="10" height="18" rx="2" opacity=".45"/>
+      <rect x="940" y="614" width="10" height="18" rx="2"/>
+      <rect x="960" y="614" width="10" height="18" rx="2" opacity=".6"/>
+      <rect x="980" y="614" width="10" height="18" rx="2"/>
+    </g>
+
+    <!-- car 2 -->
+    <rect x="1006" y="600" width="116" height="62" rx="7" fill="#0d0918" stroke="rgba(233,201,138,.22)" stroke-width="1"/>
+    <g class="win-lit" fill="#ffb96b">
+      <rect x="1022" y="614" width="10" height="18" rx="2" opacity=".55"/>
+      <rect x="1042" y="614" width="10" height="18" rx="2"/>
+      <rect x="1062" y="614" width="10" height="18" rx="2" opacity=".4"/>
+      <rect x="1082" y="614" width="10" height="18" rx="2"/>
+      <rect x="1102" y="614" width="10" height="18" rx="2" opacity=".7"/>
+    </g>
+
+    <!-- car 3 -->
+    <rect x="1128" y="600" width="116" height="62" rx="7" fill="#0d0918" stroke="rgba(233,201,138,.22)" stroke-width="1"/>
+    <g class="win-lit" fill="#ffb96b">
+      <rect x="1144" y="614" width="10" height="18" rx="2"/>
+      <rect x="1164" y="614" width="10" height="18" rx="2" opacity=".8"/>
+      <rect x="1184" y="614" width="10" height="18" rx="2" opacity=".45"/>
+      <rect x="1204" y="614" width="10" height="18" rx="2"/>
+      <rect x="1224" y="614" width="10" height="18" rx="2" opacity=".6"/>
+    </g>
+
+    <!-- car 4 -->
+    <rect x="1250" y="600" width="116" height="62" rx="7" fill="#0d0918" stroke="rgba(233,201,138,.22)" stroke-width="1"/>
+    <g class="win-lit" fill="#ffb96b">
+      <rect x="1266" y="614" width="10" height="18" rx="2" opacity=".5"/>
+      <rect x="1286" y="614" width="10" height="18" rx="2"/>
+      <rect x="1306" y="614" width="10" height="18" rx="2" opacity=".65"/>
+      <rect x="1326" y="614" width="10" height="18" rx="2"/>
+      <rect x="1346" y="614" width="10" height="18" rx="2" opacity=".4"/>
+    </g>
+
+    <!-- wheels -->
+    <g fill="#08060f" stroke="#2a1f38" stroke-width="1.5">
+      <circle cx="796" cy="666" r="6"/>
+      <circle cx="846" cy="666" r="6"/>
+      <circle cx="908" cy="666" r="6"/>
+      <circle cx="976" cy="666" r="6"/>
+      <circle cx="1030" cy="666" r="6"/>
+      <circle cx="1098" cy="666" r="6"/>
+      <circle cx="1152" cy="666" r="6"/>
+      <circle cx="1220" cy="666" r="6"/>
+      <circle cx="1274" cy="666" r="6"/>
+      <circle cx="1342" cy="666" r="6"/>
+    </g>
+  </svg>
+
+  <div class="hero-scrim"></div>
+
+  <div class="container hero-inner">
+    <div class="hero-copy">
+      <p class="eyebrow">Rail No. 07 · Nightly · Westbound</p>
+      <h1>Cross the dunes.<br><em>Wake in neon.</em></h1>
+      <p class="lede">
+        An overnight sleeper that leaves the last lamp of Dune Crossing and arrives
+        beneath the towers of Neon City — eight and a half hours of sand, stars and
+        slow coffee in between.
+      </p>
+      <div class="hero-cta">
+        <a class="btn btn-primary" href="#fares">Reserve a berth <span class="arrow">→</span></a>
+        <a class="btn btn-ghost" href="#timetable">See the timetable</a>
+      </div>
+      <ul class="hero-stats">
+        <li><span class="k">21:40</span><span class="v">Departs</span></li>
+        <li><span class="k">8h 35m</span><span class="v">Under the stars</span></li>
+        <li><span class="k">06:15</span><span class="v">Arrives</span></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ============ TICKER ============ -->
+<div class="ticker" aria-hidden="true">
+  <div class="ticker-track">
+    <span>Nightly departures</span><span class="dot">·</span>
+    <span>Dune Crossing 21:40</span><span class="dot">·</span>
+    <span>Neon City Central 06:15</span><span class="dot">·</span>
+    <span>Private berths</span><span class="dot">·</span>
+    <span>Dinner at dusk</span><span class="dot">·</span>
+    <span>420 km of open erg</span><span class="dot">·</span>
+    <span>Nightly departures</span><span class="dot">·</span>
+    <span>Dune Crossing 21:40</span><span class="dot">·</span>
+    <span>Neon City Central 06:15</span><span class="dot">·</span>
+    <span>Private berths</span><span class="dot">·</span>
+    <span>Dinner at dusk</span><span class="dot">·</span>
+    <span>420 km of open erg</span><span class="dot">·</span>
+  </div>
+</div>
+
+<!-- ============ FEATURES ============ -->
+<section class="section" id="experience">
+  <div class="container">
+    <div class="sec-head">
+      <div>
+        <p class="eyebrow">01 — The Experience</p>
+        <h2>Three reasons<br>to book the night.</h2>
+      </div>
+      <p class="sec-note">
+        The Dune Line is one train, five cars and a single unbroken stretch of track.
+        Everything else was designed around one idea: that the crossing itself is the destination.
+      </p>
+    </div>
+
+    <div class="features">
+      <article class="card">
+        <span class="idx">/ 01</span>
+        <div class="icon">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="3" y="6" width="18" height="13" rx="3"/>
+            <path d="M3 13h18"/>
+            <rect x="6" y="8.5" width="6" height="3.5" rx="1.5"/>
+            <path d="M7 19v2M17 19v2"/>
+          </svg>
+        </div>
+        <h3>Sleep through the crossing</h3>
+        <p>
+          Private berths with pressed linen, a reading lamp on a brass arm and a shutter
+          that keeps the desert out until you decide to let it in.
+        </p>
+      </article>
+
+      <article class="card">
+        <span class="idx">/ 02</span>
+        <div class="icon">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M7.5 4h9l-1.2 7.2a3.4 3.4 0 0 1-6.6 0z"/>
+            <path d="M12 15v5"/>
+            <path d="M8.5 20h7"/>
+            <path d="M18.5 4v6.5"/>
+          </svg>
+        </div>
+        <h3>Dinner in the dune light</h3>
+        <p>
+          A dining car that serves at dusk — flatbread from the coals, charred citrus,
+          and mint tea poured while the horizon is still burning.
+        </p>
+      </article>
+
+      <article class="card">
+        <span class="idx">/ 03</span>
+        <div class="icon">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M4 19V11h4v8"/>
+            <path d="M9.5 19V5h5v14"/>
+            <path d="M16 19v-6h4v6"/>
+            <path d="M2.5 19h19"/>
+          </svg>
+        </div>
+        <h3>Arrive in colour</h3>
+        <p>
+          Step onto the platform at Neon City Central with the whole skyline a hundred
+          metres from your door — no taxis, no transfers, no waiting.
+        </p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ============ TIMETABLE ============ -->
+<section class="section band" id="timetable">
+  <div class="container">
+    <div class="sec-head">
+      <div>
+        <p class="eyebrow">02 — Timetable</p>
+        <h2>Four departures,<br>every night of the week.</h2>
+      </div>
+      <p class="sec-note">
+        All times are local to the departure station. Boarding opens thirty minutes
+        before the whistle; the platform bar stays open until the last call.
+      </p>
+    </div>
+
+    <div class="tt-wrap">
+      <div class="tt tt-head">
+        <span>Train</span>
+        <span>Departs</span>
+        <span>Arrives</span>
+        <span>Duration</span>
+        <span>Operates</span>
+      </div>
+
+      <div class="tt tt-row">
+        <div class="tt-name">
+          <span class="num">DL 07</span>
+          <span class="nm">Nightfall</span>
+        </div>
+        <div class="tt-time"><span class="lbl">Departs</span>21:40</div>
+        <div class="tt-time"><span class="lbl">Arrives</span>06:15</div>
+        <div class="tt-dur"><span class="lbl">Duration</span>8h 35m</div>
+        <div class="tt-op"><span class="pill">Nightly</span></div>
+      </div>
+
+      <div class="tt tt-row">
+        <div class="tt-name">
+          <span class="num">DL 09</span>
+          <span class="nm">Sandfall</span>
+        </div>
+        <div class="tt-time"><span class="lbl">Departs</span>22:55</div>
+        <div class="tt-time"><span class="lbl">Arrives</span>07:40</div>
+        <div class="tt-dur"><span class="lbl">Duration</span>8h 45m</div>
+        <div class="tt-op"><span class="pill">Nightly</span></div>
+      </div>
+
+      <div class="tt tt-row">
+        <div class="tt-name">
+          <span class="num">DL 11</span>
+          <span class="nm">Mirage</span>
+        </div>
+        <div class="tt-time"><span class="lbl">Departs</span>23:50</div>
+        <div class="tt-time"><span class="lbl">Arrives</span>08:20</div>
+        <div class="tt-dur"><span class="lbl">Duration</span>8h 30m</div>
+        <div class="tt-op"><span class="pill amber">Fri &amp; Sat</span></div>
+      </div>
+
+      <div class="tt tt-row">
+        <div class="tt-name">
+          <span class="num">DL 13</span>
+          <span class="nm">Afterglow</span>
+        </div>
+        <div class="tt-time"><span class="lbl">Departs</span>01:10</div>
+        <div class="tt-time"><span class="lbl">Arrives</span>09:55</div>
+        <div class="tt-dur"><span class="lbl">Duration</span>8h 45m</div>
+        <div class="tt-op"><span class="pill dim">Sun – Thu</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ PRICING ============ -->
+<section class="section" id="fares">
+  <div class="container">
+    <div class="sec-head">
+      <div>
+        <p class="eyebrow">03 — Fares</p>
+        <h2>Three ways to<br>spend the night.</h2>
+      </div>
+      <p class="sec-note">
+        Every fare includes the crossing, dinner service and breakfast at first light.
+        One-way, per person, taxes included.
+      </p>
+    </div>
+
+    <div class="tiers">
+      <article class="tier">
+        <span class="tname">Bunk</span>
+        <div class="price">$89<small>/ person</small></div>
+        <p class="tdesc">A shared sleeper bay with twin-tier berths, curtained and quiet.</p>
+        <ul>
+          <li>Twin-tier bunk in a shared bay</li>
+          <li>Linen, blanket and shutter blind</li>
+          <li>Reserved seat in the dining car</li>
+          <li>Breakfast, served at first light</li>
+        </ul>
+        <a class="btn btn-ghost" href="#top">Book a bunk</a>
+      </article>
+
+      <article class="tier featured">
+        <span class="badge">Most booked</span>
+        <span class="tname">Cabin</span>
+        <div class="price">$189<small>/ person</small></div>
+        <p class="tdesc">A private two-berth cabin with a full-height window and reading lamps.</p>
+        <ul>
+          <li>Private two-berth cabin</li>
+          <li>Full-height window and reading lamps</li>
+          <li>Dinner service in the dusk car</li>
+          <li>Hot breakfast and slow coffee</li>
+          <li>Priority boarding at Dune Crossing</li>
+        </ul>
+        <a class="btn btn-primary" href="#top">Book a cabin <span class="arrow">→</span></a>
+      </article>
+
+      <article class="tier">
+        <span class="tname">Observation Suite</span>
+        <div class="price">$420<small>/ person</small></div>
+        <p class="tdesc">A private car at the tail of the train, with a wall of glass facing the dunes.</p>
+        <ul>
+          <li>Private car with a window wall</li>
+          <li>Queen berth and linen by request</li>
+          <li>Dinner plus a late tea service</li>
+          <li>Personal attendant for the crossing</li>
+          <li>Car-to-platform transfer in Neon City</li>
+        </ul>
+        <a class="btn btn-ghost" href="#top">Book a suite</a>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ============ TESTIMONIAL ============ -->
+<section class="section band" id="voices">
+  <div class="container">
+    <div class="quote">
+      <p>
+        “I fell asleep somewhere past the second dune and woke with the whole skyline
+        pressed against the glass. <span>Nine hours, and I never felt a single mile.”</span>
+      </p>
+      <div class="who">
+        <div class="avatar" aria-hidden="true">AO</div>
+        <div class="meta">
+          <b>Amara Osei</b>
+          <span>Architect · Dune Crossing → Neon City</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FOOTER ============ -->
+<footer class="footer">
+  <div class="container">
+    <div class="foot-grid">
+      <div class="foot-brand">
+        <a class="brand" href="#top" aria-label="Dune Line home">
+          <svg width="26" height="26" viewBox="0 0 26 26" fill="none" aria-hidden="true">
+            <path d="M2 19.5c3.2-6.3 7.6-9.4 11-9.4s7.8 3.1 11 9.4" stroke="#e9c98a" stroke-width="1.5" stroke-linecap="round"/>
+            <circle cx="18.6" cy="6" r="2.4" fill="#ff4d8d"/>
+            <path d="M2 22.5h22" stroke="rgba(233,201,138,.32)" stroke-width="1.5" stroke-linecap="round"/>
+          </svg>
+          <span>Dune Line</span>
+        </a>
+        <p>Overnight rail between Dune Crossing and Neon City. Departing nightly since 1998.</p>
+      </div>
+
+      <div class="foot-col">
+        <h4>Journey</h4>
+        <a href="#experience">Experience</a>
+        <a href="#timetable">Timetable</a>
+        <a href="#fares">Fares</a>
+        <a href="#voices">Voices</a>
+      </div>
+
+      <div class="foot-col">
+        <h4>Company</h4>
+        <a href="#top">Our route</a>
+        <a href="#top">Careers</a>
+        <a href="#top">Press kit</a>
+        <a href="#top">Sustainability</a>
+      </div>
+
+      <div class="foot-col">
+        <h4>Contact</h4>
+        <a href="#top">Dune Crossing Halt</a>
+        <a href="#top">+00 7 4000 0033</a>
+        <a href="#top">hello@duneline.rail</a>
+      </div>
+    </div>
+
+    <div class="foot-bottom">
+      <span>© 2024 Dune Line Rail Co.</span>
+      <span>All times local · Fictional service</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function () {
+  // Generate the star field inside the hero sky.
+  var stars = document.getElementById('stars');
+  if (stars) {
+    var out = '';
+    for (var i = 0; i < 150; i++) {
+      var x = (Math.random() * 1440).toFixed(1);
+      var y = (Math.random() * 480).toFixed(1);
+      var r = (Math.random() * 1.15 + 0.25).toFixed(2);
+      var o = (Math.random() * 0.62 + 0.12).toFixed(2);
+      out += '<circle cx="' + x + '" cy="' + y + '" r="' + r +
+             '" fill="#ffffff" opacity="' + o + '"/>';
     }
+    stars.innerHTML = out;
+  }
 
-    h2 em {
-      color: var(--coral-deep);
-      font-style: italic;
-      font-weight: inherit;
-    }
+  // Nav gains opacity once the hero starts scrolling away.
+  var nav = document.getElementById('nav');
+  if (nav) {
+    var onScroll = function () {
+      if (window.scrollY > 40) {
+        nav.classList.add('scrolled');
+      } else {
+        nav.classList.remove('scrolled');
+      }
+    };
+    window.addEventListener('scroll', onScroll, { passive: true });
+    onScroll();
+  }
+})();
+</script>
 
-    .section-lede {
-      max-width: 430px;
-      margin: 0 0 4px;
-      font-size: 15.5px;
-      line-height: 1.7;
-      color: var(--muted);
-    }
-
-    .section-lede.on-dark {
-      color: rgba(247, 241, 230, 0.62);
-    }
-
-    .btn {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 10px;
-      padding: 14px 22px;
-      border: 1px solid transparent;
-      border-radius: 999px;
-      font-family: var(--sans);
-      font-size: 11.5px;
-      font-weight: 700;
-      letter-spacing: 0.1em;
-      line-height: 1;
-      text-transform: uppercase;
-      white-space: nowrap;
-      transition: transform 0.25s ease, background 0.25s ease, color 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
-    }
-
-    .btn:hover {
-      transform: translateY(-2px);
-    }
-
-    .btn-primary {
-      background: var(--coral);
-      color: #1b1214;
-      box-shadow: 0 14px 30px -12px rgba(255, 138, 91,
+</body>
+</html>

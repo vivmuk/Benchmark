@@ -78,6 +78,8 @@ def gen_task(task, mid):
         rt = (u.get("completion_tokens_details") or {}).get("reasoning_tokens")
         return {"status": "failed", "error": "Spent the whole %s-token output budget thinking (%s reasoning tokens) and stopped mid-page. The artifact is a fragment, so it is not scored." % (u.get("completion_tokens"), rt)}
     d = dict(meta(r), status="ok")
+    if r.get("setting"):
+        d["setting"] = r["setting"]
     j = judged(task, mid)
     if j:
         d.update(j)
