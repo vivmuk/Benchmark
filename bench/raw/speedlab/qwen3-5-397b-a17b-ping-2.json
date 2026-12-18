@@ -1,0 +1,24 @@
+{
+ "t_first_token": 0.6515843840315938,
+ "t_first_kind": "reasoning",
+ "t_first_content": null,
+ "t_last": 225.3043537097983,
+ "content_chars": 0,
+ "reasoning_chars": 30671,
+ "chunks": 8133,
+ "finish": "length",
+ "usage": {
+  "prompt_tokens": 18,
+  "completion_tokens": 8192,
+  "total_tokens": 8210,
+  "prompt_tokens_details": {
+   "cached_tokens": 0
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 8192
+  }
+ },
+ "t_total": 225.307,
+ "probe": "ping",
+ "cost": 0.036878
+}

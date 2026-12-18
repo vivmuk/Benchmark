@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>BenchmarkViv</title>
-<meta name="description" content="Five simple tests of the newest models on the Venice API: an alpaca walking, front-end design, image recreation, speed and value per token.">
+<meta name="description" content="Six tests of the newest models on the Venice API: an alpaca walking, front-end design, image recreation, tokens per second, value per token, and a speed lab across every text model.">
 <link rel="icon" href="favicon.svg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -22,7 +22,7 @@
       </svg>
       <span>Benchmark<i>Viv</i></span>
     </a>
-    <p class="tag">Five tests · <span id="modelCount">—</span> models · one prompt each</p>
+    <p class="tag">Six tests · <span id="modelCount">—</span> board models · <span id="slCount">—</span> in the speed lab</p>
     <label class="search">
       <svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5.5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M12.8 12.8 17 17" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
       <input id="q" type="search" placeholder="Search a model or a lab" aria-label="Search models" autocomplete="off">
@@ -34,6 +34,7 @@
     <button role="tab" data-tab="recreate">Image recreation</button>
     <button role="tab" data-tab="speed">Tokens per second</button>
     <button role="tab" data-tab="value">Value per token</button>
+    <button role="tab" data-tab="speedlab">Speed lab</button>
   </nav>
 </header>
 <main class="wrap" id="main"></main>
@@ -46,6 +47,7 @@
   <iframe id="modal-frame" sandbox="allow-scripts" title="Model output"></iframe>
 </div>
 <script src="data.js"></script>
+<script src="speedlab.js"></script>
 <script src="app.js"></script>
 </body>
 </html>

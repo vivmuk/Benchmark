@@ -1,0 +1,21 @@
+{
+ "t_first_token": 1.1404550122097135,
+ "t_first_kind": "content",
+ "t_first_content": 1.1404550122097135,
+ "t_last": 1.1404550122097135,
+ "content_chars": 2,
+ "reasoning_chars": 0,
+ "chunks": 1,
+ "finish": "stop",
+ "usage": {
+  "prompt_tokens": 6471,
+  "completion_tokens": 4,
+  "total_tokens": 6475,
+  "prompt_tokens_details": {
+   "cached_tokens": 0
+  }
+ },
+ "t_total": 1.141,
+ "probe": "prefill",
+ "cost": 0.032455
+}

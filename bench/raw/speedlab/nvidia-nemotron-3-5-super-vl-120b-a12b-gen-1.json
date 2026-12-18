@@ -1,0 +1,27 @@
+{
+ "t_first_token": 0.29514254117384553,
+ "t_first_kind": "reasoning",
+ "t_first_content": 2.1314469389617443,
+ "t_last": 2.138511930126697,
+ "content_chars": 712,
+ "reasoning_chars": 2744,
+ "chunks": 239,
+ "finish": "stop",
+ "usage": {
+  "prompt_tokens": 48,
+  "completion_tokens": 1131,
+  "total_tokens": 1179,
+  "prompt_tokens_details": {
+   "cached_tokens": 0
+  },
+  "completion_tokens_details": {
+   "accepted_prediction_tokens": 892,
+   "audio_tokens": 0,
+   "reasoning_tokens": 984,
+   "rejected_prediction_tokens": 298
+  }
+ },
+ "t_total": 2.148,
+ "probe": "gen",
+ "cost": 0.000575
+}

@@ -2,6 +2,8 @@
   var B = window.BENCH, main = document.getElementById('main');
   var mc = document.getElementById('modelCount');
   if (mc) mc.textContent = B.models.length;
+  var slc = document.getElementById('slCount');
+  if (slc && window.SPEEDLAB) slc.textContent = window.SPEEDLAB.models.length;
   var esc = function (s) { return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); };
   var money = function (v) { return v == null ? 'n/a' : '$' + (v < 0.01 ? v.toFixed(4) : v.toFixed(2)); };
   var num = function (v) { return v == null ? 'n/a' : Number(v).toLocaleString('en-US'); };
@@ -34,15 +36,23 @@
       title: 'Tokens per second',
       q: 'How fast does the text actually arrive?',
       lede: 'How fast does text actually arrive? Same 500-word writing task for every model, streamed, three runs.',
-      how: 'Tokens per second = billed output tokens (including hidden reasoning tokens) divided by total wall-clock seconds from request to last token. The figure is the median of three runs; the range shows the slowest and fastest run. Time to first word is how long you wait before visible text starts. Measured from one machine on one evening, so treat it as a snapshot.'
+      how: 'Tokens per second = billed output tokens (including hidden reasoning tokens) divided by total wall-clock seconds from request to last token. The figure is the median of three runs; the range shows the slowest and fastest run. Time to first word is how long you wait before visible text starts. Measured from one machine on one evening, so treat it as a snapshot. The catalogue-wide version of these measurements, across all 144 text models, is the Speed lab tab.'
     },
     value: {
       title: 'Value per token',
       q: 'How much correct work does each token actually buy?',
       lede: 'How much correct work does each output token buy? Twelve questions with exact answers, checked by code, no judge.',
       how: 'Twelve short questions (arithmetic, counting, dates, number theory) whose answers were computed in Python. Value per token = correct answers per 1,000 billed output tokens, reasoning tokens included. A model that thinks for 8,000 tokens to get the same answers as one that uses 800 scores a tenth as much. Correct per $1 folds in the price of a token. The value index is the geometric mean of both axes, each scaled so the best model scores 100.'
+    },
+    speedlab: {
+      title: 'Speed lab',
+      q: 'How fast does every model on the Venice API answer?',
+      lede: 'Every text model in the Venice catalogue — ' + ((window.SPEEDLAB && window.SPEEDLAB.catalog) || 144) + ' ids, e2ee and uncensored variants included — timed the same way: time to first token, time to the first visible word, streaming speed, a 120-word answer, and a ~4,000-token prompt.',
+      how: 'Time to first token is the wait from sending the request to the first streamed token; a hidden reasoning token counts. First word is the first visible character, so a model that thinks before it speaks shows the gap. Note that some providers deliver the whole short reply in one SSE chunk after a pause: for them the first-token number is the time to the complete reply, which is what any client sees. Tokens per second is billed output tokens (reasoning included) divided by total wall-clock seconds for the 120-word task ("Write a plain-prose explanation, about 120 words long, of how a bicycle works"), so it includes the wait; the 120-word answer column is that wall clock. The 4k prompt is one fixed ~4,000-token document followed by a one-word question: the column is seconds to its first token, and the small number is its token count divided by that time. Every model runs at its own default reasoning effort, printed under its name. First token and first word are medians of three runs of "Describe the ocean in one short sentence."; tokens per second and the 4k prompt are medians of two. One machine, one evening: treat it as a snapshot.'
     }
   };
+
+  var ORDER = ['alpaca', 'design', 'recreate', 'speed', 'value', 'speedlab'];
 
   var SORTS = {
     alpaca: [['score', 'Score'], ['new', 'Newest'], ['cheap', 'Cheapest'], ['tokens', 'Fewest tokens']],
@@ -87,39 +97,44 @@
     return { ok: ok, rest: rest, n: pool.length, mode: mode };
   }
 
-  function who(m) {
+  function who(m, sub) {
     return '<img src="' + m.icon + '" alt=""><div class="who"><div class="n"><span class="nm">' + esc(m.name) + '</span>' +
-      (isFresh(m) ? '<span class="badge-new">NEW</span>' : '') + '</div><div class="l">' + esc(m.lab) + ' · released ' + m.released + '</div></div>';
+      (isFresh(m) ? '<span class="badge-new">NEW</span>' : '') + '</div><div class="l">' + esc(sub || (m.lab + ' · released ' + m.released)) + '</div></div>';
   }
   function notice(r) {
     return r.rest.length ? '<p class="notice">' + r.rest.length + ' of ' + r.n + ' models ' + (r.rest.length === 1 ? 'has' : 'have') + ' no score here: ' +
       r.rest.map(function (m) { return esc(m.name); }).join(', ') + '. They are listed at the end with the reason.</p>' : '';
   }
   function head(t) {
-    var order = ['alpaca', 'design', 'recreate', 'speed', 'value'].indexOf(state.tab) + 1;
-    return '<p class="eyebrow">Test ' + order + ' of 5 · ' + esc(t.title) + '</p><h1>' + t.q + '</h1><p class="lede">' + t.lede + '</p>' +
+    var order = ORDER.indexOf(state.tab) + 1;
+    return '<p class="eyebrow">Test ' + order + ' of ' + ORDER.length + ' · ' + esc(t.title) + '</p><h1>' + t.q + '</h1><p class="lede">' + t.lede + '</p>' +
       '<details class="how"><summary>How this is scored</summary><p>' + t.how + '</p>' +
       (B.judge_note ? '<p>' + B.judge_note + '</p>' : '') + '</details>';
   }
 
-  function labCounts() {
+  function scopedModels() { return state.tab === 'speedlab' && window.SPEEDLAB ? window.SPEEDLAB.models : B.models; }
+  function labCounts(list) {
     var c = {};
-    B.models.forEach(function (m) { c[m.lab] = (c[m.lab] || 0) + 1; });
+    (list || B.models).forEach(function (m) { c[m.lab] = (c[m.lab] || 0) + 1; });
     return Object.keys(c).sort(function (a, b) { return c[b] - c[a] || a.localeCompare(b); }).map(function (k) { return [k, c[k]]; });
   }
-  function toolbar(r) {
-    var labs = labCounts(), n = state.labs.length;
-    var h = '<div class="toolbar"><div class="picker">' +
+  function picker(list) {
+    var labs = labCounts(list), n = state.labs.length;
+    var h = '<div class="picker">' +
       '<button class="picker-btn" id="pickerBtn" aria-expanded="false" aria-controls="pickerPanel">' +
       '<svg class="funnel" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 3h12l-4.6 5.2V13L6.6 11.6V8.2L2 3z" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/></svg>' +
       (n ? n + ' selected' : 'All models') +
-      ' <small>' + r.n + '</small></button><div class="panel" id="pickerPanel" role="group" aria-label="Filter by lab">' +
+      ' <small>' + list.length + '</small></button><div class="panel" id="pickerPanel" role="group" aria-label="Filter by lab">' +
       '<div class="mini"><button data-pick="all">Select all</button><button data-pick="none">Clear</button></div><div class="sep"></div>';
     labs.forEach(function (x) {
       h += '<label class="row"><input type="checkbox" data-lab="' + esc(x[0]) + '"' + (state.labs.indexOf(x[0]) >= 0 ? ' checked' : '') + '> ' +
         esc(x[0]) + ' <span>' + x[1] + '</span></label>';
     });
-    h += '</div></div><span class="sep-v"></span><span class="grp-label">Sort</span><div class="seg" role="group" aria-label="Sort">';
+    return h + '</div></div>';
+  }
+  function toolbar(r) {
+    var h = '<div class="toolbar">' + picker(B.models) +
+      '<span class="sep-v"></span><span class="grp-label">Sort</span><div class="seg" role="group" aria-label="Sort">';
     SORTS[state.tab].forEach(function (s) {
       h += '<button data-sort="' + s[0] + '" aria-pressed="' + (r.mode === s[0]) + '">' + s[1] + '</button>';
     });
@@ -225,6 +240,8 @@
     if (tab === 'alpaca' || tab === 'design' || tab === 'recreate') {
       main.innerHTML = shell(tab);
       appendPage();
+    } else if (tab === 'speedlab') {
+      main.innerHTML = speedLab();
     } else {
       main.innerHTML = tab === 'speed' ? speed() : value();
     }
@@ -259,6 +276,72 @@
         '<td class="num"><strong>' + d.index.toFixed(1) + '</strong><small class="idx">#' + d.index_rank + ' of ' + B.models.length + '</small></td>';
     }, 'v', 'Correct per 1,000 tokens') +
       '<p class="valuenote"><strong>Token thrift and money thrift are different things.</strong> A model that spends 35 output tokens per correct answer is 20 times more parsimonious than one that spends 716, but if its output costs four times more per million tokens the dollar lead is much smaller. The index is the geometric mean of correct answers per 1,000 tokens and correct answers per dollar, each scaled so the best model scores 100.</p>';
+  }
+
+  function slCtx(v) {
+    if (v == null) return '—';
+    if (v >= 1000000) return (Math.round(v / 10000) / 100) + 'M';
+    return Math.round(v / 1000) + 'K';
+  }
+  function slTiles(S) {
+    var ok = S.models.filter(function (m) { return m.status === 'ok' && m.ttft != null; });
+    function pick(field, wantMax) {
+      var best = null;
+      ok.forEach(function (m) {
+        var v = m[field];
+        if (v == null) return;
+        if (!best || (wantMax ? v > best[field] : v < best[field])) best = m;
+      });
+      return best;
+    }
+    var tiles = [], t;
+    t = pick('ttft'); if (t) tiles.push(['Quickest first token', t.ttft.toFixed(2) + 's', t.name]);
+    t = pick('first_word'); if (t) tiles.push(['Quickest first word', t.first_word.toFixed(2) + 's', t.name]);
+    t = pick('tps', true); if (t) tiles.push(['Fastest stream', t.tps + ' tok/s', t.name]);
+    t = pick('prefill_s'); if (t) tiles.push(['Quickest on a 4k prompt', t.prefill_s.toFixed(2) + 's', t.name]);
+    t = pick('first_word', true); if (t) tiles.push(['Longest wait for a word', t.first_word.toFixed(1) + 's', t.name]);
+    return '<div class="hl">' + tiles.map(function (x) {
+      return '<div class="hl-card"><span class="hl-k">' + esc(x[0]) + '</span><b class="hl-v">' + esc(x[1]) + '</b><span class="hl-n">' + esc(x[2]) + '</span></div>';
+    }).join('') + '</div>';
+  }
+  function speedLab() {
+    var S = window.SPEEDLAB;
+    if (!S) return head(TABS.speedlab) + '<p class="empty">Speed lab data has not been built yet.</p>';
+    var pool = S.models.filter(inScope);
+    var ok = pool.filter(function (m) { return m.status === 'ok' && m.ttft != null; });
+    var rest = pool.filter(function (m) { return !(m.status === 'ok' && m.ttft != null); });
+    ok.sort(function (a, b) { return a.ttft - b.ttft; });
+    var maxTtft = Math.max.apply(null, ok.map(function (m) { return m.ttft; }).concat([0.01]));
+    var maxTps = Math.max.apply(null, ok.map(function (m) { return m.tps || 0; }).concat([1]));
+    var h = head(TABS.speedlab) + slTiles(S) +
+      '<div class="toolbar">' + picker(S.models) + '<span class="count">' + ok.length + ' of ' + S.models.length +
+      ' models · default order: quickest first token</span></div>' +
+      '<p class="lede" style="font-size:12px">Click a column heading to sort; click again to reverse.</p>' +
+      '<div class="scroll"><table class="tbl sl"><thead><tr>' +
+      '<th class="sortable" data-col="0">#</th><th class="sortable" data-col="1">Model</th>' +
+      '<th class="sortable" data-col="2" data-dir="asc" aria-sort="ascending">First token</th><th class="sortable" data-col="3">First word</th>' +
+      '<th class="sortable" data-col="4">Tokens/s</th><th class="sortable" data-col="5">120-word answer</th>' +
+      '<th class="sortable" data-col="6">4k prompt</th><th class="sortable" data-col="7">Context</th>' +
+      '<th class="sortable" data-col="8">$/1M out</th></tr></thead><tbody>';
+    ok.forEach(function (m, i) {
+      var sub = m.lab + ' · ' + (m.reasoning ? (m.effort ? 'reasoning ' + m.effort + ' by default' : 'reasoning on') : 'no reasoning');
+      h += '<tr><td class="num">' + (i + 1) + '</td><td>' + who(m, sub) + '</td>' +
+        '<td><div class="bar" title="bar length scales with the square root of the time"><i style="width:' + Math.max(3, Math.sqrt(m.ttft / maxTtft) * 100) + '%"></i><b>' + m.ttft.toFixed(2) + 's</b></div></td>' +
+        '<td class="num">' + (m.first_word == null ? '—' : m.first_word.toFixed(2) + 's') + '</td>' +
+        '<td>' + (m.tps == null ? '—' : '<div class="bar"><i style="width:' + Math.max(3, m.tps / maxTps * 100) + '%"></i><b>' + m.tps + '</b></div>') + '</td>' +
+        '<td class="num">' + (m.answer_s == null ? '—' : m.answer_s.toFixed(1) + 's') + '</td>' +
+        '<td class="num">' + (m.prefill_s == null ? '<span title="' + esc(m.prefill_error || 'no result') + '">—</span>' : m.prefill_s.toFixed(2) + 's' + (m.prefill_tps ? '<small class="idx">' + num(m.prefill_tps) + ' tok/s</small>' : '')) + '</td>' +
+        '<td class="num">' + slCtx(m.context) + '</td>' +
+        '<td class="num cost">$' + m.price_out + '</td></tr>';
+    });
+    rest.forEach(function (m) {
+      h += '<tr><td class="num">–</td><td>' + who(m) + '</td><td colspan="7">' + esc(m.error || 'No result.') + '</td></tr>';
+    });
+    h += '</tbody></table></div>';
+    if (!ok.length && !rest.length) h += '<p class="empty">Nothing matches this filter.</p>';
+    if (rest.length) h += '<p class="notice">' + rest.length + ' of ' + S.models.length + ' models produced no usable result: ' +
+      rest.map(function (m) { return esc(m.name); }).join(', ') + '. They are listed at the end of the table with the reason.</p>';
+    return h;
   }
 
   var frameObserver = null;
@@ -319,7 +402,7 @@
     }
     var pick = e.target.closest('[data-pick]');
     if (pick) {
-      state.labs = pick.dataset.pick === 'all' ? labCounts().map(function (x) { return x[0]; }) : [];
+      state.labs = pick.dataset.pick === 'all' ? labCounts(scopedModels()).map(function (x) { return x[0]; }) : [];
       show(state.tab); return;
     }
     var lab = e.target.closest('input[data-lab]');
