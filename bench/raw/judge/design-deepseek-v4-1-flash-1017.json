@@ -1,22 +1,22 @@
 {
- "claude-opus-5-5": {
+ "gemini-3-1-pro-preview": {
   "scores": {
-   "typography": 8.0,
-   "layout": 3.0,
-   "colour": 8.0,
-   "completeness": 3.0,
-   "originality": 7.0
+   "typography": 9.0,
+   "layout": 9.0,
+   "colour": 9.0,
+   "completeness": 10,
+   "originality": 9.0
   },
-  "note": "The nav, hero illustration, features and timetable are polished and atmospheric, but the three pricing tiers and the testimonial failed to render, leaving huge empty voids that break the page's rhythm."
+  "note": "A highly cohesive and atmospheric design with excellent use of typography and subtle glowing elements to match the neon desert brief."
  },
  "openai-gpt-6-sol": {
   "scores": {
-   "typography": 7.0,
-   "layout": 3.0,
-   "colour": 7.0,
-   "completeness": 4.0,
+   "typography": 8.0,
+   "layout": 9.0,
+   "colour": 8.0,
+   "completeness": 10,
    "originality": 8.0
   },
-  "note": "The illustrated hero is distinctive, but the pricing tiers and testimonial are missing, leaving enormous blank sections in an otherwise polished page."
+  "note": "A polished, complete page with a distinctive illustrated hero, though some small, low-contrast text and familiar neon-gradient styling hold it back."
  }
 }

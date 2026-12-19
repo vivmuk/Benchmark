@@ -1,22 +1,22 @@
 {
- "claude-opus-5-5": {
+ "gemini-3-1-pro-preview": {
   "scores": {
-   "typography": 8.0,
-   "layout": 4.0,
-   "colour": 8.0,
-   "completeness": 5.0,
-   "originality": 7.0
+   "typography": 9.0,
+   "layout": 9.0,
+   "colour": 9.0,
+   "completeness": 10,
+   "originality": 9.0
   },
-  "note": "The elegant serif-and-amber night palette and the drawn train illustration show real taste, but the nav bar overlaps the hero just below the headline, and the testimonial section renders as a large blank void before the footer."
+  "note": "A highly polished and atmospheric design with excellent typographic hierarchy, a consistent grid, and a beautiful dark mode colour palette perfectly suited to the fictional brief."
  },
  "openai-gpt-6-sol": {
   "scores": {
-   "typography": 7.0,
-   "layout": 5.0,
+   "typography": 8.0,
+   "layout": 9.0,
    "colour": 8.0,
-   "completeness": 6.0,
+   "completeness": 10,
    "originality": 8.0
   },
-  "note": "The evocative palette and custom illustration stand out, but the navigation cuts through the hero, a large empty gap disrupts the page, and the required testimonial is missing."
+  "note": "A polished, distinctive page with every required section, though some small muted text is hard to read against the dark background."
  }
 }

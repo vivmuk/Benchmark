@@ -1,0 +1,22 @@
+{
+ "text": "{\"q1\": 4227, \"q2\": 62, \"q3\": \"Sunday\", \"q4\": 1, \"q5\": 55440, \"q6\": 232792560, \"q7\": 22062, \"q8\": 457, \"q9\": 832040, \"q10\": \"BEEF\", \"q11\": 9, \"q12\": 204}",
+ "reasoning_chars": 2182,
+ "usage": {
+  "prompt_tokens": 363,
+  "completion_tokens": 5003,
+  "total_tokens": 5366,
+  "prompt_tokens_details": {
+   "cached_tokens": 0
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 4885,
+   "image_tokens": 0,
+   "audio_tokens": 0
+  }
+ },
+ "finish": "stop",
+ "t_first_delta": 2.0253054262138903,
+ "t_first_content": 26.867381655145437,
+ "t_total": 27.198037080001086,
+ "cost": 0.04758375
+}

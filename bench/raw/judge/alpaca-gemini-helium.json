@@ -1,0 +1,106 @@
+{
+ "rubric": "v13",
+ "median": {
+  "anatomy": 4,
+  "craft": 4,
+  "pace": 1,
+  "smoothness": 4
+ },
+ "rationale": {
+  "anatomy": "joints 4/4, chest and rump; level 3.58",
+  "craft": "level 3.95; none",
+  "pace": "3.33 cycles/s (confidence 0.33), 5.05% change per frame",
+  "smoothness": "frame change [4.95, 4.71, 4.86], spread 0.05",
+  "proportions": "neck 1.42, head 0.58, leg/depth 1.78 (diagnostic, not scored)"
+ },
+ "judges_used": 2,
+ "captioner": "openai-gpt-6-sol",
+ "observations": {
+  "description": "A white alpaca with a long neck and short tail walks through a grassy mountain scene at sunset.",
+  "parts": {
+   "legs_visible": 4,
+   "legs_with_visible_joint": 4,
+   "leg_attachment": "chest_and_rump",
+   "ears": "upright_banana",
+   "tail_visible": true,
+   "detached_parts": false,
+   "notes": "Two ears and a short rounded tail are visible."
+  },
+  "points": {
+   "chest": [
+    563,
+    556
+   ],
+   "rump": [
+    409,
+    535
+   ],
+   "neck_base": [
+    552,
+    493
+   ],
+   "poll": [
+    574,
+    290
+   ],
+   "muzzle": [
+    611,
+    354
+   ],
+   "belly": [
+    488,
+    636
+   ],
+   "ground": [
+    466,
+    760
+   ]
+  },
+  "gait": {
+   "feet_planted": true,
+   "sliding_or_popping": true,
+   "legs_change_between_frames": true,
+   "notes": "The legs change angle slightly, while the hooves shift along the ground with little visible lifting."
+  },
+  "craft": {
+   "seams_or_stray_shapes": false,
+   "inconsistent_light": false,
+   "clipped_elements": false,
+   "contact_shadow": true,
+   "notes": "none"
+  }
+ },
+ "ratios": {
+  "body_len": 155.4,
+  "neck_len": 204.2,
+  "head_len": 73.9,
+  "leg_len": 125,
+  "neck_body": 1.418,
+  "head_body": 0.577,
+  "leg_depth": 1.783
+ },
+ "smoothness": {
+  "changed": [
+   4.95,
+   4.71,
+   4.86
+  ],
+  "mean": 4.84,
+  "spread": 0.05,
+  "score": 4
+ },
+ "pace": {
+  "cadence": 3.33,
+  "strength": 0.33,
+  "mean_change": 5.05,
+  "score": 1
+ },
+ "motion": {
+  "mean": 2.25,
+  "changed_pct": 4.95,
+  "leg_pct": 6.34
+ },
+ "verdict": {
+  "jev+openai-gpt-6-sol": "A white alpaca with a long neck and short tail walks through a grassy mountain scene at sunset."
+ }
+}

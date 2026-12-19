@@ -1,22 +1,22 @@
 {
- "claude-opus-5-5": {
+ "gemini-3-1-pro-preview": {
   "scores": {
-   "typography": 7.0,
-   "layout": 2.0,
-   "colour": 7.0,
-   "completeness": 3.0,
-   "originality": 6.0
+   "typography": 9.0,
+   "layout": 9.0,
+   "colour": 9.0,
+   "completeness": 10,
+   "originality": 9.0
   },
-  "note": "The hero and features are polished, with elegant serif type, a gradient italic and a distinctive desert-train illustration, but the timetable, pricing and testimonial never render, leaving a huge empty void with only an orphaned fare footnote and a stray 'Continue' widget overlapping the section bre"
+  "note": "A highly polished, thematic design with excellent use of typography, subtle gradients, and a clear, atmospheric structure."
  },
  "openai-gpt-6-sol": {
   "scores": {
    "typography": 8.0,
-   "layout": 2.0,
+   "layout": 7.0,
    "colour": 8.0,
-   "completeness": 3.0,
+   "completeness": 10,
    "originality": 8.0
   },
-  "note": "Distinctive type, palette and illustration are undermined by a huge empty stretch and missing timetable, pricing tiers and testimonial."
+  "note": "Evocative art direction and all required sections are present, but the stray Continue control and faint secondary text detract from an otherwise polished page."
  }
 }

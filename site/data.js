@@ -1,5 +1,5 @@
 window.BENCH = {
- "generated": "2026-12-14",
+ "generated": "2026-12-18",
  "models": [
   {
    "id": "qwen-4-max",
@@ -16,7 +16,7 @@ window.BENCH = {
     "seconds": 725.0,
     "finish": "stop",
     "status": "ok",
-    "score": 14.3,
+    "score": 13.8,
     "criteria": {
      "anatomy": 2,
      "craft": 2,
@@ -70,10 +70,10 @@ window.BENCH = {
     "motion_leg": 10.9,
     "compliance": 4,
     "compliance_notes": [],
-    "score_pairwise": 14.3,
+    "score_pairwise": 13.8,
     "record": [
      7,
-     47,
+     49,
      0
     ],
     "method": "pairwise"
@@ -161,7 +161,7 @@ window.BENCH = {
     "seconds": 188.5,
     "finish": "stop",
     "status": "ok",
-    "score": 66.1,
+    "score": 65.5,
     "criteria": {
      "anatomy": 3,
      "craft": 3,
@@ -215,10 +215,10 @@ window.BENCH = {
     "motion_leg": 8.91,
     "compliance": 4,
     "compliance_notes": [],
-    "score_pairwise": 66.1,
+    "score_pairwise": 65.5,
     "record": [
-     36,
-     18,
+     37,
+     19,
      0
     ],
     "method": "pairwise"
@@ -308,7 +308,7 @@ window.BENCH = {
     "per_dollar": 160,
     "per_correct_cost": 0.006262,
     "index": 2.1,
-    "index_rank": 32
+    "index_rank": 33
    }
   },
   {
@@ -326,7 +326,7 @@ window.BENCH = {
     "seconds": 94.9,
     "finish": "stop",
     "status": "ok",
-    "score": 16.1,
+    "score": 15.5,
     "criteria": {
      "anatomy": 1,
      "craft": 3,
@@ -380,10 +380,10 @@ window.BENCH = {
     "motion_leg": 4.92,
     "compliance": 4,
     "compliance_notes": [],
-    "score_pairwise": 16.1,
+    "score_pairwise": 15.5,
     "record": [
      8,
-     46,
+     48,
      0
     ],
     "method": "pairwise"
@@ -394,21 +394,21 @@ window.BENCH = {
     "seconds": 117.9,
     "finish": "stop",
     "status": "ok",
-    "score": 75.0,
+    "score": 82.0,
     "criteria": {
-     "typography": 8.0,
-     "layout": 6.5,
-     "colour": 8.5,
-     "completeness": 6.0,
-     "originality": 8.5
+     "typography": 8.5,
+     "layout": 7.5,
+     "colour": 9.0,
+     "completeness": 7.0,
+     "originality": 9.0
     },
     "by_judge": {
-     "claude-opus-5-5": 72.0,
+     "gemini-3-1-pro-preview": 86.0,
      "openai-gpt-6-sol": 78.0
     },
     "notes": {
-     "claude-opus-5-5": "A distinctive dusk-to-neon serif-and-mono design with a lovely boarding-pass hero, but the 'Four trains leave tonight' section shows no departure rows, so the timetable is missing and the testimonial sits in its place; a stray '\u5730\u56fe' glyph and a struck-through 'No' in the body copy add polish issues.",
-     "openai-gpt-6-sol": "The train illustration, boarding pass and desert palette feel distinctive, but the promised four-departure timetable has no departures."
+     "gemini-3-1-pro-preview": "Beautiful editorial design with a strong theme, though the timetable section seems to be missing the actual departure times, replacing them instead with a testimonial block in that section.",
+     "openai-gpt-6-sol": "The distinctive desert-railway art direction is strong, but the timetable has a heading and no four departure entries."
     },
     "judges": 2
    },
@@ -491,7 +491,7 @@ window.BENCH = {
     "seconds": 252.3,
     "finish": "stop",
     "status": "ok",
-    "score": 55.6,
+    "score": 58.6,
     "criteria": {
      "anatomy": 4,
      "craft": 2,
@@ -545,9 +545,9 @@ window.BENCH = {
     "motion_leg": 15.58,
     "compliance": 4,
     "compliance_notes": [],
-    "score_pairwise": 55.6,
+    "score_pairwise": 58.6,
     "record": [
-     29,
+     33,
      23,
      0
     ],
@@ -638,7 +638,7 @@ window.BENCH = {
     "per_dollar": 213,
     "per_correct_cost": 0.004696,
     "index": 3.3,
-    "index_rank": 30
+    "index_rank": 31
    }
   },
   {
@@ -825,21 +825,21 @@ window.BENCH = {
     "seconds": 570.8,
     "finish": "stop",
     "status": "ok",
-    "score": 66.0,
+    "score": 89.0,
     "criteria": {
-     "typography": 7.5,
-     "layout": 4.5,
-     "colour": 8.0,
-     "completeness": 5.5,
-     "originality": 7.5
+     "typography": 8.5,
+     "layout": 9.0,
+     "colour": 8.5,
+     "completeness": 10,
+     "originality": 8.5
     },
     "by_judge": {
-     "claude-opus-5-5": 64.0,
-     "openai-gpt-6-sol": 68.0
+     "gemini-3-1-pro-preview": 92.0,
+     "openai-gpt-6-sol": 86.0
     },
     "notes": {
-     "claude-opus-5-5": "The elegant serif-and-amber night palette and the drawn train illustration show real taste, but the nav bar overlaps the hero just below the headline, and the testimonial section renders as a large blank void before the footer.",
-     "openai-gpt-6-sol": "The evocative palette and custom illustration stand out, but the navigation cuts through the hero, a large empty gap disrupts the page, and the required testimonial is missing."
+     "gemini-3-1-pro-preview": "A highly polished and atmospheric design with excellent typographic hierarchy, a consistent grid, and a beautiful dark mode colour palette perfectly suited to the fictional brief.",
+     "openai-gpt-6-sol": "A polished, distinctive page with every required section, though some small muted text is hard to read against the dark background."
     },
     "judges": 2
    },
@@ -901,7 +901,7 @@ window.BENCH = {
     "seconds": 267.9,
     "finish": "stop",
     "status": "ok",
-    "score": 38.3,
+    "score": 37.1,
     "criteria": {
      "anatomy": 2,
      "craft": 2,
@@ -955,10 +955,10 @@ window.BENCH = {
     "motion_leg": 13.96,
     "compliance": 4,
     "compliance_notes": [],
-    "score_pairwise": 38.3,
+    "score_pairwise": 37.1,
     "record": [
      22,
-     36,
+     38,
      0
     ],
     "method": "pairwise"
@@ -969,21 +969,21 @@ window.BENCH = {
     "seconds": 197.9,
     "finish": "stop",
     "status": "ok",
-    "score": 54.0,
+    "score": 87.0,
     "criteria": {
-     "typography": 7.5,
-     "layout": 2.0,
-     "colour": 7.5,
-     "completeness": 3.0,
-     "originality": 7.0
+     "typography": 8.5,
+     "layout": 8.0,
+     "colour": 8.5,
+     "completeness": 10,
+     "originality": 8.5
     },
     "by_judge": {
-     "claude-opus-5-5": 50.0,
-     "openai-gpt-6-sol": 58.0
+     "gemini-3-1-pro-preview": 92.0,
+     "openai-gpt-6-sol": 82.0
     },
     "notes": {
-     "claude-opus-5-5": "The hero and features are polished, with elegant serif type, a gradient italic and a distinctive desert-train illustration, but the timetable, pricing and testimonial never render, leaving a huge empty void with only an orphaned fare footnote and a stray 'Continue' widget overlapping the section bre",
-     "openai-gpt-6-sol": "Distinctive type, palette and illustration are undermined by a huge empty stretch and missing timetable, pricing tiers and testimonial."
+     "gemini-3-1-pro-preview": "A highly polished, thematic design with excellent use of typography, subtle gradients, and a clear, atmospheric structure.",
+     "openai-gpt-6-sol": "Evocative art direction and all required sections are present, but the stray Continue control and faint secondary text detract from an otherwise polished page."
     },
     "judges": 2
    },
@@ -1066,7 +1066,7 @@ window.BENCH = {
     "seconds": 118.1,
     "finish": "stop",
     "status": "ok",
-    "score": 63.8,
+    "score": 63.3,
     "criteria": {
      "anatomy": 2,
      "craft": 4,
@@ -1120,10 +1120,10 @@ window.BENCH = {
     "motion_leg": 4.66,
     "compliance": 4,
     "compliance_notes": [],
-    "score_pairwise": 63.8,
+    "score_pairwise": 63.3,
     "record": [
-     36,
-     20,
+     37,
+     21,
      0
     ],
     "method": "pairwise"
@@ -1231,7 +1231,7 @@ window.BENCH = {
     "seconds": 198.9,
     "finish": "stop",
     "status": "ok",
-    "score": 74.1,
+    "score": 71.4,
     "criteria": {
      "anatomy": 4,
      "craft": 4,
@@ -1285,10 +1285,10 @@ window.BENCH = {
     "motion_leg": 2.89,
     "compliance": 4,
     "compliance_notes": [],
-    "score_pairwise": 74.1,
+    "score_pairwise": 71.4,
     "record": [
      39,
-     13,
+     15,
      0
     ],
     "method": "pairwise"
@@ -1396,7 +1396,7 @@ window.BENCH = {
     "seconds": 145.3,
     "finish": "stop",
     "status": "ok",
-    "score": 55.8,
+    "score": 57.4,
     "criteria": {
      "anatomy": 2,
      "craft": 4,
@@ -1450,9 +1450,9 @@ window.BENCH = {
     "motion_leg": 1.8,
     "compliance": 4,
     "compliance_notes": [],
-    "score_pairwise": 55.8,
+    "score_pairwise": 57.4,
     "record": [
-     28,
+     30,
      22,
      0
     ],
@@ -1629,21 +1629,21 @@ window.BENCH = {
     "seconds": 75.9,
     "finish": "stop",
     "status": "ok",
-    "score": 66.0,
+    "score": 88.0,
     "criteria": {
-     "typography": 7.5,
-     "layout": 4.5,
-     "colour": 8.0,
-     "completeness": 5.5,
-     "originality": 7.5
+     "typography": 8.0,
+     "layout": 9.0,
+     "colour": 9.0,
+     "completeness": 10,
+     "originality": 8.0
     },
     "by_judge": {
-     "claude-opus-5-5": 62.0,
-     "openai-gpt-6-sol": 70.0
+     "gemini-3-1-pro-preview": 88.0,
+     "openai-gpt-6-sol": 88.0
     },
     "notes": {
-     "claude-opus-5-5": "The dusk-to-neon palette, skyline illustration and serif-italic accent give the page real character, but the hero headline is clipped under the fixed nav and the testimonial section is missing, leaving a large empty purple void before the footer.",
-     "openai-gpt-6-sol": "The distinctive desert-night design is strong, but the hero heading overlaps the navigation, a large empty gap disrupts the page, and the required testimonial is missing."
+     "gemini-3-1-pro-preview": "A highly cohesive, thematic design with excellent use of negative space, a strong color palette evoking the dusk/neon setting, and well-structured, complete sections.",
+     "openai-gpt-6-sol": "All required sections are polished and cohesive, though small muted text and familiar card layouts hold it back slightly."
     },
     "judges": 2
    },
@@ -1794,21 +1794,21 @@ window.BENCH = {
     "seconds": 244.2,
     "finish": "stop",
     "status": "ok",
-    "score": 43.0,
+    "score": 83.0,
     "criteria": {
-     "typography": 6.0,
-     "layout": 1.5,
-     "colour": 6.5,
-     "completeness": 2.0,
-     "originality": 5.5
+     "typography": 8.0,
+     "layout": 7.5,
+     "colour": 8.5,
+     "completeness": 10,
+     "originality": 7.5
     },
     "by_judge": {
-     "claude-opus-5-5": 42.0,
-     "openai-gpt-6-sol": 44.0
+     "gemini-3-1-pro-preview": 86.0,
+     "openai-gpt-6-sol": 80.0
     },
     "notes": {
-     "claude-opus-5-5": "The synthwave hero has a strong gradient headline, but a cyan line slices through the text and the sun crowds the copy; below it the features, timetable, pricing and testimonial never render (likely stuck scroll-reveal animations), leaving thousands of pixels of empty black between the section headi",
-     "openai-gpt-6-sol": "The neon-desert hero has character, but the page is mostly empty after it, with the features, timetable, pricing and testimonial missing."
+     "gemini-3-1-pro-preview": "Strong synthwave/outrun aesthetic with excellent colour execution, clear hierarchy, and all required sections present.",
+     "openai-gpt-6-sol": "A cohesive neon-desert design includes every required section, but oversized vertical gaps and faint secondary text weaken its polish."
     },
     "judges": 2
    },
@@ -2017,7 +2017,7 @@ window.BENCH = {
     "per_dollar": 74,
     "per_correct_cost": 0.013532,
     "index": 1.4,
-    "index_rank": 33
+    "index_rank": 34
    }
   },
   {
@@ -2035,7 +2035,7 @@ window.BENCH = {
     "seconds": 247.4,
     "finish": "stop",
     "status": "ok",
-    "score": 80.4,
+    "score": 81.0,
     "criteria": {
      "anatomy": 2,
      "craft": 2,
@@ -2089,9 +2089,9 @@ window.BENCH = {
     "motion_leg": 6.13,
     "compliance": 4,
     "compliance_notes": [],
-    "score_pairwise": 80.4,
+    "score_pairwise": 81.0,
     "record": [
-     44,
+     46,
      10,
      0
     ],
@@ -2200,7 +2200,7 @@ window.BENCH = {
     "seconds": 299.7,
     "finish": "stop",
     "status": "ok",
-    "score": 93.3,
+    "score": 92.2,
     "criteria": {
      "anatomy": 3,
      "craft": 3,
@@ -2254,10 +2254,10 @@ window.BENCH = {
     "motion_leg": 11.15,
     "compliance": 4,
     "compliance_notes": [],
-    "score_pairwise": 93.3,
+    "score_pairwise": 92.2,
     "record": [
-     55,
-     3,
+     58,
+     4,
      0
     ],
     "method": "pairwise"
@@ -2365,7 +2365,7 @@ window.BENCH = {
     "seconds": 205.9,
     "finish": "stop",
     "status": "ok",
-    "score": 91.7,
+    "score": 90.6,
     "criteria": {
      "anatomy": 4,
      "craft": 4,
@@ -2419,10 +2419,10 @@ window.BENCH = {
     "motion_leg": 6.77,
     "compliance": 4,
     "compliance_notes": [],
-    "score_pairwise": 91.7,
+    "score_pairwise": 90.6,
     "record": [
-     54,
-     4,
+     57,
+     5,
      0
     ],
     "method": "pairwise"
@@ -2530,7 +2530,7 @@ window.BENCH = {
     "seconds": 241.6,
     "finish": "stop",
     "status": "ok",
-    "score": 91.4,
+    "score": 91.9,
     "criteria": {
      "anatomy": 4,
      "craft": 4,
@@ -2584,9 +2584,9 @@ window.BENCH = {
     "motion_leg": 3.73,
     "compliance": 4,
     "compliance_notes": [],
-    "score_pairwise": 91.4,
+    "score_pairwise": 91.9,
     "record": [
-     52,
+     56,
      4,
      0
     ],
@@ -2695,7 +2695,7 @@ window.BENCH = {
     "seconds": 408.6,
     "finish": "stop",
     "status": "ok",
-    "score": 66.7,
+    "score": 65.5,
     "criteria": {
      "anatomy": 4,
      "craft": 4,
@@ -2749,10 +2749,10 @@ window.BENCH = {
     "motion_leg": 2.66,
     "compliance": 4,
     "compliance_notes": [],
-    "score_pairwise": 66.7,
+    "score_pairwise": 65.5,
     "record": [
-     35,
-     17,
+     37,
+     19,
      0
     ],
     "method": "pairwise"
@@ -2851,8 +2851,8 @@ window.BENCH = {
    "lab": "DeepSeek",
    "icon": "logos/deepseek-color.svg",
    "released": "2026-10-17",
-   "price_in": 0.3,
-   "price_out": 1.2,
+   "price_in": 0.22,
+   "price_out": 0.89,
    "vision": true,
    "alpaca": {
     "out_tokens": 39669,
@@ -2860,7 +2860,7 @@ window.BENCH = {
     "seconds": 257.8,
     "finish": "stop",
     "status": "ok",
-    "score": 24.2,
+    "score": 23.4,
     "criteria": {
      "anatomy": 2,
      "craft": 4,
@@ -2914,10 +2914,10 @@ window.BENCH = {
     "motion_leg": 5.21,
     "compliance": 4,
     "compliance_notes": [],
-    "score_pairwise": 24.2,
+    "score_pairwise": 23.4,
     "record": [
      14,
-     46,
+     48,
      0
     ],
     "method": "pairwise"
@@ -2928,21 +2928,21 @@ window.BENCH = {
     "seconds": 266.5,
     "finish": "stop",
     "status": "ok",
-    "score": 58.0,
+    "score": 89.0,
     "criteria": {
-     "typography": 7.5,
-     "layout": 3.0,
-     "colour": 7.5,
-     "completeness": 3.5,
-     "originality": 7.5
+     "typography": 8.5,
+     "layout": 9.0,
+     "colour": 8.5,
+     "completeness": 10,
+     "originality": 8.5
     },
     "by_judge": {
-     "claude-opus-5-5": 58.0,
-     "openai-gpt-6-sol": 58.0
+     "gemini-3-1-pro-preview": 92.0,
+     "openai-gpt-6-sol": 86.0
     },
     "notes": {
-     "claude-opus-5-5": "The nav, hero illustration, features and timetable are polished and atmospheric, but the three pricing tiers and the testimonial failed to render, leaving huge empty voids that break the page's rhythm.",
-     "openai-gpt-6-sol": "The illustrated hero is distinctive, but the pricing tiers and testimonial are missing, leaving enormous blank sections in an otherwise polished page."
+     "gemini-3-1-pro-preview": "A highly cohesive and atmospheric design with excellent use of typography and subtle glowing elements to match the neon desert brief.",
+     "openai-gpt-6-sol": "A polished, complete page with a distinctive illustrated hero, though some small, low-contrast text and familiar neon-gradient styling hold it back."
     },
     "judges": 2
    },
@@ -3025,7 +3025,7 @@ window.BENCH = {
     "seconds": 285.7,
     "finish": "stop",
     "status": "ok",
-    "score": 50.0,
+    "score": 48.4,
     "criteria": {
      "anatomy": 2,
      "craft": 4,
@@ -3079,10 +3079,10 @@ window.BENCH = {
     "motion_leg": 11.85,
     "compliance": 4,
     "compliance_notes": [],
-    "score_pairwise": 50.0,
+    "score_pairwise": 48.4,
     "record": [
      29,
-     29,
+     31,
      0
     ],
     "method": "pairwise"
@@ -3190,7 +3190,7 @@ window.BENCH = {
     "seconds": 101.0,
     "finish": "stop",
     "status": "ok",
-    "score": 21.4,
+    "score": 20.7,
     "criteria": {
      "anatomy": 2,
      "craft": 4,
@@ -3244,10 +3244,10 @@ window.BENCH = {
     "motion_leg": 13.61,
     "compliance": 4,
     "compliance_notes": [],
-    "score_pairwise": 21.4,
+    "score_pairwise": 20.7,
     "record": [
      11,
-     43,
+     45,
      0
     ],
     "method": "pairwise"
@@ -3355,7 +3355,7 @@ window.BENCH = {
     "seconds": 119.5,
     "finish": "stop",
     "status": "ok",
-    "score": 22.6,
+    "score": 21.9,
     "criteria": {
      "anatomy": 2,
      "craft": 4,
@@ -3409,10 +3409,10 @@ window.BENCH = {
     "motion_leg": 14.28,
     "compliance": 4,
     "compliance_notes": [],
-    "score_pairwise": 22.6,
+    "score_pairwise": 21.9,
     "record": [
      13,
-     47,
+     49,
      0
     ],
     "method": "pairwise"
@@ -3423,21 +3423,21 @@ window.BENCH = {
     "seconds": 135.0,
     "finish": "stop",
     "status": "ok",
-    "score": 57.0,
+    "score": 86.0,
     "criteria": {
-     "typography": 6.5,
-     "layout": 3.0,
-     "colour": 7.5,
-     "completeness": 4.5,
-     "originality": 7.0
+     "typography": 8.5,
+     "layout": 8.0,
+     "colour": 8.0,
+     "completeness": 10,
+     "originality": 8.5
     },
     "by_judge": {
-     "gemini-3-1-pro-preview": 62.0,
-     "openai-gpt-6-sol": 52.0
+     "gemini-3-1-pro-preview": 90.0,
+     "openai-gpt-6-sol": 82.0
     },
     "notes": {
-     "gemini-3-1-pro-preview": "A visually striking hero section with great typography and color, but the page is severely incomplete, missing the timetable, pricing, and testimonial sections.",
-     "openai-gpt-6-sol": "The illustrated hero and palette are distinctive, but text overlaps the artwork, vast blank areas disrupt the page, and the timetable, pricing tiers, and testimonial are missing."
+     "gemini-3-1-pro-preview": "A beautifully executed landing page with a strong, evocative theme, excellent typography, and a well-structured layout, though some text in the hero section lacks contrast against the background.",
+     "openai-gpt-6-sol": "The distinctive desert-night design includes every required section, but the hero illustration obscures some copy and trip details, and small text weakens readability."
     },
     "judges": 2
    },
@@ -3511,8 +3511,8 @@ window.BENCH = {
    "lab": "MiniMax",
    "icon": "logos/minimax.svg",
    "released": "2026-10-18",
-   "price_in": 0.1875,
-   "price_out": 0.75,
+   "price_in": 0.15,
+   "price_out": 0.6,
    "vision": true,
    "alpaca": {
     "out_tokens": 62980,
@@ -3520,7 +3520,7 @@ window.BENCH = {
     "seconds": 436.7,
     "finish": "stop",
     "status": "ok",
-    "score": 31.7,
+    "score": 29.7,
     "criteria": {
      "anatomy": 2,
      "craft": 4,
@@ -3574,10 +3574,10 @@ window.BENCH = {
     "motion_leg": 16.82,
     "compliance": 4,
     "compliance_notes": [],
-    "score_pairwise": 31.7,
+    "score_pairwise": 29.7,
     "record": [
      18,
-     40,
+     44,
      0
     ],
     "method": "pairwise"
@@ -3588,21 +3588,21 @@ window.BENCH = {
     "seconds": 232.9,
     "finish": "stop",
     "status": "ok",
-    "score": 56.0,
+    "score": 90.0,
     "criteria": {
-     "typography": 7.5,
-     "layout": 3.0,
-     "colour": 8.0,
-     "completeness": 2.5,
-     "originality": 7.0
+     "typography": 8.5,
+     "layout": 8.5,
+     "colour": 9.0,
+     "completeness": 10,
+     "originality": 9.0
     },
     "by_judge": {
-     "gemini-3-1-pro-preview": 60.0,
-     "openai-gpt-6-sol": 52.0
+     "gemini-3-1-pro-preview": 92.0,
+     "openai-gpt-6-sol": 88.0
     },
     "notes": {
-     "gemini-3-1-pro-preview": "The design has a strong visual identity and excellent typography in the visible sections, but fails entirely on completeness as the vast majority of the required content (features, timetable, pricing, testimonial) is missing from the massive empty space in the middle of the page.",
-     "openai-gpt-6-sol": "The illustrated hero has a distinctive palette, but a vast empty gap replaces the required features, timetable, pricing and testimonial."
+     "gemini-3-1-pro-preview": "An excellent, highly atmospheric design that perfectly captures the moody, fictional brief with strong typography, rich colours, and polished details throughout.",
+     "openai-gpt-6-sol": "A distinctive, complete page with a striking desert-to-neon palette, though some small text is faint and the spacing between sections is excessive."
     },
     "judges": 2
    },
@@ -3685,7 +3685,7 @@ window.BENCH = {
     "seconds": 24.2,
     "finish": "stop",
     "status": "ok",
-    "score": 5.0,
+    "score": 4.8,
     "criteria": {
      "anatomy": 1,
      "craft": 2,
@@ -3741,10 +3741,10 @@ window.BENCH = {
     "compliance_notes": [
      "barely animates"
     ],
-    "score_pairwise": 5.0,
+    "score_pairwise": 4.8,
     "record": [
      2,
-     56,
+     58,
      0
     ],
     "method": "pairwise"
@@ -3852,7 +3852,7 @@ window.BENCH = {
     "seconds": 115.7,
     "finish": "stop",
     "status": "ok",
-    "score": 64.5,
+    "score": 64.1,
     "criteria": {
      "anatomy": 2,
      "craft": 4,
@@ -3906,10 +3906,10 @@ window.BENCH = {
     "motion_leg": 7.93,
     "compliance": 4,
     "compliance_notes": [],
-    "score_pairwise": 64.5,
+    "score_pairwise": 64.1,
     "record": [
-     39,
-     21,
+     40,
+     22,
      0
     ],
     "method": "pairwise"
@@ -3920,21 +3920,21 @@ window.BENCH = {
     "seconds": 89.5,
     "finish": "stop",
     "status": "ok",
-    "score": 62.0,
+    "score": 90.0,
     "criteria": {
-     "typography": 8.0,
-     "layout": 4.0,
-     "colour": 8.0,
-     "completeness": 4.0,
-     "originality": 7.0
+     "typography": 8.5,
+     "layout": 8.5,
+     "colour": 9.0,
+     "completeness": 10,
+     "originality": 9.0
     },
     "by_judge": {
-     "gemini-3-1-pro-preview": 68.0,
-     "openai-gpt-6-sol": 56.0
+     "gemini-3-1-pro-preview": 92.0,
+     "openai-gpt-6-sol": 88.0
     },
     "notes": {
-     "gemini-3-1-pro-preview": "The design sets a great mood with typography and colour, but fails completely on the completeness front by missing the timetable entries, pricing tiers, and testimonial sections.",
-     "openai-gpt-6-sol": "The type, palette, and illustrated hero are strong, but vast empty sections leave the four departures, pricing tiers, and testimonial missing."
+     "gemini-3-1-pro-preview": "An exceptionally well-executed, highly original landing page with excellent thematic styling, layout, and attention to detail across all requested sections.",
+     "openai-gpt-6-sol": "Distinctive desert-to-neon styling and all required sections are present, though tiny fare text and a toast obscuring the route timeline weaken usability."
     },
     "judges": 2
    },
@@ -4017,7 +4017,7 @@ window.BENCH = {
     "seconds": 143.5,
     "finish": "stop",
     "status": "ok",
-    "score": 76.7,
+    "score": 77.4,
     "criteria": {
      "anatomy": 4,
      "craft": 4,
@@ -4071,9 +4071,9 @@ window.BENCH = {
     "motion_leg": 2.48,
     "compliance": 4,
     "compliance_notes": [],
-    "score_pairwise": 76.7,
+    "score_pairwise": 77.4,
     "record": [
-     45,
+     47,
      13,
      0
     ],
@@ -4182,7 +4182,7 @@ window.BENCH = {
     "seconds": 122.7,
     "finish": "stop",
     "status": "ok",
-    "score": 21.7,
+    "score": 21.0,
     "criteria": {
      "anatomy": 2,
      "craft": 4,
@@ -4236,10 +4236,10 @@ window.BENCH = {
     "motion_leg": 1.37,
     "compliance": 4,
     "compliance_notes": [],
-    "score_pairwise": 21.7,
+    "score_pairwise": 21.0,
     "record": [
      12,
-     46,
+     48,
      0
     ],
     "method": "pairwise"
@@ -4250,21 +4250,21 @@ window.BENCH = {
     "seconds": 169.2,
     "finish": "stop",
     "status": "ok",
-    "score": 66.0,
+    "score": 86.0,
     "criteria": {
-     "typography": 7.5,
-     "layout": 5.0,
-     "colour": 7.5,
-     "completeness": 6.0,
-     "originality": 7.0
+     "typography": 8.5,
+     "layout": 8.5,
+     "colour": 8.5,
+     "completeness": 10,
+     "originality": 7.5
     },
     "by_judge": {
-     "gemini-3-1-pro-preview": 76.0,
-     "openai-gpt-6-sol": 56.0
+     "gemini-3-1-pro-preview": 90.0,
+     "openai-gpt-6-sol": 82.0
     },
     "notes": {
-     "gemini-3-1-pro-preview": "A visually striking design with good use of typography and color to match the theme, though it is missing the pricing and testimonial sections.",
-     "openai-gpt-6-sol": "The atmospheric hero and clear hierarchy work well, but huge empty sections replace the required pricing tiers and testimonial."
+     "gemini-3-1-pro-preview": "A highly polished, dark-themed landing page that nails the brief with excellent typography, spacing, and a cohesive colour palette that subtly hints at the 'neon city' theme.",
+     "openai-gpt-6-sol": "All required sections are polished and coherent, though the card-based layout feels familiar and some small, muted text lacks contrast."
     },
     "judges": 2
    },
@@ -4329,7 +4329,7 @@ window.BENCH = {
     "per_dollar": 424,
     "per_correct_cost": 0.002361,
     "index": 3.3,
-    "index_rank": 31
+    "index_rank": 32
    }
   },
   {
@@ -4347,7 +4347,7 @@ window.BENCH = {
     "seconds": 81.2,
     "finish": "stop",
     "status": "ok",
-    "score": 1.9,
+    "score": 1.7,
     "criteria": {
      "anatomy": 2,
      "craft": 2,
@@ -4401,10 +4401,10 @@ window.BENCH = {
     "motion_leg": 8.12,
     "compliance": 4,
     "compliance_notes": [],
-    "score_pairwise": 1.9,
+    "score_pairwise": 1.7,
     "record": [
      0,
-     52,
+     56,
      0
     ],
     "method": "pairwise"
@@ -4491,7 +4491,7 @@ window.BENCH = {
     "seconds": 145.7,
     "finish": "stop",
     "status": "ok",
-    "score": 46.6,
+    "score": 43.5,
     "criteria": {
      "anatomy": 4,
      "craft": 4,
@@ -4545,10 +4545,10 @@ window.BENCH = {
     "motion_leg": 2.37,
     "compliance": 4,
     "compliance_notes": [],
-    "score_pairwise": 46.6,
+    "score_pairwise": 43.5,
     "record": [
      26,
-     30,
+     34,
      0
     ],
     "method": "pairwise"
@@ -4559,21 +4559,21 @@ window.BENCH = {
     "seconds": 275.1,
     "finish": "stop",
     "status": "ok",
-    "score": 66.0,
+    "score": 91.0,
     "criteria": {
-     "typography": 8.0,
-     "layout": 5.0,
-     "colour": 8.0,
-     "completeness": 4.0,
-     "originality": 8.0
+     "typography": 8.5,
+     "layout": 9.0,
+     "colour": 9.0,
+     "completeness": 10,
+     "originality": 9.0
     },
     "by_judge": {
-     "gemini-3-1-pro-preview": 74.0,
-     "openai-gpt-6-sol": 58.0
+     "gemini-3-1-pro-preview": 92.0,
+     "openai-gpt-6-sol": 90.0
     },
     "notes": {
-     "gemini-3-1-pro-preview": "Beautiful typography and illustration style, but the timetable, pricing tiers, and testimonial content are completely missing from their respective sections.",
-     "openai-gpt-6-sol": "The distinctive desert-train art direction is strong, but the timetable, pricing tiers and testimonial are effectively missing, leaving enormous empty sections."
+     "gemini-3-1-pro-preview": "An excellent, highly polished design with evocative illustration, sophisticated typography, and perfect execution of all requested elements.",
+     "openai-gpt-6-sol": "Distinctive art direction and a complete, well-paced page, though tiny labels and muted secondary text are difficult to read."
     },
     "judges": 2
    },
@@ -4643,21 +4643,21 @@ window.BENCH = {
     "seconds": 604.1,
     "finish": "stop",
     "status": "ok",
-    "score": 68.0,
+    "score": 90.0,
     "criteria": {
-     "typography": 7.5,
-     "layout": 5.0,
-     "colour": 8.5,
-     "completeness": 5.0,
-     "originality": 8.0
+     "typography": 8.5,
+     "layout": 9.0,
+     "colour": 9.0,
+     "completeness": 10,
+     "originality": 8.5
     },
     "by_judge": {
-     "gemini-3-1-pro-preview": 76.0,
-     "openai-gpt-6-sol": 60.0
+     "gemini-3-1-pro-preview": 90.0,
+     "openai-gpt-6-sol": 90.0
     },
     "notes": {
-     "gemini-3-1-pro-preview": "Beautiful aesthetics and strong theme, but misses the pricing tiers and testimonial sections.",
-     "openai-gpt-6-sol": "The distinctive illustrations and palette are strong, but the pricing tiers and testimonial are missing, leaving two enormous blank sections."
+     "gemini-3-1-pro-preview": "A highly polished and thematic landing page that effectively captures the mood of an overnight desert train.",
+     "openai-gpt-6-sol": "A distinctive, cohesive page with all required sections; a few timetable labels and captions are too small to read comfortably."
     },
     "judges": 2
    },
@@ -4740,7 +4740,7 @@ window.BENCH = {
     "seconds": 79.3,
     "finish": "stop",
     "status": "ok",
-    "score": 22.2,
+    "score": 20.7,
     "criteria": {
      "anatomy": 2,
      "craft": 4,
@@ -4794,10 +4794,10 @@ window.BENCH = {
     "motion_leg": 2.5,
     "compliance": 4,
     "compliance_notes": [],
-    "score_pairwise": 22.2,
+    "score_pairwise": 20.7,
     "record": [
      11,
-     41,
+     45,
      0
     ],
     "method": "pairwise"
@@ -4905,7 +4905,7 @@ window.BENCH = {
     "seconds": 374.0,
     "finish": "stop",
     "status": "ok",
-    "score": 90.9,
+    "score": 92.9,
     "criteria": {
      "anatomy": 2,
      "craft": 4,
@@ -4959,9 +4959,9 @@ window.BENCH = {
     "motion_leg": 32.25,
     "compliance": 4,
     "compliance_notes": [],
-    "score_pairwise": 90.9,
+    "score_pairwise": 92.9,
     "record": [
-     39,
+     51,
      3,
      0
     ],
@@ -5070,7 +5070,7 @@ window.BENCH = {
     "seconds": 847.7,
     "finish": "stop",
     "status": "ok",
-    "score": 55.3,
+    "score": 52.1,
     "criteria": {
      "anatomy": 2,
      "craft": 4,
@@ -5124,10 +5124,10 @@ window.BENCH = {
     "motion_leg": 16.22,
     "compliance": 4,
     "compliance_notes": [],
-    "score_pairwise": 55.3,
+    "score_pairwise": 52.1,
     "record": [
-     20,
-     16,
+     24,
+     22,
      0
     ],
     "method": "pairwise"
@@ -5220,6 +5220,171 @@ window.BENCH = {
     "index": 46.3,
     "index_rank": 1
    }
+  },
+  {
+   "id": "gemini-helium",
+   "name": "Gemini Helium",
+   "lab": "Google",
+   "icon": "logos/gemini-color.svg",
+   "released": "2026-12-18",
+   "price_in": 1.875,
+   "price_out": 9.375,
+   "vision": true,
+   "alpaca": {
+    "out_tokens": 15597,
+    "cost": 0.1466025,
+    "seconds": 89.1,
+    "finish": "stop",
+    "status": "ok",
+    "score": 61.1,
+    "criteria": {
+     "anatomy": 4,
+     "craft": 4,
+     "pace": 1,
+     "smoothness": 4
+    },
+    "by_judge": {
+     "jev+openai-gpt-6-sol": 92.5
+    },
+    "rationale": {
+     "anatomy": "joints 4/4, chest and rump; level 3.58",
+     "craft": "level 3.95; none",
+     "pace": "3.33 cycles/s (confidence 0.33), 5.05% change per frame",
+     "smoothness": "frame change [4.95, 4.71, 4.86], spread 0.05",
+     "proportions": "neck 1.42, head 0.58, leg/depth 1.78 (diagnostic, not scored)"
+    },
+    "verdict": {
+     "jev+openai-gpt-6-sol": "A white alpaca with a long neck and short tail walks through a grassy mountain scene at sunset."
+    },
+    "setting": null,
+    "ratios": {
+     "body_len": 155.4,
+     "neck_len": 204.2,
+     "head_len": 73.9,
+     "leg_len": 125,
+     "neck_body": 1.418,
+     "head_body": 0.577,
+     "leg_depth": 1.783
+    },
+    "smoothness": {
+     "changed": [
+      4.95,
+      4.71,
+      4.86
+     ],
+     "mean": 4.84,
+     "spread": 0.05,
+     "score": 4
+    },
+    "pace": {
+     "cadence": 3.33,
+     "strength": 0.33,
+     "mean_change": 5.05,
+     "score": 1
+    },
+    "judges": 2,
+    "rubric": "v13",
+    "scale": 4,
+    "motion": 2.25,
+    "motion_changed": 4.95,
+    "motion_leg": 6.34,
+    "compliance": 4,
+    "compliance_notes": [],
+    "score_pairwise": 61.1,
+    "record": [
+     21,
+     13,
+     0
+    ],
+    "method": "pairwise"
+   },
+   "design": {
+    "out_tokens": 24791,
+    "cost": 0.232753125,
+    "seconds": 144.0,
+    "finish": "stop",
+    "status": "ok",
+    "score": 88.0,
+    "criteria": {
+     "typography": 8.5,
+     "layout": 9.0,
+     "colour": 8.5,
+     "completeness": 10,
+     "originality": 8.0
+    },
+    "by_judge": {
+     "gemini-3-1-pro-preview": 90.0,
+     "openai-gpt-6-sol": 86.0
+    },
+    "notes": {
+     "gemini-3-1-pro-preview": "A highly atmospheric and cohesive design that executes the brief perfectly with excellent typography and a moody, evocative color palette.",
+     "openai-gpt-6-sol": "A polished, distinctive page with every required section, though small, muted text in the cards and timetable hurts readability."
+    },
+    "judges": 2
+   },
+   "recreate": {
+    "out_tokens": 1246,
+    "cost": 0.014026875,
+    "seconds": 11.3,
+    "finish": "stop",
+    "status": "ok",
+    "score": 74.0,
+    "criteria": {
+     "subjects": 9.0,
+     "layout": 7.0,
+     "colour": 7.0,
+     "style": 7.0,
+     "overall": 7.0
+    },
+    "by_judge": {
+     "gemini-3-1-pro-preview": 82.0,
+     "openai-gpt-6-sol": 66.0
+    },
+    "notes": {
+     "gemini-3-1-pro-preview": "The recreation includes all key elements but alters the train, moon size/position, and character details, with slightly differing architectural styling.",
+     "openai-gpt-6-sol": "Nearly all key subjects are present, but the larger foreground figures, lower towers, brighter neon, and sharper rendering make the recreation visibly different."
+    },
+    "judges": 2,
+    "prompt": "Wide-angle cinematic sci-fi digital illustration of a desert at dusk. On a windswept sand dune in the left foreground, a man in a dark red cape and a fluffy brown llama stand facing away toward a futuristic city. In the center-right background, the city features three tall spires rising from tiered circular buildings and smaller lit structures: a central tower encircled by a glowing cyan halo ring, a left tower with a vertical cyan neon sign reading \"OASIS\", and a right tower lit with purple neon. Four cyan searchlights beam upward from behind the city. A curving elevated monorail track with warm glowing lights carries a sleek train past a glowing turquoise oasis pond on the right. In the right foreground, a large saguaro cactus glows with a pink neon outline, with a smaller cactus behind it. A starry dark blue sky fades to warm orange at the horizon, with a large crescent moon in the upper left."
+   },
+   "speed": {
+    "status": "ok",
+    "runs": 3,
+    "tps": 171.9,
+    "tps_min": 170.0,
+    "tps_max": 175.2,
+    "ttft": 6.44,
+    "seconds": 10.1,
+    "out_tokens": 1711
+   },
+   "value": {
+    "out_tokens": 5003,
+    "cost": 0.04758375,
+    "seconds": 27.2,
+    "finish": "stop",
+    "status": "ok",
+    "correct": 12,
+    "total": 12,
+    "per_q": [
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true
+    ],
+    "per_1k": 2.4,
+    "per_dollar": 252,
+    "per_correct_cost": 0.003965,
+    "index": 3.4,
+    "index_rank": 30
+   }
   }
  ],
  "judges": [
@@ -5227,9 +5392,9 @@ window.BENCH = {
   "openai-gpt-6-sol"
  ],
  "image_model": "nano-banana-2-1",
- "contestant_spend": 25.81,
+ "contestant_spend": 26.3,
  "questions": 12,
- "pairwise_pairs": 424,
+ "pairwise_pairs": 455,
  "judge_note": "Alpaca cards are scored differently from the other tabs: a small vision model records what is in the four frames, and Jev, a decision model, maps those observations onto the 0-4 rubric. Design and recreation cards were scored by Claude Opus 5.5 and GPT-6 Sol before 2026-11-25, and by Gemini 3.1 Pro and GPT-6 Sol after Claude Opus 5.5 became a contestant.",
  "run_note": "The first ten models ran on 2026-11-16; seventeen more ran on 2026-11-25; NVIDIA Nemotron 3.5 Lightning ran on 2026-11-28; Amazon Ergo 1.0 ran on 2026-12-01; MiniMax M4 ran on 2026-12-03; Qwen 4 35B A3B ran on 2026-12-04; GPT-6.3 Astra ran on 2026-12-11."
 };

@@ -1870,5 +1870,18 @@
   "reasoning": true,
   "effort": "high",
   "privacy": "private"
+ },
+ "gemini-helium": {
+  "id": "gemini-helium",
+  "name": "Gemini Helium",
+  "created": 1797552000,
+  "in": 1.875,
+  "out": 9.375,
+  "context": 1000000,
+  "max_out": 8192,
+  "vision": true,
+  "reasoning": true,
+  "effort": "medium",
+  "privacy": "anonymized"
  }
 }

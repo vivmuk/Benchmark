@@ -1,0 +1,22 @@
+{
+ "text": "Every load on a suspension bridge, whether it is the constant weight of the roadway itself or the shifting weight of traffic passing over it, begins its journey to the ground at the deck. Rather than supporting that weight directly from beneath with closely spaced piers, the deck is designed as a continuous beam, often reinforced with a steel stiffening truss or an aerodynamic box girder. When a heavy truck rolls across a particular spot, the stiffening structure spreads that concentrated weight across a wider section of the deck so the bridge does not dip sharply under a single point. From the deck, the weight is handed off at regular intervals to vertical steel ropes called suspenders or hangers. Because these ropes are flexible, they cannot push or resist bending; they carry the deck's load strictly in tension, being pulled taut by the weight hanging beneath them.\n\nThose vertical suspenders fasten upward to the bridge's two massive main cables, which sweep in wide curves above the roadway from shore to shore. Each suspender tugs downward on the main cable above it, feeding the weight of its section of deck into the continuous line of steel. Hanging freely between high supports, the main cable channels that downward force along its own curved path as immense internal tension. Under the roughly uniform weight of the deck, the main cables settle into a parabolic curve, turning a vertical load into a combination of downward and sideways pull. The steel wires bundled inside those cables are extraordinarily strong in tension, allowing them to sustain forces far greater than the weight of the deck alone.\n\nAt the highest points along the crossing, the main cables pass over heavy curved steel housings called saddles mounted atop the bridge towers. Where the cables change direction over the saddles, their tension resolves into a powerful vertical push straight down on the towers and a horizontal pull stretching toward the ends of the bridge. Under ordinary conditions, the horizontal pull from the center span is matched by an equal pull from the side span on the opposite side of the tower, canceling each other out horizontally. What remains is primarily a massive vertical force, which the towers absorb entirely in compression. Carrying the combined weight of the deck, traffic, suspenders, and main cables, the tower legs funnel that crushing load straight down through deep underwater piers or concrete footings until it rests safely on bedrock or dense earth.\n\nThe horizontal tension running through the main cables still has to be stopped before the bridge can stand. Beyond the towers, the cables descend sharply as backstays toward the land on either side of the crossing. At each end, they enter an anchorage, a colossal structure designed specifically to hold the ends of the cables fast against the relentless pull trying to drag them toward the water. Inside an anchorage, the main cable splays open into individual strands secured to steel bars buried deep within concrete. If the ground is soft, the anchorage relies on the sheer dead weight of an enormous concrete block to resist sliding or tipping, pushing the force downward into the soil through friction and bearing pressure. Where solid rock is available, the cables are instead anchored into concrete-filled tunnels drilled into the hillside. Through this unbroken chain\u2014tension climbing from suspenders into main cables, compression driving down through the towers, and massive resistance locked inside the anchorages\u2014the weight of the open span is quietly returned to the solid ground.",
+ "reasoning_chars": 1384,
+ "usage": {
+  "prompt_tokens": 72,
+  "completion_tokens": 1711,
+  "total_tokens": 1783,
+  "prompt_tokens_details": {
+   "cached_tokens": 0
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 1056,
+   "image_tokens": 0,
+   "audio_tokens": 0
+  }
+ },
+ "finish": "stop",
+ "t_first_delta": 1.5376135278493166,
+ "t_first_content": 6.436972178984433,
+ "t_total": 10.06663810601458,
+ "cost": 0.016175625
+}

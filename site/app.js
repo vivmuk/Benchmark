@@ -36,7 +36,7 @@
       title: 'Tokens per second',
       q: 'How fast does the text actually arrive?',
       lede: 'How fast does text actually arrive? Same 500-word writing task for every model, streamed, three runs.',
-      how: 'Tokens per second = billed output tokens (including hidden reasoning tokens) divided by total wall-clock seconds from request to last token. The figure is the median of three runs; the range shows the slowest and fastest run. Time to first word is how long you wait before visible text starts. Measured from one machine on one evening, so treat it as a snapshot. The catalogue-wide version of these measurements, across all 144 text models, is the Speed lab tab.'
+      how: 'Tokens per second = billed output tokens (including hidden reasoning tokens) divided by total wall-clock seconds from request to last token. The figure is the median of three runs; the range shows the slowest and fastest run. Time to first word is how long you wait before visible text starts. Measured from one machine on one evening, so treat it as a snapshot. The catalogue-wide version of these measurements, across all ' + ((window.SPEEDLAB && window.SPEEDLAB.catalog) || 145) + ' text models, is the Speed lab tab.'
     },
     value: {
       title: 'Value per token',

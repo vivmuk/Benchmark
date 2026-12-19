@@ -42,6 +42,7 @@ MODELS = [
     "qwen-4-35b-a3b",
     "openai-gpt-63-astra",
     "deepseek-v4-1-flash-1214",
+    "gemini-helium",
 ]
 ICONS = [("qwen", "qwen-color"), ("gemini", "gemini-color"), ("glm", "zai"), ("claude", "claude-color"),
          ("deepseek", "deepseek-color"), ("openai", "openai"), ("kimi", "kimi-color"),

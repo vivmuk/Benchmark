@@ -39,6 +39,9 @@ if (mode === 'frames') {
   try { writeFileSync(`${out}-meta.json`, box.result.value || '{}'); } catch {}
 } else {
   // scroll the whole page first so scroll-triggered reveals have fired, then capture all of it
+  // (pages often set scroll-behavior: smooth, which makes the stepped scrollTo calls below
+  // animate and get interrupted before reaching the lower sections)
+  await cdp('Runtime.evaluate', { expression: "document.documentElement.style.scrollBehavior='auto'" });
   const h = async () => (await cdp('Runtime.evaluate', { expression: 'Math.max(document.documentElement.scrollHeight, document.body ? document.body.scrollHeight : 0)', returnByValue: true })).result.value;
   let height = await h();
   for (let y = 0; y < height; y += 600) { await cdp('Runtime.evaluate', { expression: `window.scrollTo(0, ${y})` }); await sleep(120); }

@@ -1,0 +1,948 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Andean Alpaca Walk</title>
+<style>
+  * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+  }
+
+  html, body {
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    background: #1e1b2e;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  #stage {
+    width: 100vw;
+    height: 100vh;
+    max-width: 1280px;
+    max-height: 720px;
+    display: block;
+    box-shadow: 0 24px 80px rgba(0, 0, 0, 0.55);
+  }
+
+  @media (min-aspect-ratio: 16/9) {
+    #stage {
+      width: auto;
+      height: 100vh;
+      max-width: none;
+      max-height: none;
+    }
+  }
+
+  @media (max-aspect-ratio: 16/9) {
+    #stage {
+      width: 100vw;
+      height: auto;
+      max-width: none;
+      max-height: none;
+    }
+  }
+</style>
+</head>
+<body>
+
+<svg id="stage" viewBox="0 0 1280 720" width="1280" height="720" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <!-- Sky gradient (golden hour in the Andes) -->
+    <linearGradient id="skyGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#354672"/>
+      <stop offset="28%" stop-color="#6d6a98"/>
+      <stop offset="56%" stop-color="#c98b88"/>
+      <stop offset="78%" stop-color="#f2b97e"/>
+      <stop offset="100%" stop-color="#fce1a6"/>
+    </linearGradient>
+
+    <!-- Sun glow -->
+    <radialGradient id="sunGlow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#fff8d6" stop-opacity="1"/>
+      <stop offset="20%" stop-color="#ffe7a0" stop-opacity="0.85"/>
+      <stop offset="50%" stop-color="#f7b267" stop-opacity="0.28"/>
+      <stop offset="100%" stop-color="#f7b267" stop-opacity="0"/>
+    </radialGradient>
+
+    <!-- Cloud gradient -->
+    <linearGradient id="cloudGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#fff2dd" stop-opacity="0.92"/>
+      <stop offset="100%" stop-color="#e8a894" stop-opacity="0.55"/>
+    </linearGradient>
+
+    <!-- Mountains -->
+    <linearGradient id="mtnFar" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#7c6e96"/>
+      <stop offset="100%" stop-color="#b48d9e"/>
+    </linearGradient>
+
+    <linearGradient id="mtnSnow" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#fff4e4" stop-opacity="0.95"/>
+      <stop offset="100%" stop-color="#f0c2a8" stop-opacity="0.72"/>
+    </linearGradient>
+
+    <linearGradient id="mtnMid" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#6b5c7d"/>
+      <stop offset="100%" stop-color="#9e7a7e"/>
+    </linearGradient>
+
+    <linearGradient id="mtnMidLit" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#d59985"/>
+      <stop offset="100%" stop-color="#9c737d"/>
+    </linearGradient>
+
+    <!-- Hills -->
+    <linearGradient id="hillBack" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#8b9467"/>
+      <stop offset="100%" stop-color="#5d6f52"/>
+    </linearGradient>
+
+    <linearGradient id="hillMid" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#a5a45c"/>
+      <stop offset="100%" stop-color="#6d7b4b"/>
+    </linearGradient>
+
+    <linearGradient id="groundGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#b7ab5c"/>
+      <stop offset="22%" stop-color="#96924a"/>
+      <stop offset="58%" stop-color="#6f723c"/>
+      <stop offset="100%" stop-color="#48502e"/>
+    </linearGradient>
+
+    <linearGradient id="pathGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#d8be89" stop-opacity="0.65"/>
+      <stop offset="50%" stop-color="#c3a572" stop-opacity="0.5"/>
+      <stop offset="100%" stop-color="#9c8056" stop-opacity="0.25"/>
+    </linearGradient>
+
+    <!-- Alpaca fleece gradients -->
+    <linearGradient id="fleeceMain" x1="0.25" y1="0" x2="0.65" y2="1">
+      <stop offset="0%" stop-color="#fffdf8"/>
+      <stop offset="48%" stop-color="#f7efe3"/>
+      <stop offset="82%" stop-color="#e7d6c3"/>
+      <stop offset="100%" stop-color="#d4bea9"/>
+    </linearGradient>
+
+    <linearGradient id="fleeceNeck" x1="0" y1="0" x2="1" y2="0.6">
+      <stop offset="0%" stop-color="#ead9c7"/>
+      <stop offset="45%" stop-color="#f9f2e7"/>
+      <stop offset="100%" stop-color="#fffdf9"/>
+    </linearGradient>
+
+    <linearGradient id="fleeceHighlight" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.9"/>
+      <stop offset="100%" stop-color="#fff6e6" stop-opacity="0"/>
+    </linearGradient>
+
+    <linearGradient id="fleeceFar" x1="0" y1="0" x2="0.3" y2="1">
+      <stop offset="0%" stop-color="#dfcbb9"/>
+      <stop offset="100%" stop-color="#be9f8e"/>
+    </linearGradient>
+
+    <linearGradient id="faceGrad" x1="0" y1="0" x2="1" y2="0.8">
+      <stop offset="0%" stop-color="#f5eadc"/>
+      <stop offset="55%" stop-color="#e9d8c6"/>
+      <stop offset="100%" stop-color="#d6beaa"/>
+    </linearGradient>
+
+    <linearGradient id="snoutGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#c9ab97"/>
+      <stop offset="100%" stop-color="#9e7f70"/>
+    </linearGradient>
+
+    <linearGradient id="hoofGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#4e4039"/>
+      <stop offset="100%" stop-color="#2c221e"/>
+    </linearGradient>
+
+    <linearGradient id="earInnerGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#dfafa3"/>
+      <stop offset="100%" stop-color="#c78d83"/>
+    </linearGradient>
+
+    <!-- Soft ground shadow -->
+    <radialGradient id="shadowGrad" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#2d2e1b" stop-opacity="0.45"/>
+      <stop offset="65%" stop-color="#2d2e1b" stop-opacity="0.18"/>
+      <stop offset="100%" stop-color="#2d2e1b" stop-opacity="0"/>
+    </radialGradient>
+
+    <!-- Subtle warm vignette -->
+    <radialGradient id="vignette" cx="50%" cy="48%" r="72%">
+      <stop offset="65%" stop-color="#000" stop-opacity="0"/>
+      <stop offset="100%" stop-color="#281e2c" stop-opacity="0.28"/>
+    </radialGradient>
+
+    <filter id="softBlur" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="2.5"/>
+    </filter>
+  </defs>
+
+  <!-- SKY -->
+  <rect x="0" y="0" width="1280" height="720" fill="url(#skyGrad)"/>
+
+  <!-- SUN -->
+  <g transform="translate(960, 265)">
+    <circle r="240" fill="url(#sunGlow)"/>
+    <circle r="48" fill="#fff7da" opacity="0.96"/>
+    <circle r="44" fill="#fffdf0"/>
+  </g>
+
+  <!-- CLOUDS LAYER -->
+  <g id="clouds"></g>
+
+  <!-- DISTANT ANDES MOUNTAINS -->
+  <g id="mountainsFar"></g>
+
+  <!-- MID ANDES MOUNTAINS -->
+  <g id="mountainsMid"></g>
+
+  <!-- ATMOSPHERIC HAZE -->
+  <rect x="0" y="290" width="1280" height="170" fill="url(#skyGrad)" opacity="0.22"/>
+
+  <!-- PARALLAX HILLS -->
+  <g id="hillsBack"></g>
+  <g id="hillsMid"></g>
+
+  <!-- GROUND -->
+  <rect x="0" y="485" width="1280" height="235" fill="url(#groundGrad)"/>
+  <path d="M 0 518 Q 320 510 640 520 T 1280 516 L 1280 578 Q 960 588 640 576 T 0 582 Z" fill="url(#pathGrad)"/>
+
+  <!-- BACKGROUND GRASS & FLOWERS -->
+  <g id="grassBack"></g>
+
+  <!-- ALPACA SHADOW -->
+  <ellipse id="alpacaShadow" cx="635" cy="548" rx="122" ry="16" fill="url(#shadowGrad)"/>
+
+  <!-- ALPACA -->
+  <g id="alpacaRoot" transform="translate(0, 0)">
+    <!-- Far legs (drawn behind torso) -->
+    <g id="legFarRear"></g>
+    <g id="legFarFront"></g>
+
+    <!-- Torso & tail group -->
+    <g id="bodyGroup">
+      <!-- Fluffy Tail -->
+      <g id="tailGroup">
+        <path d="M 526 382
+                 C 502 380, 488 398, 494 422
+                 C 498 438, 514 446, 526 438
+                 C 535 432, 538 415, 536 398 Z"
+              fill="url(#fleeceMain)" stroke="#d9c3ad" stroke-width="1.5"/>
+        <path d="M 505 394 C 498 404, 498 418, 506 426" fill="none" stroke="#fffdf8" stroke-width="4" stroke-linecap="round" opacity="0.8"/>
+      </g>
+
+      <!-- Main Fluffy Fleece Torso -->
+      <path id="torsoShape"
+            d="M 548 362
+               C 532 365, 520 378, 522 396
+               C 514 410, 518 428, 530 436
+               C 538 450, 558 456, 574 448
+               C 590 458, 614 460, 632 450
+               C 650 459, 674 456, 690 446
+               C 708 452, 728 442, 732 424
+               C 744 412, 744 390, 734 376
+               C 732 358, 716 346, 698 350
+               C 684 340, 662 342, 648 350
+               C 632 340, 608 342, 594 352
+               C 578 344, 558 350, 548 362 Z"
+            fill="url(#fleeceMain)" stroke="#d9c3ad" stroke-width="1.5" stroke-linejoin="round"/>
+
+      <!-- Sunlit back fleece highlights -->
+      <path d="M 556 364
+               C 570 350, 592 350, 606 359
+               C 620 347, 646 346, 660 357
+               C 676 345, 700 346, 714 359"
+            fill="none" stroke="url(#fleeceHighlight)" stroke-width="7" stroke-linecap="round"/>
+
+      <!-- Soft fluffy curl accents on side -->
+      <g fill="none" stroke="#dcc6b0" stroke-width="2" stroke-linecap="round" opacity="0.65">
+        <path d="M 558 408 C 564 416, 576 415, 581 407"/>
+        <path d="M 594 420 C 602 428, 616 426, 622 418"/>
+        <path d="M 636 412 C 644 421, 658 419, 664 410"/>
+        <path d="M 674 424 C 682 431, 694 429, 700 421"/>
+        <path d="M 612 382 C 620 390, 634 388, 639 380"/>
+        <path d="M 660 384 C 668 391, 680 390, 686 382"/>
+        <path d="M 568 380 C 574 387, 586 386, 591 378"/>
+      </g>
+
+      <!-- Warm shaded belly rim -->
+      <path d="M 548 438 C 572 452, 612 454, 650 448 C 682 446, 710 440, 722 424"
+            fill="none" stroke="#c9b09a" stroke-width="3" stroke-linecap="round" opacity="0.35"/>
+
+      <!-- Neck & Head group -->
+      <g id="neckGroup">
+        <!-- Long Fluffy Neck -->
+        <path d="M 684 366
+                 C 686 332, 696 290, 706 250
+                 C 708 238, 720 228, 735 230
+                 C 750 232, 756 244, 754 258
+                 C 748 296, 742 336, 738 378
+                 C 736 392, 722 400, 706 394
+                 C 692 389, 683 378, 684 366 Z"
+              fill="url(#fleeceNeck)" stroke="#d9c3ad" stroke-width="1.5"/>
+
+        <!-- Front sunlit neck highlight -->
+        <path d="M 744 252 C 742 290, 736 328, 732 364"
+              fill="none" stroke="#ffffff" stroke-width="6" stroke-linecap="round" opacity="0.72"/>
+
+        <!-- Fluffy chest mane tuft -->
+        <path d="M 730 330
+                 C 746 336, 750 352, 742 366
+                 C 750 374, 748 390, 734 396
+                 C 728 408, 712 410, 702 400"
+              fill="url(#fleeceMain)" stroke="#d9c3ad" stroke-width="1.2"/>
+
+        <!-- Soft curl texture on neck -->
+        <g fill="none" stroke="#dcc6b0" stroke-width="1.8" stroke-linecap="round" opacity="0.6">
+          <path d="M 706 306 C 712 312, 722 311, 726 304"/>
+          <path d="M 712 276 C 718 282, 728 281, 732 274"/>
+          <path d="M 699 338 C 706 345, 716 344, 721 337"/>
+        </g>
+
+        <!-- Head Group -->
+        <g id="headGroup">
+          <!-- Far Ear -->
+          <g id="earFar">
+            <path d="M 728 228
+                     C 724 206, 726 184, 735 178
+                     C 742 174, 746 190, 744 218 Z"
+                  fill="url(#fleeceFar)" stroke="#bfa491" stroke-width="1.2"/>
+          </g>
+
+          <!-- Head base -->
+          <path d="M 705 234
+                   C 702 218, 715 206, 734 206
+                   C 748 206, 758 214, 766 226
+                   C 778 232, 788 242, 788 252
+                   C 788 262, 778 268, 762 266
+                   C 748 265, 734 264, 722 260
+                   C 710 256, 704 246, 705 234 Z"
+                fill="url(#faceGrad)" stroke="#d2baa4" stroke-width="1.2"/>
+
+          <!-- Snout / Muzzle -->
+          <path d="M 762 238
+                   C 776 238, 788 243, 789 252
+                   C 789 261, 778 266, 765 264
+                   C 758 262, 756 254, 756 248
+                   C 756 242, 758 238, 762 238 Z"
+                fill="url(#snoutGrad)" opacity="0.52"/>
+
+          <!-- Cute Nose -->
+          <path d="M 782 246 C 786 246, 788 249, 786 252 C 784 254, 780 253, 779 250 C 779 248, 780 246, 782 246 Z"
+                fill="#4a3933"/>
+
+          <!-- Gentle Smile -->
+          <path d="M 785 253 C 782 259, 774 261, 766 258"
+                fill="none" stroke="#5d4840" stroke-width="1.6" stroke-linecap="round"/>
+
+          <!-- Soft Rosy Cheek -->
+          <ellipse cx="752" cy="249" rx="7" ry="4" fill="#df9d90" opacity="0.3"/>
+
+          <!-- Eye -->
+          <g id="eyeGroup" transform="translate(748, 232)">
+            <ellipse id="eyeBall" cx="0" cy="0" rx="5.2" ry="5.5" fill="#2c2220"/>
+            <circle cx="1.8" cy="-1.8" r="1.8" fill="#ffffff"/>
+            <circle cx="-1.5" cy="1.8" r="0.8" fill="#ffffff" opacity="0.7"/>
+            <!-- Soft upper eyelash -->
+            <path d="M -5.8 -1.5 C -2 -6.5, 4 -6.2, 6.2 -1.2"
+                  fill="none" stroke="#3c2f2c" stroke-width="1.8" stroke-linecap="round"/>
+          </g>
+
+          <!-- Eyelid (for blinking) -->
+          <path id="eyeLid" d="M 742 232 Q 748 236 754 232"
+                fill="none" stroke="#4a3a35" stroke-width="2" stroke-linecap="round" opacity="0"/>
+
+          <!-- Fluffy Topknot / Bangs -->
+          <path d="M 702 234
+                   C 694 226, 696 212, 708 208
+                   C 710 198, 724 194, 734 202
+                   C 744 196, 756 202, 756 214
+                   C 746 212, 736 216, 728 224
+                   C 720 220, 710 226, 702 234 Z"
+                fill="url(#fleeceMain)" stroke="#d9c3ad" stroke-width="1.2" stroke-linejoin="round"/>
+          <path d="M 712 208 C 722 200, 736 200, 744 208"
+                fill="none" stroke="#ffffff" stroke-width="3.5" stroke-linecap="round" opacity="0.8"/>
+
+          <!-- Near Ear -->
+          <g id="earNear">
+            <path d="M 715 224
+                     C 706 202, 706 180, 716 174
+                     C 724 170, 732 186, 732 216
+                     C 726 222, 719 224, 715 224 Z"
+                  fill="url(#fleeceMain)" stroke="#d2baa4" stroke-width="1.2"/>
+            <path d="M 717 215
+                     C 712 199, 712 186, 717 182
+                     C 722 180, 726 192, 725 212 Z"
+                  fill="url(#earInnerGrad)" opacity="0.72"/>
+          </g>
+        </g>
+      </g>
+    </g>
+
+    <!-- Near legs (drawn in front of torso) -->
+    <g id="legNearRear"></g>
+    <g id="legNearFront"></g>
+  </g>
+
+  <!-- FOREGROUND GRASS & FLOWERS -->
+  <g id="grassFront"></g>
+
+  <!-- GOLDEN FLOATING POLLEN / DUST MOTES -->
+  <g id="motes"></g>
+
+  <!-- VIGNETTE -->
+  <rect x="0" y="0" width="1280" height="720" fill="url(#vignette)" pointer-events="none"/>
+</svg>
+
+<script>
+(() => {
+  const SVG_NS = "http://www.w3.org/2000/svg";
+  const el = (tag, attrs = {}, parent = null) => {
+    const node = document.createElementNS(SVG_NS, tag);
+    for (const [k, v] of Object.entries(attrs)) {
+      node.setAttribute(k, v);
+    }
+    if (parent) parent.appendChild(node);
+    return node;
+  };
+
+  // Deterministic pseudo-random helper for repeatable tasteful layout
+  let seed = 42;
+  const rand = () => {
+    seed = (seed * 16807) % 2147483647;
+    return (seed - 1) / 2147483646;
+  };
+
+  // -------------------------------------------------------
+  // 1. CLOUDS
+  // -------------------------------------------------------
+  const cloudsGroup = document.getElementById("clouds");
+  const clouds = [];
+  const cloudConfigs = [
+    { x: 160, y: 112, s: 1.05, v: 6 },
+    { x: 520, y: 84, s: 0.78, v: 4.5 },
+    { x: 840, y: 132, s: 1.15, v: 7 },
+    { x: 1180, y: 96, s: 0.9, v: 5.2 },
+    { x: 340, y: 168, s: 0.65, v: 3.8 }
+  ];
+  for (const c of cloudConfigs) {
+    const g = el("g", { opacity: 0.88 }, cloudsGroup);
+    el("path", {
+      d: "M -90 12 C -90 -4, -68 -14, -48 -10 C -36 -30, -4 -34, 14 -16 C 32 -28, 62 -20, 68 0 C 86 2, 92 14, 78 20 L -78 20 C -92 20, -96 14, -90 12 Z",
+      fill: "url(#cloudGrad)"
+    }, g);
+    clouds.push({ node: g, x: c.x, y: c.y, s: c.s, v: c.v });
+  }
+
+  // -------------------------------------------------------
+  // 2. ANDES MOUNTAINS (seamless scrolling tiles, width = 1280)
+  // -------------------------------------------------------
+  const mtnFarGroup = document.getElementById("mountainsFar");
+  const mtnMidGroup = document.getElementById("mountainsMid");
+
+  function buildFarMountainsTile() {
+    const g = el("g");
+    // Silhouetted snow-capped Andean range
+    el("path", {
+      d: "M 0 430 L 0 330 L 95 255 L 185 318 L 310 198 L 430 302 L 545 248 L 650 315 L 790 185 L 930 296 L 1060 228 L 1185 308 L 1280 265 L 1280 430 Z",
+      fill: "url(#mtnFar)"
+    }, g);
+
+    // Sunlit snow caps on right/facing side
+    const snowCaps = [
+      "M 95 255 L 128 282 L 108 284 L 94 274 L 78 286 L 68 278 Z",
+      "M 310 198 L 368 248 L 340 250 L 320 232 L 302 252 L 284 240 L 266 242 Z",
+      "M 545 248 L 588 278 L 564 282 L 545 268 L 525 280 Z",
+      "M 790 185 L 854 238 L 824 242 L 802 222 L 784 240 L 762 232 L 742 235 Z",
+      "M 1060 228 L 1110 266 L 1085 268 L 1062 252 L 1038 265 L 1020 258 Z"
+    ];
+    for (const d of snowCaps) {
+      el("path", { d, fill: "url(#mtnSnow)" }, g);
+    }
+    return g;
+  }
+
+  function buildMidMountainsTile() {
+    const g = el("g");
+    el("path", {
+      d: "M 0 465 L 0 382 L 140 302 L 280 375 L 445 288 L 620 380 L 760 322 L 940 390 L 1120 296 L 1280 382 L 1280 465 Z",
+      fill: "url(#mtnMid)"
+    }, g);
+
+    // Sunlit ridges facing the low sun on the right
+    const litFaces = [
+      "M 140 302 L 280 375 L 185 400 L 142 352 Z",
+      "M 445 288 L 620 380 L 505 398 L 448 345 Z",
+      "M 760 322 L 940 390 L 822 412 L 764 365 Z",
+      "M 1120 296 L 1280 382 L 1175 405 L 1120 355 Z"
+    ];
+    for (const d of litFaces) {
+      el("path", { d, fill: "url(#mtnMidLit)", opacity: 0.72 }, g);
+    }
+    return g;
+  }
+
+  const mtnFarTiles = [buildFarMountainsTile(), buildFarMountainsTile()];
+  mtnFarTiles.forEach(t => mtnFarGroup.appendChild(t));
+
+  const mtnMidTiles = [buildMidMountainsTile(), buildMidMountainsTile()];
+  mtnMidTiles.forEach(t => mtnMidGroup.appendChild(t));
+
+  // -------------------------------------------------------
+  // 3. ROLLING HILLS (seamless scrolling tiles)
+  // -------------------------------------------------------
+  const hillsBackGroup = document.getElementById("hillsBack");
+  const hillsMidGroup = document.getElementById("hillsMid");
+
+  function buildHillBackTile() {
+    const g = el("g");
+    el("path", {
+      d: "M 0 510 L 0 432 Q 160 388 320 426 T 640 420 T 960 436 T 1280 432 L 1280 510 Z",
+      fill: "url(#hillBack)"
+    }, g);
+    return g;
+  }
+
+  function buildHillMidTile() {
+    const g = el("g");
+    el("path", {
+      d: "M 0 520 L 0 462 Q 210 428 420 462 T 840 456 T 1280 462 L 1280 520 Z",
+      fill: "url(#hillMid)"
+    }, g);
+    return g;
+  }
+
+  const hillBackTiles = [buildHillBackTile(), buildHillBackTile()];
+  hillBackTiles.forEach(t => hillsBackGroup.appendChild(t));
+
+  const hillMidTiles = [buildHillMidTile(), buildHillMidTile()];
+  hillMidTiles.forEach(t => hillsMidGroup.appendChild(t));
+
+  // -------------------------------------------------------
+  // 4. GRASS, ICHU TUFTS, STONES & WILDFLOWERS
+  // -------------------------------------------------------
+  const grassBack = document.getElementById("grassBack");
+  const grassFront = document.getElementById("grassFront");
+
+  function createGrassTuft(x, y, scale, color) {
+    const g = el("g", { transform: `translate(${x}, ${y}) scale(${scale})` });
+    el("path", {
+      d: "M 0 0 C -3 -12, -10 -22, -14 -26 C -8 -20, -2 -10, 2 0 Z",
+      fill: color
+    }, g);
+    el("path", {
+      d: "M 0 0 C -1 -16, -2 -28, 0 -34 C 2 -26, 4 -12, 4 0 Z",
+      fill: color
+    }, g);
+    el("path", {
+      d: "M 2 0 C 6 -12, 12 -22, 17 -26 C 12 -18, 7 -10, 5 0 Z",
+      fill: color
+    }, g);
+    return g;
+  }
+
+  function createFlower(x, y, scale, petalColor) {
+    const g = el("g", { transform: `translate(${x}, ${y}) scale(${scale})` });
+    el("path", { d: "M 0 0 C -1 -8, 1 -16, 0 -22", stroke: "#5c703a", "stroke-width": 2, fill: "none" }, g);
+    el("circle", { cx: 0, cy: -22, r: 4.5, fill: petalColor }, g);
+    el("circle", { cx: 0, cy: -22, r: 2, fill: "#ffe27d" }, g);
+    return g;
+  }
+
+  const backProps = [];
+  for (let i = 0; i < 34; i++) {
+    const x = rand() * 1400;
+    const y = 492 + rand() * 34;
+    const scale = 0.45 + rand() * 0.45;
+    const color = rand() > 0.4 ? "#858947" : "#a99e52";
+    const node = createGrassTuft(x, y, scale, color);
+    grassBack.appendChild(node);
+    backProps.push({ node, x, y, scale, speedFactor: 0.72 });
+  }
+
+  // Scattered small pebbles on path
+  for (let i = 0; i < 16; i++) {
+    const x = rand() * 1400;
+    const y = 528 + rand() * 44;
+    const rx = 4 + rand() * 7;
+    const ry = 2 + rand() * 2.5;
+    const node = el("ellipse", {
+      cx: 0, cy: 0, rx, ry,
+      fill: rand() > 0.5 ? "#9c825f" : "#b89f78",
+      opacity: 0.75
+    }, grassBack);
+    backProps.push({ node, x, y, scale: 1, speedFactor: 1.0, isPebble: true });
+  }
+
+  const frontProps = [];
+  const flowerColors = ["#f7c1cc", "#ffe8a3", "#ffffff", "#f29fb5"];
+  for (let i = 0; i < 28; i++) {
+    const x = rand() * 1440;
+    const y = 582 + rand() * 98;
+    const scale = 0.75 + rand() * 0.75;
+    const color = rand() > 0.45 ? "#4a5a2c" : "#626e34";
+    const node = createGrassTuft(x, y, scale, color);
+    grassFront.appendChild(node);
+    frontProps.push({ node, x, y, scale, speedFactor: 1.15 + (y - 582) * 0.004 });
+  }
+
+  for (let i = 0; i < 14; i++) {
+    const x = rand() * 1440;
+    const y = 592 + rand() * 88;
+    const scale = 0.75 + rand() * 0.55;
+    const node = createFlower(x, y, scale, flowerColors[Math.floor(rand() * flowerColors.length)]);
+    grassFront.appendChild(node);
+    frontProps.push({ node, x, y, scale, speedFactor: 1.18 + (y - 582) * 0.004 });
+  }
+
+  // -------------------------------------------------------
+  // 5. GOLDEN FLOATING MOTES
+  // -------------------------------------------------------
+  const motesGroup = document.getElementById("motes");
+  const motes = [];
+  for (let i = 0; i < 26; i++) {
+    const m = {
+      x: rand() * 1280,
+      y: 180 + rand() * 440,
+      r: 1.2 + rand() * 2.4,
+      vx: -14 - rand() * 26,
+      phase: rand() * Math.PI * 2,
+      baseOp: 0.25 + rand() * 0.5
+    };
+    m.node = el("circle", { r: m.r, fill: "#fff2bd", opacity: m.baseOp }, motesGroup);
+    motes.push(m);
+  }
+
+  // -------------------------------------------------------
+  // 6. ALPACA LEGS (2-bone Inverse Kinematics!)
+  // -------------------------------------------------------
+  const legs = [
+    {
+      id: "legFarRear",
+      hipX: 562, hipY: 422,
+      L1: 66, L2: 64,
+      bendDir: -1, // hock angles backward
+      phase: 0.0,
+      isFar: true,
+      upperWidth: 34, lowerWidth: 16
+    },
+    {
+      id: "legFarFront",
+      hipX: 696, hipY: 420,
+      L1: 66, L2: 66,
+      bendDir: -1, // slight backward knee/elbow
+      phase: 0.36,
+      isFar: true,
+      upperWidth: 30, lowerWidth: 15
+    },
+    {
+      id: "legNearRear",
+      hipX: 576, hipY: 424,
+      L1: 66, L2: 64,
+      bendDir: -1,
+      phase: 0.5,
+      isFar: false,
+      upperWidth: 36, lowerWidth: 16.5
+    },
+    {
+      id: "legNearFront",
+      hipX: 708, hipY: 422,
+      L1: 66, L2: 66,
+      bendDir: -1,
+      phase: 0.86,
+      isFar: false,
+      upperWidth: 32, lowerWidth: 15.5
+    }
+  ];
+
+  for (const leg of legs) {
+    const g = document.getElementById(leg.id);
+    const fillMain = leg.isFar ? "url(#fleeceFar)" : "url(#fleeceMain)";
+    const strokeCol = leg.isFar ? "#b69887" : "#d4bea9";
+
+    // Lower leg bone
+    leg.lowerPath = el("line", {
+      stroke: fillMain,
+      "stroke-width": leg.lowerWidth,
+      "stroke-linecap": "round"
+    }, g);
+
+    // Subtle lower leg outline for depth
+    leg.lowerOutline = el("line", {
+      stroke: strokeCol,
+      "stroke-width": leg.lowerWidth + 2,
+      "stroke-linecap": "round",
+      opacity: 0.55
+    }, g);
+    g.insertBefore(leg.lowerOutline, leg.lowerPath);
+
+    // Upper fluffy leg (thigh / shoulder wool)
+    leg.upperOutline = el("line", {
+      stroke: strokeCol,
+      "stroke-width": leg.upperWidth + 2,
+      "stroke-linecap": "round",
+      opacity: 0.55
+    }, g);
+    leg.upperPath = el("line", {
+      stroke: fillMain,
+      "stroke-width": leg.upperWidth,
+      "stroke-linecap": "round"
+    }, g);
+
+    // Cute knee/hock wool puff
+    leg.jointPuff = el("circle", {
+      r: leg.lowerWidth * 0.56,
+      fill: fillMain
+    }, g);
+
+    // Hoof
+    leg.hoof = el("path", {
+      d: "M -8 -2 L 8 -2 L 10 8 C 6 10, -6 10, -9 8 Z",
+      fill: "url(#hoofGrad)"
+    }, g);
+  }
+
+  function solveIK(hx, hy, fx, fy, L1, L2, bendDir) {
+    let dx = fx - hx;
+    let dy = fy - hy;
+    let dist = Math.hypot(dx, dy);
+    const maxDist = (L1 + L2) * 0.992;
+    const minDist = Math.abs(L1 - L2) + 2;
+    if (dist > maxDist) {
+      dx = (dx / dist) * maxDist;
+      dy = (dy / dist) * maxDist;
+      dist = maxDist;
+    } else if (dist < minDist) {
+      dist = minDist;
+    }
+    const baseAngle = Math.atan2(dy, dx);
+    const cosA = (L1 * L1 + dist * dist - L2 * L2) / (2 * L1 * dist);
+    const angleA = Math.acos(Math.max(-1, Math.min(1, cosA)));
+    const jointAngle = baseAngle - bendDir * angleA;
+    const jx = hx + Math.cos(jointAngle) * L1;
+    const jy = hy + Math.sin(jointAngle) * L1;
+    return { jx, jy, fx: hx + dx, fy: hy + dy };
+  }
+
+  // Smooth walking foot trajectory (stance moves backward linearly, swing lifts in graceful arc)
+  function footTrajectory(phase, strideLen, liftHeight) {
+    const p = ((phase % 1) + 1) % 1;
+    const stanceRatio = 0.62;
+    if (p < stanceRatio) {
+      // Foot on ground moving from +stride/2 to -stride/2
+      const t = p / stanceRatio;
+      return {
+        x: strideLen * (0.5 - t),
+        y: 0,
+        tilt: 0
+      };
+    } else {
+      // Foot swinging forward in air
+      const t = (p - stanceRatio) / (1 - stanceRatio);
+      const smooth = t * t * (3 - 2 * t);
+      const x = strideLen * (-0.5 + smooth);
+      const lift = Math.sin(t * Math.PI);
+      const y = -liftHeight * Math.pow(lift, 0.85);
+      const tilt = Math.sin(t * Math.PI * 2) * 14;
+      return { x, y, tilt };
+    }
+  }
+
+  // -------------------------------------------------------
+  // 7. ANIMATION LOOP
+  // -------------------------------------------------------
+  const bodyGroup = document.getElementById("bodyGroup");
+  const neckGroup = document.getElementById("neckGroup");
+  const headGroup = document.getElementById("headGroup");
+  const tailGroup = document.getElementById("tailGroup");
+  const earNear = document.getElementById("earNear");
+  const earFar = document.getElementById("earFar");
+  const eyeGroup = document.getElementById("eyeGroup");
+  const eyeLid = document.getElementById("eyeLid");
+  const shadow = document.getElementById("alpacaShadow");
+
+  const GROUND_Y = 542;
+  const STRIDE_LEN = 74;
+  const LIFT_HEIGHT = 24;
+  const WALK_FREQ = 0.88; // cycles per second (calm, unhurried alpaca stroll)
+  const GROUND_SPEED = (STRIDE_LEN * WALK_FREQ) / 0.62; // matches stance speed exactly -> zero foot sliding!
+
+  let worldScroll = 0;
+  let walkPhase = 0;
+  let lastTime = performance.now();
+  let blinkTimer = 2.6;
+  let blinkState = 0;
+
+  function wrapTile(x, width = 1280) {
+    return ((x % width) + width) % width;
+  }
+
+  function animate(now) {
+    const dt = Math.min(0.05, (now - lastTime) / 1000);
+    lastTime = now;
+
+    walkPhase = (walkPhase + dt * WALK_FREQ) % 1000;
+    worldScroll += dt * GROUND_SPEED;
+
+    // -- Clouds --
+    for (const c of clouds) {
+      c.x -= (c.v + GROUND_SPEED * 0.04) * dt;
+      if (c.x < -160) c.x = 1440;
+      c.node.setAttribute("transform", `translate(${c.x.toFixed(1)}, ${c.y}) scale(${c.s})`);
+    }
+
+    // -- Parallax Mountains & Hills --
+    const mtnFarX = -wrapTile(worldScroll * 0.06, 1280);
+    mtnFarTiles[0].setAttribute("transform", `translate(${mtnFarX.toFixed(1)}, 0)`);
+    mtnFarTiles[1].setAttribute("transform", `translate(${(mtnFarX + 1280).toFixed(1)}, 0)`);
+
+    const mtnMidX = -wrapTile(worldScroll * 0.14, 1280);
+    mtnMidTiles[0].setAttribute("transform", `translate(${mtnMidX.toFixed(1)}, 0)`);
+    mtnMidTiles[1].setAttribute("transform", `translate(${(mtnMidX + 1280).toFixed(1)}, 0)`);
+
+    const hillBackX = -wrapTile(worldScroll * 0.28, 1280);
+    hillBackTiles[0].setAttribute("transform", `translate(${hillBackX.toFixed(1)}, 0)`);
+    hillBackTiles[1].setAttribute("transform", `translate(${(hillBackX + 1280).toFixed(1)}, 0)`);
+
+    const hillMidX = -wrapTile(worldScroll * 0.48, 1280);
+    hillMidTiles[0].setAttribute("transform", `translate(${hillMidX.toFixed(1)}, 0)`);
+    hillMidTiles[1].setAttribute("transform", `translate(${(hillMidX + 1280).toFixed(1)}, 0)`);
+
+    // -- Ground Grass, Pebbles, Flowers --
+    for (const p of backProps) {
+      p.x -= GROUND_SPEED * p.speedFactor * dt;
+      if (p.x < -60) p.x += 1400;
+      if (p.isPebble) {
+        p.node.setAttribute("transform", `translate(${p.x.toFixed(1)}, ${p.y})`);
+      } else {
+        const sway = Math.sin(now * 0.002 + p.y) * 2.2;
+        p.node.setAttribute("transform", `translate(${p.x.toFixed(1)}, ${p.y}) scale(${p.scale}) skewX(${sway.toFixed(1)})`);
+      }
+    }
+
+    for (const p of frontProps) {
+      p.x -= GROUND_SPEED * p.speedFactor * dt;
+      if (p.x < -60) p.x += 1440;
+      const sway = Math.sin(now * 0.0025 + p.y * 0.4) * 3.0;
+      p.node.setAttribute("transform", `translate(${p.x.toFixed(1)}, ${p.y}) scale(${p.scale}) skewX(${sway.toFixed(1)})`);
+    }
+
+    // -- Golden Motes --
+    for (const m of motes) {
+      m.x += (m.vx - GROUND_SPEED * 0.15) * dt;
+      if (m.x < -20) m.x = 1300;
+      const y = m.y + Math.sin(now * 0.0016 + m.phase) * 14;
+      const op = m.baseOp * (0.65 + 0.35 * Math.sin(now * 0.0025 + m.phase));
+      m.node.setAttribute("cx", m.x.toFixed(1));
+      m.node.setAttribute("cy", y.toFixed(1));
+      m.node.setAttribute("opacity", op.toFixed(2));
+    }
+
+    // -- Alpaca Body Motion (secondary animation) --
+    const tau = Math.PI * 2;
+    const bodyBob = Math.sin(walkPhase * tau * 2 - 0.5) * 4.5;
+    const bodyPitch = Math.sin(walkPhase * tau * 2 + 0.6) * 1.1;
+
+    bodyGroup.setAttribute(
+      "transform",
+      `translate(0, ${bodyBob.toFixed(2)}) rotate(${bodyPitch.toFixed(2)}, 635, 410)`
+    );
+
+    // Characteristic graceful neck sway & subtle head counter-bob
+    const neckSway = Math.sin(walkPhase * tau * 2 - 1.2) * 2.4 + Math.sin(walkPhase * tau) * 0.8;
+    neckGroup.setAttribute("transform", `rotate(${neckSway.toFixed(2)}, 710, 368)`);
+
+    const headBob = Math.sin(walkPhase * tau * 2 - 1.9) * 2.6;
+    headGroup.setAttribute("transform", `rotate(${headBob.toFixed(2)}, 730, 240)`);
+
+    // Gentle ear bounce
+    const earBounce = Math.sin(walkPhase * tau * 2 - 2.3) * 3.8;
+    earNear.setAttribute("transform", `rotate(${earBounce.toFixed(2)}, 722, 220)`);
+    earFar.setAttribute("transform", `rotate(${(earBounce * 0.75).toFixed(2)}, 736, 220)`);
+
+    // Tail bob
+    const tailSwing = Math.sin(walkPhase * tau * 2 - 0.8) * 5.2;
+    tailGroup.setAttribute("transform", `rotate(${tailSwing.toFixed(2)}, 532, 386)`);
+
+    // Soft ground shadow subtly breathes with body height
+    const shadowScale = 1 - bodyBob * 0.014;
+    shadow.setAttribute("rx", (122 * shadowScale).toFixed(1));
+    shadow.setAttribute("ry", (15.5 * shadowScale).toFixed(1));
+
+    // -- Occasional natural blink --
+    blinkTimer -= dt;
+    if (blinkTimer <= 0 && blinkState === 0) {
+      blinkState = 0.001;
+    }
+    if (blinkState > 0) {
+      blinkState += dt * 7.5;
+      if (blinkState < 1) {
+        const closed = Math.sin(blinkState * Math.PI);
+        eyeGroup.setAttribute("opacity", (1 - closed * 0.95).toFixed(2));
+        eyeLid.setAttribute("opacity", closed.toFixed(2));
+      } else {
+        blinkState = 0;
+        blinkTimer = 2.4 + Math.random() * 3.2;
+        eyeGroup.setAttribute("opacity", "1");
+        eyeLid.setAttribute("opacity", "0");
+      }
+    }
+
+    // -- Solve IK for all 4 legs --
+    for (const leg of legs) {
+      const foot = footTrajectory(walkPhase + leg.phase, STRIDE_LEN, LIFT_HEIGHT);
+      const hx = leg.hipX;
+      const hy = leg.hipY + bodyBob * 0.85;
+      const fx = leg.hipX + foot.x;
+      const fy = GROUND_Y + foot.y;
+
+      const ik = solveIK(hx, hy, fx, fy, leg.L1, leg.L2, leg.bendDir);
+
+      // Update upper leg
+      leg.upperOutline.setAttribute("x1", hx.toFixed(1));
+      leg.upperOutline.setAttribute("y1", hy.toFixed(1));
+      leg.upperOutline.setAttribute("x2", ik.jx.toFixed(1));
+      leg.upperOutline.setAttribute("y2", ik.jy.toFixed(1));
+
+      leg.upperPath.setAttribute("x1", hx.toFixed(1));
+      leg.upperPath.setAttribute("y1", hy.toFixed(1));
+      leg.upperPath.setAttribute("x2", ik.jx.toFixed(1));
+      leg.upperPath.setAttribute("y2", ik.jy.toFixed(1));
+
+      // Update lower leg
+      leg.lowerOutline.setAttribute("x1", ik.jx.toFixed(1));
+      leg.lowerOutline.setAttribute("y1", ik.jy.toFixed(1));
+      leg.lowerOutline.setAttribute("x2", ik.fx.toFixed(1));
+      leg.lowerOutline.setAttribute("y2", (ik.fy - 3).toFixed(1));
+
+      leg.lowerPath.setAttribute("x1", ik.jx.toFixed(1));
+      leg.lowerPath.setAttribute("y1", ik.jy.toFixed(1));
+      leg.lowerPath.setAttribute("x2", ik.fx.toFixed(1));
+      leg.lowerPath.setAttribute("y2", (ik.fy - 3).toFixed(1));
+
+      // Joint wool puff
+      leg.jointPuff.setAttribute("cx", ik.jx.toFixed(1));
+      leg.jointPuff.setAttribute("cy", ik.jy.toFixed(1));
+
+      // Hoof
+      leg.hoof.setAttribute(
+        "transform",
+        `translate(${ik.fx.toFixed(1)}, ${ik.fy.toFixed(1)}) rotate(${foot.tilt.toFixed(1)})`
+      );
+    }
+
+    requestAnimationFrame(animate);
+  }
+
+  requestAnimationFrame(animate);
+})();
+</script>
+</body>
+</html>
