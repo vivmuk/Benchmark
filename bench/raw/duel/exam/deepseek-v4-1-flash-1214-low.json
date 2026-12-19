@@ -1,0 +1,20 @@
+{
+ "text": "{\n  \"p1\": 7.00357,\n  \"p2\": 2.22222,\n  \"p3\": 5480.32,\n  \"p4\": 30.0,\n  \"p5\": 2.19754,\n  \"p6\": 2.48,\n  \"p7\": 7.2,\n  \"p8\": 7546.05,\n  \"p9\": 10.0,\n  \"p10\": 548.387,\n  \"m1\": 0.71828,\n  \"m2\": 8,\n  \"m3\": 1,\n  \"m4\": 150,\n  \"m5\": \"5,2\",\n  \"m6\": \"1,2,3\",\n  \"m7\": 0.004525,\n  \"m8\": 0.5,\n  \"m9\": 31,\n  \"m10\": 24\n}",
+ "reasoning_chars": 7673,
+ "usage": {
+  "prompt_tokens": 866,
+  "completion_tokens": 3337,
+  "total_tokens": 4203,
+  "prompt_tokens_details": {
+   "cached_tokens": 0
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 3134
+  }
+ },
+ "finish": "stop",
+ "t_first_delta": 0.574840844143182,
+ "t_first_content": 18.78790767211467,
+ "t_total": 18.83053098502569,
+ "cost": 0.0021321
+}

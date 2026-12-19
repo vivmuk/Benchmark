@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>DeepSeek 1214 vs 1017 — three benchmarks</title>
+<style>
+:root{--ink:#0B1220;--muted:#44506B;--line:#E2E8F0;--surface:#F7F9FC;--accent:#D9542B;--blue:#1D68F5}
+*{box-sizing:border-box}
+body{margin:0;background:#fff;color:var(--ink);font:15px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif}
+.wrap{max-width:980px;margin:0 auto;padding:36px 22px 60px}
+h1{font-size:34px;line-height:1.12;letter-spacing:-.03em;margin:6px 0 10px}
+h2{font-size:20px;margin:38px 0 6px;letter-spacing:-.01em}
+p{margin:6px 0}
+.eyebrow{font:700 11px ui-monospace,Menlo,monospace;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.lede{color:var(--muted);max-width:70ch}
+.legend{display:flex;align-items:center;gap:6px;margin:18px 0 0;font-size:13px;color:var(--muted)}
+.sw{display:inline-block;width:10px;height:10px;border-radius:2px}
+.vs{font-size:14px;font-weight:400;color:#8C98AB;margin:0 2px}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:22px 0 4px}
+.card{border:1px solid var(--line);border-radius:10px;padding:16px}
+.card .k{font:700 10.5px ui-monospace,Menlo,monospace;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.card .v{font-size:26px;font-weight:700;letter-spacing:-.02em;margin-top:6px}
+.card .s{color:var(--muted);font-size:13px;margin-top:4px}
+.win{display:inline-block;color:#fff;border-radius:4px;padding:2px 7px;font:700 10.5px ui-monospace,Menlo,monospace;letter-spacing:.06em;margin-left:8px;vertical-align:3px}
+table{width:100%;border-collapse:collapse;margin:14px 0;font-size:14px}
+th,td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font:600 11px ui-monospace,Menlo,monospace;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);background:var(--surface)}
+td.ok{color:#0F8A5F;font-weight:600} td.no{color:#B3372F;font-weight:600}
+.metric{display:grid;grid-template-columns:150px 1fr 90px;gap:12px;align-items:center;margin:8px 0}
+.metric .lab{color:var(--muted);font-size:13px}
+.metric .num{font:600 14px ui-monospace,Menlo,monospace;text-align:right}
+svg.bar{width:100%;height:18px;display:block}
+.qid{font:600 12px ui-monospace,Menlo,monospace;color:var(--muted)}
+.subj{font-size:12px;color:var(--muted)} .qtxt{font-size:13px} .key{font:12px ui-monospace,Menlo,monospace;color:var(--muted)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:26px}
+.note{border-left:3px solid var(--line);padding-left:12px;color:var(--muted);font-size:13px;margin-top:18px}
+.chip{display:inline-block;border:1px solid var(--line);border-radius:999px;padding:3px 9px;font:12px ui-monospace,Menlo,monospace;margin:2px 6px 2px 0}
+.foot{margin-top:40px;border-top:1px solid var(--line);padding-top:14px;color:var(--muted);font-size:12px}
+@media(max-width:720px){.cards{grid-template-columns:1fr}.two{grid-template-columns:1fr}}
+</style></head><body><div class="wrap">
+<div class="eyebrow">BenchmarkViv · head-to-head</div>
+<h1>DeepSeek V4.1 Flash, one revision apart, on the same three tests</h1>
+<p class="lede">Identical prompts, identical output budgets, reasoning pinned to <code>low</code> on both. The exam answer key was never shown to either model; the code task was graded by six hidden assertions; the build task was graded by a fixed component checklist.</p>
+
+<p class="legend"><span class="sw" style="background:#D9542B"></span><strong>1214</strong> · new &nbsp;&nbsp;<span class="sw" style="background:#1D68F5"></span><strong>1017</strong> · previous</p>
+<div class="cards">
+  <div class="card"><div class="k">Closed-book exam</div><div class="v"><span style="color:#D9542B">30</span> <span class="vs">vs</span> <span style="color:#1D68F5">30</span><span style="font-size:14px;color:#44506B"> /30</span></div><div class="s">physics 15–15 · maths 15–15</div></div>
+  <div class="card"><div class="k">Code task (6 hidden tests)</div><div class="v"><span style="color:#D9542B">6</span> <span class="vs">vs</span> <span style="color:#1D68F5">6</span><span style="font-size:14px;color:#44506B"> /6</span></div><div class="s">merge_intervals, sorted, touching merges</div></div>
+  <div class="card"><div class="k">Build (component checklist)</div><div class="v"><span style="color:#D9542B">16</span> <span class="vs">vs</span> <span style="color:#1D68F5">13</span><span class="win" style="background:#D9542B">new</span></div><div class="s">light ops dashboard, one shot</div></div>
+</div>
+
+<h2>Exam: where each revision actually loses marks</h2>
+<p class="lede">Ten physics, ten maths, numeric answers only, 1–5% tolerance. Physics first: the new model ties 15–15; maths 15–15.</p>
+<div class="two">
+  <div>
+    <h3 style="font-size:13px;color:#44506B;margin:10px 0 4px">Physics /10</h3>
+    <div class="metric"><span class="lab">1214 · new</span><svg class="bar" viewBox="0 0 100 34" preserveAspectRatio="none" role="img"><rect x="0" y="8.5" width="100" height="17.0" fill="#EEF2F7"/><rect x="0" y="8.5" width="100.0" height="17.0" fill="#D9542B"/></svg><span class="num">15</span></div>
+    <div class="metric"><span class="lab">1017 · previous</span><svg class="bar" viewBox="0 0 100 34" preserveAspectRatio="none" role="img"><rect x="0" y="8.5" width="100" height="17.0" fill="#EEF2F7"/><rect x="0" y="8.5" width="100.0" height="17.0" fill="#1D68F5"/></svg><span class="num">15</span></div>
+  </div>
+  <div>
+    <h3 style="font-size:13px;color:#44506B;margin:10px 0 4px">Maths /10</h3>
+    <div class="metric"><span class="lab">1214 · new</span><svg class="bar" viewBox="0 0 100 34" preserveAspectRatio="none" role="img"><rect x="0" y="8.5" width="100" height="17.0" fill="#EEF2F7"/><rect x="0" y="8.5" width="100.0" height="17.0" fill="#D9542B"/></svg><span class="num">15</span></div>
+    <div class="metric"><span class="lab">1017 · previous</span><svg class="bar" viewBox="0 0 100 34" preserveAspectRatio="none" role="img"><rect x="0" y="8.5" width="100" height="17.0" fill="#EEF2F7"/><rect x="0" y="8.5" width="100.0" height="17.0" fill="#1D68F5"/></svg><span class="num">15</span></div>
+  </div>
+</div>
+
+<table><thead><tr><th>#</th><th>Subject</th><th>Question</th><th>Key</th><th>1214</th><th>1017</th></tr></thead><tbody>
+<tr><td class="qid">p1</td><td class="subj">physics</td><td class="qtxt">A 2.0 kg block starts from rest and slides 5.0 m along a frictionless 30-degree incline. What is its speed at the bottom, in m/s? Use g = 9.81 m/s^2.</td><td class="key">7.0036</td><td class="ok">7.0036</td><td class="ok">7.00357</td></tr><tr><td class="qid">p2</td><td class="subj">physics</td><td class="qtxt">A 12.0 V battery feeds a 3.0 ohm resistor in series with a parallel pair of 4.0 ohm and 6.0 ohm. What current, in amperes, flows from the battery?</td><td class="key">2.2222</td><td class="ok">2.2222</td><td class="ok">2.222222</td></tr><tr><td class="qid">p3</td><td class="subj">physics</td><td class="qtxt">Two moles of an ideal gas expand isothermally at 300 K to three times their volume. How much work, in joules, does the gas do? Use R = 8.314 J/(mol K).</td><td class="key">5480.32</td><td class="ok">5480.318</td><td class="ok">5480.318</td></tr><tr><td class="qid">p4</td><td class="subj">physics</td><td class="qtxt">A thin converging lens has focal length 10.0 cm. An object sits 15.0 cm in front of it. How far from the lens, in cm, is the image?</td><td class="key">30.0</td><td class="ok">30.0</td><td class="ok">30.0</td></tr><tr><td class="qid">p5</td><td class="subj">physics</td><td class="qtxt">What is the period, in seconds, of a simple pendulum 1.20 m long? Use g = 9.81 m/s^2.</td><td class="key">2.1976</td><td class="ok">2.1976</td><td class="ok">2.19754</td></tr><tr><td class="qid">p6</td><td class="subj">physics</td><td class="qtxt">What is the energy, in electronvolts, of a 500 nm photon? Use hc = 1240 eV nm.</td><td class="key">2.48</td><td class="ok">2.48</td><td class="ok">2.48</td></tr><tr><td class="qid">p7</td><td class="subj">physics</td><td class="qtxt">A 0.50 kg ball is dropped from 20.0 m and rebounds with coefficient of restitution 0.60. To what height, in metres, does it rebound?</td><td class="key">7.2</td><td class="ok">7.2</td><td class="ok">7.2</td></tr><tr><td class="qid">p8</td><td class="subj">physics</td><td class="qtxt">A satellite orbits Earth in a circle of radius 7.00e6 m. What is its orbital speed in m/s? Use GM = 3.986e14 m^3/s^2.</td><td class="key">7546.0</td><td class="ok">7546.05</td><td class="ok">7546.05</td></tr><tr><td class="qid">p9</td><td class="subj">physics</td><td class="qtxt">A 10 microfarad capacitor charged to 100 V discharges through a 1.0 kilohm resistor. How long, in milliseconds, until the voltage falls to 37 per cent of its initial value?</td><td class="key">10.0</td><td class="ok">9.9425</td><td class="ok">10.0</td></tr><tr><td class="qid">p10</td><td class="subj">physics</td><td class="qtxt">A train horn sounds at 500 Hz while approaching at 30.0 m/s. Taking the speed of sound as 340 m/s, what frequency in Hz does a stationary observer hear?</td><td class="key">548.39</td><td class="ok">548.3871</td><td class="ok">548.3870968</td></tr><tr><td class="qid">m1</td><td class="subj">maths</td><td class="qtxt">Evaluate the definite integral of x^2 e^x from 0 to 1. Give the exact value rounded to five decimals.</td><td class="key">0.71828</td><td class="ok">0.71828</td><td class="ok">0.71828</td></tr><tr><td class="qid">m2</td><td class="subj">maths</td><td class="qtxt">What is the determinant of the 3x3 matrix with rows [2,1,0], [1,3,1], [0,1,2]?</td><td class="key">8.0</td><td class="ok">8</td><td class="ok">8</td></tr><tr><td class="qid">m3</td><td class="subj">maths</td><td class="qtxt">What is the sum from n=1 to infinity of 1/(n(n+1))?</td><td class="key">1.0</td><td class="ok">1</td><td class="ok">1</td></tr><tr><td class="qid">m4</td><td class="subj">maths</td><td class="qtxt">How many onto (surjective) functions are there from a set of 5 elements to a set of 3 elements?</td><td class="key">150.0</td><td class="ok">150</td><td class="ok">150</td></tr><tr><td class="qid">m5</td><td class="subj">maths</td><td class="qtxt">Give the two eigenvalues of the matrix with rows [4,1], [2,3], largest first, separated by a comma.</td><td class="key">5,2</td><td class="ok">5,2</td><td class="ok">5,2</td></tr><tr><td class="qid">m6</td><td class="subj">maths</td><td class="qtxt">Give all real roots of x^3 - 6x^2 + 11x - 6 = 0, in increasing order, separated by commas.</td><td class="key">1,2,3</td><td class="ok">1,2,3</td><td class="ok">1,2,3</td></tr><tr><td class="qid">m7</td><td class="subj">maths</td><td class="qtxt">Two cards are drawn from a standard 52-card deck without replacement. What is the probability both are aces? Give a decimal to six places.</td><td class="key">0.004525</td><td class="ok">0.004525</td><td class="ok">0.004525</td></tr><tr><td class="qid">m8</td><td class="subj">maths</td><td class="qtxt">Evaluate the limit as x tends to 0 of (1 - cos x)/x^2.</td><td class="key">0.5</td><td class="ok">0.5</td><td class="ok">0.5</td></tr><tr><td class="qid">m9</td><td class="subj">maths</td><td class="qtxt">What is the greatest common divisor of 2^20 - 1 and 2^15 - 1?</td><td class="key">31.0</td><td class="ok">31</td><td class="ok">31</td></tr><tr><td class="qid">m10</td><td class="subj">maths</td><td class="qtxt">How many trailing zeros does 100! have?</td><td class="key">24.0</td><td class="ok">24</td><td class="ok">24</td></tr><tr><td class="qid">a1</td><td class="subj">physics</td><td class="qtxt">A 1.0 kg mass on a spring of stiffness 100 N/m is released from rest at x = 0.10 m. What is its maximum speed, in m/s?</td><td class="key">1.0</td><td class="ok">1.0</td><td class="ok">1.0</td></tr><tr><td class="qid">a2</td><td class="subj">physics</td><td class="qtxt">Two identical 2.0 microfarad capacitors are connected in series and charged to 12 V. How much energy, in joules, is stored in the pair?</td><td class="key">7.2e-05</td><td class="ok">7.2e-05</td><td class="ok">7.2e-05</td></tr><tr><td class="qid">a3</td><td class="subj">physics</td><td class="qtxt">A diverging lens has focal length -10.0 cm. An object sits 10.0 cm in front of it. At what signed image distance, in cm, does the image form?</td><td class="key">-5.0</td><td class="ok">-5.0</td><td class="ok">-5.0</td></tr><tr><td class="qid">a4</td><td class="subj">physics</td><td class="qtxt">A proton is accelerated from rest through 1000 V. What is its speed, in m/s? Use e = 1.602e-19 C and m = 1.6726e-27 kg.</td><td class="key">437673.0</td><td class="ok">437673.5</td><td class="ok">437673.455</td></tr><tr><td class="qid">a5</td><td class="subj">physics</td><td class="qtxt">An ideal gas with gamma = 1.4 is compressed adiabatically to one eighth of its volume. By what factor does its pressure rise?</td><td class="key">18.379</td><td class="ok">18.3792</td><td class="ok">18.379174</td></tr><tr><td class="qid">b1</td><td class="subj">maths</td><td class="qtxt">What is the sum from n=1 to infinity of n/2^n?</td><td class="key">2.0</td><td class="ok">2</td><td class="ok">2.0</td></tr><tr><td class="qid">b2</td><td class="subj">maths</td><td class="qtxt">Evaluate the integral from 0 to infinity of x e^(-x^2) dx.</td><td class="key">0.5</td><td class="ok">0.5</td><td class="ok">0.5</td></tr><tr><td class="qid">b3</td><td class="subj">maths</td><td class="qtxt">Give the two eigenvalues of the matrix with rows [0,1], [-2,-3], largest first, separated by a comma.</td><td class="key">-1,-2</td><td class="ok">-1,-2</td><td class="ok">-1,-2</td></tr><tr><td class="qid">b4</td><td class="subj">maths</td><td class="qtxt">How many solutions in non-negative integers does x1+x2+x3+x4 = 20 have with every xi at most 6?</td><td class="key">35.0</td><td class="ok">35</td><td class="ok">35</td></tr><tr><td class="qid">b5</td><td class="subj">maths</td><td class="qtxt">A random permutation of 5 elements is drawn uniformly. What is the probability it has exactly one fixed point? Give a decimal.</td><td class="key">0.375</td><td class="ok">0.375</td><td class="ok">0.375</td></tr>
+</tbody></table>
+
+<h2>Code: the same six assertions</h2>
+<p class="lede">Both were asked for one function, no tests, no prose. Each answer ran against empty input, the classic case, touching intervals, a nested interval, negatives, and unsorted input.</p>
+<table><thead><tr><th>Case</th><th>1214 · new</th><th>1017 · previous</th></tr></thead><tbody><tr><td>empty</td><td class="ok">pass</td><td class="ok">pass</td></tr><tr><td>classic</td><td class="ok">pass</td><td class="ok">pass</td></tr><tr><td>touching</td><td class="ok">pass</td><td class="ok">pass</td></tr><tr><td>nested</td><td class="ok">pass</td><td class="ok">pass</td></tr><tr><td>negative</td><td class="ok">pass</td><td class="ok">pass</td></tr><tr><td>unsorted</td><td class="ok">pass</td><td class="ok">pass</td></tr></tbody></table>
+
+<h2>Build: how much interface each one produced</h2>
+<div class="metric"><span class="lab">components · new</span><svg class="bar" viewBox="0 0 100 34" preserveAspectRatio="none" role="img"><rect x="0" y="8.5" width="100" height="17.0" fill="#EEF2F7"/><rect x="0" y="8.5" width="53.3" height="17.0" fill="#D9542B"/></svg><span class="num">16</span></div>
+<div class="metric"><span class="lab">components · previous</span><svg class="bar" viewBox="0 0 100 34" preserveAspectRatio="none" role="img"><rect x="0" y="8.5" width="100" height="17.0" fill="#EEF2F7"/><rect x="0" y="8.5" width="43.3" height="17.0" fill="#1D68F5"/></svg><span class="num">13</span></div>
+<div class="metric"><span class="lab">interactive · new</span><svg class="bar" viewBox="0 0 100 34" preserveAspectRatio="none" role="img"><rect x="0" y="8.5" width="100" height="17.0" fill="#EEF2F7"/><rect x="0" y="8.5" width="13.3" height="17.0" fill="#D9542B"/></svg><span class="num">8</span></div>
+<div class="metric"><span class="lab">interactive · previous</span><svg class="bar" viewBox="0 0 100 34" preserveAspectRatio="none" role="img"><rect x="0" y="8.5" width="100" height="17.0" fill="#EEF2F7"/><rect x="0" y="8.5" width="13.3" height="17.0" fill="#1D68F5"/></svg><span class="num">8</span></div>
+<p class="lede">Counted against a 43-pattern checklist (nav, table, dialog, toast, tooltip, pagination, skeleton, command palette…), so this measures range of patterns, not taste.</p>
+
+<h2>Tokens and money, same prompts</h2>
+<table><thead><tr><th>Task</th><th>1214 tokens</th><th>1017 tokens</th><th>1214 cost</th><th>1017 cost</th><th>1214 time</th><th>1017 time</th></tr></thead><tbody>
+<tr><td>exam</td><td class="num">4,199</td><td class="num">6,240</td><td class="num">$0.0027</td><td class="num">$0.0058</td><td class="num">14.6s</td><td class="num">29.6s</td></tr><tr><td>code</td><td class="num">120</td><td class="num">415</td><td class="num">$0.0001</td><td class="num">$0.0004</td><td class="num">1.3s</td><td class="num">2.7s</td></tr><tr><td>build</td><td class="num">34,233</td><td class="num">43,314</td><td class="num">$0.0206</td><td class="num">$0.0386</td><td class="num">134.4s</td><td class="num">165.7s</td></tr>
+<tr><td><strong>Total</strong></td><td class="num"><strong>38,552</strong></td><td class="num"><strong>49,969</strong></td><td class="num"><strong>$0.0234</strong></td><td class="num"><strong>$0.0448</strong></td><td></td><td></td></tr>
+</tbody></table>
+
+<div class="note">
+<strong>Method.</strong> One attempt per task per model, temperature untouched, <code>reasoning_effort=low</code> on both so the comparison is like for like. Exam answers were parsed from JSON and compared numerically with a tolerance; the key never appears in the prompt. Code was executed in a subprocess against six assertions, so a plausible-looking answer that fails an edge case scores zero on that case. The build task was scored by counting distinct component patterns in the returned HTML and checking the page is light. Costs come from the live Venice price for each model, input plus output tokens, reasoning included.
+</div>
+<div class="note">
+<strong>What this cannot tell you.</strong> Twenty exam items is a small sample — one item is five points, so a two-item gap is inside noise. The component checklist rewards breadth, not craft: a page can tick twenty boxes and still look bad. And the code task has one function with six cases, which measures edge-case care rather than engineering.
+</div>
+
+<div class="foot">BenchmarkViv · generated 2026-12-15 · models scored on the Venice API · prompts and answer key in <code>bench/duel.py</code></div>
+</div></body></html>

@@ -1,0 +1,905 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Helio · Fleet Operations</title>
+<style>
+*,*::before,*::after{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  background:#F7F9FC;color:#0E1726;font-size:14px;line-height:1.45;
+  -webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;
+}
+:root{
+  --bg:#F7F9FC;--card:#FFFFFF;--ink:#0E1726;--ink2:#52627A;--ink3:#8A99AD;
+  --line:#E4EAF2;--line2:#EFF3F9;
+  --blue:#1F5FFF;--blue-soft:#EAF0FF;
+  --amber:#FF8A1F;--amber-soft:#FFF3E6;--amber-ink:#BE680A;
+  --green:#0E9F6E;--green-soft:#E7F6EF;
+  --red:#D93A3E;--red-soft:#FDECEC;
+}
+/* ---------- APP SHELL ---------- */
+.app{display:flex;max-width:1280px;margin:0 auto;min-height:100vh;background:var(--bg)}
+.rail{
+  width:228px;flex:0 0 228px;background:#fff;border-right:1px solid var(--line);
+  padding:20px 14px;display:flex;flex-direction:column;gap:26px;
+  position:sticky;top:0;height:100vh;
+}
+.brand{display:flex;align-items:center;gap:10px;padding:2px 6px}
+.brand-mark{width:30px;height:30px;flex:none}
+.brand-name{font-size:17px;font-weight:700;letter-spacing:-.02em;line-height:1}
+.brand-sub{font-size:10.5px;color:var(--ink3);letter-spacing:.07em;text-transform:uppercase;margin-top:3px;font-weight:600}
+.nav{display:flex;flex-direction:column;gap:3px}
+.nav-item{
+  display:flex;align-items:center;gap:10px;padding:9px 10px;border-radius:9px;
+  color:var(--ink2);font-weight:500;font-size:13.5px;text-decoration:none;cursor:pointer;
+  transition:background .15s,color .15s;
+}
+.nav-item svg{width:17px;height:17px;flex:none}
+.nav-item:hover{background:#F2F6FB;color:var(--ink)}
+.nav-item.active{background:var(--blue-soft);color:var(--blue);font-weight:650}
+.nav-item .count{
+  margin-left:auto;background:var(--red-soft);color:var(--red);font-size:11px;font-weight:700;
+  padding:1px 7px;border-radius:999px;
+}
+.rail-foot{margin-top:auto;padding:12px 8px 0;border-top:1px solid var(--line)}
+.rf-row{display:flex;align-items:center;gap:7px;font-size:12.5px;font-weight:600;color:var(--ink2)}
+.rf-sub{font-size:11.5px;color:var(--ink3);margin-top:4px;padding-left:14px}
+.pulse{width:7px;height:7px;border-radius:50%;background:var(--green);flex:none;position:relative}
+.pulse::after{content:"";position:absolute;inset:-3px;border-radius:50%;background:var(--green);opacity:.25;animation:pl 2s ease-out infinite}
+@keyframes pl{0%{transform:scale(.6);opacity:.5}100%{transform:scale(1.9);opacity:0}}
+
+.main{flex:1;min-width:0;display:flex;flex-direction:column}
+.content{padding:26px 32px 30px;display:flex;flex-direction:column;gap:16px}
+
+/* ---------- PAGE HEAD ---------- */
+.page-head{display:flex;align-items:flex-start;justify-content:space-between;gap:16px}
+h1{font-size:22px;font-weight:700;letter-spacing:-.02em;margin:0}
+.page-sub{font-size:13px;color:var(--ink2);margin-top:4px}
+.btn{
+  display:inline-flex;align-items:center;gap:7px;background:#fff;border:1px solid var(--line);
+  color:var(--ink);font:inherit;font-size:13px;font-weight:600;padding:8px 13px;border-radius:9px;
+  cursor:pointer;box-shadow:0 1px 2px rgba(16,24,40,.04);transition:border-color .15s,background .15s;
+  white-space:nowrap;
+}
+.btn:hover{border-color:#CBD8E8;background:#FBFCFE}
+.btn svg{width:14px;height:14px;color:var(--ink2)}
+
+/* ---------- ALERT ---------- */
+.alert{
+  display:flex;gap:12px;align-items:flex-start;background:#FFF7ED;border:1px solid #FBDCB6;
+  border-radius:12px;padding:13px 14px;
+}
+.alert-ic{width:18px;height:18px;flex:none;color:var(--amber);margin-top:1px}
+.alert-body{flex:1;min-width:0;font-size:13px;color:#7A4A0D;line-height:1.5}
+.alert-body strong{color:#5E3605;font-weight:700}
+.alert-x{
+  background:none;border:0;cursor:pointer;color:#B98449;font-size:17px;line-height:1;
+  padding:0 2px;flex:none;border-radius:6px;
+}
+.alert-x:hover{color:#8A5E28}
+
+/* ---------- FILTER BAR ---------- */
+.filters{
+  display:flex;flex-wrap:wrap;gap:12px;align-items:flex-end;
+  background:#fff;border:1px solid var(--line);border-radius:13px;padding:13px 16px;
+  box-shadow:0 1px 2px rgba(16,24,40,.04);
+}
+.field{display:flex;flex-direction:column;gap:5px}
+.field > label{font-size:10.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--ink3)}
+.sel{position:relative;display:inline-block}
+.sel select{
+  appearance:none;-webkit-appearance:none;font:inherit;font-size:13px;font-weight:550;
+  color:var(--ink);background:#fff;border:1px solid var(--line);border-radius:9px;
+  padding:8px 30px 8px 11px;cursor:pointer;min-width:132px;
+}
+.sel select:focus{outline:2px solid var(--blue-soft);outline-offset:0;border-color:#B9CBF6}
+.sel .chev{position:absolute;right:9px;top:50%;transform:translateY(-50%);width:11px;height:11px;color:var(--ink3);pointer-events:none}
+.seg{display:inline-flex;background:#EEF3F9;border:1px solid var(--line);border-radius:10px;padding:3px;gap:2px}
+.seg-btn{
+  border:0;background:transparent;font:inherit;font-size:13px;font-weight:600;color:var(--ink2);
+  padding:6px 14px;border-radius:7px;cursor:pointer;transition:background .15s,color .15s;white-space:nowrap;
+}
+.seg-btn:hover{color:var(--ink)}
+.seg-btn.active{background:#fff;color:var(--blue);box-shadow:0 1px 3px rgba(16,24,40,.09)}
+.filter-note{margin-left:auto;font-size:12px;color:var(--ink3);padding-bottom:8px}
+
+/* ---------- KPI ROW ---------- */
+.kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.kpi{
+  background:#fff;border:1px solid var(--line);border-radius:14px;padding:15px 16px 0;
+  box-shadow:0 1px 2px rgba(16,24,40,.04);overflow:hidden;display:flex;flex-direction:column;
+}
+.kpi-head{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.kpi-label{font-size:12px;font-weight:600;color:var(--ink2);letter-spacing:.01em}
+.kpi-ic{width:26px;height:26px;border-radius:8px;background:var(--blue-soft);display:grid;place-items:center;flex:none}
+.kpi-ic svg{width:14px;height:14px;color:var(--blue)}
+.kpi-ic.amber{background:var(--amber-soft)}
+.kpi-ic.amber svg{color:var(--amber)}
+.kpi-val{font-size:26px;font-weight:700;letter-spacing:-.03em;margin-top:11px;line-height:1.1;font-variant-numeric:tabular-nums}
+.kpi-unit{font-size:12.5px;font-weight:600;color:var(--ink3);margin-left:5px;letter-spacing:0}
+.kpi-meta{display:flex;align-items:center;gap:8px;margin-top:9px;flex-wrap:wrap}
+.delta{
+  display:inline-flex;align-items:center;gap:3px;font-size:11.5px;font-weight:700;
+  padding:2px 7px;border-radius:999px;letter-spacing:-.01em;
+}
+.delta.good{background:var(--green-soft);color:var(--green)}
+.delta.bad{background:var(--red-soft);color:var(--red)}
+.muted{color:var(--ink3);font-size:12px}
+.spark{display:block;width:100%;height:34px;margin-top:12px}
+
+/* ---------- GRID ---------- */
+.grid2{display:grid;grid-template-columns:minmax(0,1.85fr) minmax(0,1fr);gap:16px}
+.card{background:#fff;border:1px solid var(--line);border-radius:14px;box-shadow:0 1px 2px rgba(16,24,40,.04)}
+.card-head{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;padding:16px 18px 0}
+.card-title{font-size:15px;font-weight:650;letter-spacing:-.015em;margin:0}
+.card-sub{font-size:12.5px;color:var(--ink3);margin:3px 0 0}
+.card-pad{padding:16px 18px 18px}
+.legend{display:flex;align-items:center;gap:16px;flex-wrap:wrap;padding-top:2px}
+.lg{display:inline-flex;align-items:center;gap:7px;font-size:12px;color:var(--ink2);font-weight:550}
+.lg .sw{width:15px;height:3px;border-radius:2px;background:var(--blue);flex:none}
+.lg .sw.dash{height:0;border-top:2.5px dashed #A9B6C7;background:none;border-radius:0}
+
+/* ---------- CHART ---------- */
+.chart-body{position:relative;height:262px;margin-top:14px}
+.ylabels{position:absolute;left:0;top:0;bottom:0;width:46px}
+.ylabels span{
+  position:absolute;right:9px;transform:translateY(-50%);font-size:11px;color:var(--ink3);
+  font-variant-numeric:tabular-nums;white-space:nowrap;
+}
+.plot{position:absolute;left:46px;right:0;top:0;bottom:0;cursor:crosshair}
+.plot svg{width:100%;height:100%;display:block;overflow:visible}
+.xlabels{display:flex;margin-left:46px;margin-top:9px}
+.xlabels span{flex:1;text-align:center;font-size:10.5px;color:var(--ink3);white-space:nowrap}
+.xlabels em{font-style:normal}
+.tip{
+  position:absolute;pointer-events:none;background:#101828;color:#fff;border-radius:9px;
+  padding:9px 11px;font-size:12px;line-height:1.55;box-shadow:0 10px 24px rgba(16,24,40,.22);
+  opacity:0;transition:opacity .12s;z-index:6;white-space:nowrap;
+  transform:translate(-50%,-115%);
+}
+.tip-d{font-weight:700;margin-bottom:4px;letter-spacing:-.01em}
+.tip-r{display:flex;align-items:center;gap:7px;font-size:11.5px;color:#C8D2E0}
+.tip-r i{width:7px;height:7px;border-radius:50%;flex:none}
+.tip-r b{margin-left:auto;color:#fff;font-weight:600;font-variant-numeric:tabular-nums;padding-left:14px}
+.tip-diff{margin-top:5px;padding-top:5px;border-top:1px solid rgba(255,255,255,.14);font-size:11px;font-weight:600}
+.tip-diff.pos{color:#6EE7B7}
+.tip-diff.neg{color:#FCA5A5}
+
+/* ---------- DONUT ---------- */
+.donut-wrap{display:flex;flex-direction:column;align-items:center;gap:18px;padding:18px 18px 18px}
+.donut{position:relative;width:172px;height:172px}
+.donut svg{display:block;width:100%;height:100%}
+.donut-center{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.dc-num{font-size:32px;font-weight:700;letter-spacing:-.04em;line-height:1;font-variant-numeric:tabular-nums}
+.dc-lab{font-size:11px;color:var(--ink3);text-transform:uppercase;letter-spacing:.09em;font-weight:700;margin-top:5px}
+.donut-legend{display:flex;flex-direction:column;gap:9px;width:100%}
+.dl-item{display:flex;align-items:center;gap:9px;font-size:12.5px}
+.dl-dot{width:9px;height:9px;border-radius:3px;flex:none}
+.dl-name{color:var(--ink2);font-weight:550}
+.dl-val{margin-left:auto;font-weight:700;font-variant-numeric:tabular-nums}
+.dl-pct{color:var(--ink3);font-size:11.5px;width:38px;text-align:right;font-variant-numeric:tabular-nums}
+.donut-foot{
+  width:100%;border-top:1px solid var(--line2);padding-top:12px;text-align:center;
+  font-size:12px;color:var(--ink2);
+}
+.donut-foot b{color:var(--ink);font-weight:700}
+
+/* ---------- TABLE ---------- */
+.table-wrap{overflow-x:auto;margin-top:6px}
+table{width:100%;border-collapse:collapse;min-width:660px}
+thead th{
+  font-size:10.5px;text-transform:uppercase;letter-spacing:.07em;color:var(--ink3);font-weight:700;
+  padding:11px 18px;text-align:left;cursor:pointer;user-select:none;white-space:nowrap;
+  border-bottom:1px solid var(--line);background:#FCFDFE;
+}
+thead th:hover{color:var(--ink2)}
+thead th.num{text-align:right}
+thead th:first-child{padding-left:18px}
+thead th:last-child{padding-right:18px}
+.arrows{display:inline-flex;flex-direction:column;gap:2px;margin-left:6px;vertical-align:middle}
+.arrows b{display:block;width:0;height:0;border-left:3.5px solid transparent;border-right:3.5px solid transparent}
+.arrows b.up{border-bottom:5px solid #C7D2E0}
+.arrows b.dn{border-top:5px solid #C7D2E0}
+th.sorted-asc .arrows b.up{border-bottom-color:var(--blue)}
+th.sorted-desc .arrows b.dn{border-top-color:var(--blue)}
+th.sorted-asc,th.sorted-desc{color:var(--ink)}
+tbody td{padding:13px 18px;border-bottom:1px solid var(--line2);font-size:13.5px;vertical-align:middle}
+tbody tr:last-child td{border-bottom:0}
+tbody tr:hover{background:#FAFCFF}
+tbody td.num{text-align:right;font-variant-numeric:tabular-nums;font-weight:550}
+.site-name{font-weight:650;letter-spacing:-.01em}
+.site-region{font-size:11.5px;color:var(--ink3);margin-top:1px}
+.pill{
+  display:inline-flex;align-items:center;gap:6px;padding:3.5px 10px;border-radius:999px;
+  font-size:11.5px;font-weight:700;white-space:nowrap;
+}
+.pill::before{content:"";width:6px;height:6px;border-radius:50%;background:currentColor;flex:none}
+.pill.optimal{background:var(--green-soft);color:var(--green)}
+.pill.degraded{background:var(--amber-soft);color:var(--amber-ink)}
+.pill.offline{background:var(--red-soft);color:var(--red)}
+.al-count{
+  display:inline-block;min-width:21px;text-align:center;padding:1px 6px;border-radius:6px;
+  background:var(--amber-soft);color:var(--amber-ink);font-weight:700;font-size:12px;
+  font-variant-numeric:tabular-nums;
+}
+tr.offline-row{background:#FFFCFC}
+tr.offline-row:hover{background:#FFF7F7}
+.link{font-size:12.5px;font-weight:650;color:var(--blue);text-decoration:none;white-space:nowrap;padding-top:2px}
+.link:hover{text-decoration:underline}
+
+/* ---------- FOOTER ---------- */
+.foot{
+  display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;
+  padding:13px 18px;background:#fff;border:1px solid var(--line);border-radius:13px;
+  font-size:12px;color:var(--ink2);
+}
+.foot-l{display:flex;align-items:center;gap:9px}
+.foot-r{color:var(--ink3)}
+
+/* ---------- RESPONSIVE ---------- */
+@media (max-width:1080px){
+  .grid2{grid-template-columns:1fr}
+  .kpis{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (max-width:900px){
+  .app{flex-direction:column}
+  .rail{
+    width:100%;flex:none;height:auto;position:static;flex-direction:row;align-items:center;
+    gap:14px;padding:11px 16px;border-right:0;border-bottom:1px solid var(--line);
+  }
+  .nav{flex-direction:row;gap:4px;margin-left:auto}
+  .rail-foot{display:none}
+  .content{padding:18px 16px 26px}
+  .brand-sub{display:none}
+  .filter-note{display:none}
+}
+@media (max-width:760px){
+  .xlabels em{display:none}
+  .chart-body{height:206px}
+  h1{font-size:19px}
+  .kpi-val{font-size:22px}
+}
+@media (max-width:600px){
+  .nav-item .label{display:none}
+  .nav-item{padding:8px 9px}
+  .nav-item .count{position:absolute;top:2px;right:0;font-size:9.5px;padding:0 5px}
+  .nav-item{position:relative}
+  .kpis{grid-template-columns:1fr}
+  .page-head{flex-direction:column;align-items:stretch}
+  .btn{justify-content:center}
+  .seg-btn{padding:6px 11px;font-size:12.5px}
+  .alert{font-size:12.5px}
+  .foot{flex-direction:column;align-items:flex-start;gap:6px}
+}
+</style>
+</head>
+<body>
+<div class="app">
+
+  <!-- ============ RAIL ============ -->
+  <aside class="rail">
+    <div class="brand">
+      <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true">
+        <circle cx="16" cy="16" r="6.4" fill="#FF8A1F"/>
+        <g stroke="#FF8A1F" stroke-width="2" stroke-linecap="round">
+          <line x1="16" y1="2.4" x2="16" y2="6"/>
+          <line x1="16" y1="26" x2="16" y2="29.6"/>
+          <line x1="2.4" y1="16" x2="6" y2="16"/>
+          <line x1="26" y1="16" x2="29.6" y2="16"/>
+          <line x1="6.3" y1="6.3" x2="8.9" y2="8.9"/>
+          <line x1="23.1" y1="23.1" x2="25.7" y2="25.7"/>
+          <line x1="25.7" y1="6.3" x2="23.1" y2="8.9"/>
+          <line x1="8.9" y1="23.1" x2="6.3" y2="25.7"/>
+        </g>
+      </svg>
+      <div>
+        <div class="brand-name">Helio</div>
+        <div class="brand-sub">Fleet Ops</div>
+      </div>
+    </div>
+
+    <nav class="nav">
+      <a class="nav-item active" href="#">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="3" y="3" width="7.5" height="7.5" rx="1.6"/>
+          <rect x="13.5" y="3" width="7.5" height="7.5" rx="1.6"/>
+          <rect x="3" y="13.5" width="7.5" height="7.5" rx="1.6"/>
+          <rect x="13.5" y="13.5" width="7.5" height="7.5" rx="1.6"/>
+        </svg>
+        <span class="label">Overview</span>
+      </a>
+      <a class="nav-item" href="#">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M12 21s7-5.6 7-11a7 7 0 1 0-14 0c0 5.4 7 11 7 11z"/>
+          <circle cx="12" cy="10" r="2.6"/>
+        </svg>
+        <span class="label">Sites</span>
+      </a>
+      <a class="nav-item" href="#">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M18 16.5V11a6 6 0 1 0-12 0v5.5L4.2 19h15.6L18 16.5z"/>
+          <path d="M9.8 21.4a2.4 2.4 0 0 0 4.4 0"/>
+        </svg>
+        <span class="label">Alerts</span>
+        <span class="count">7</span>
+      </a>
+    </nav>
+
+    <div class="rail-foot">
+      <div class="rf-row"><span class="pulse"></span> Live telemetry</div>
+      <div class="rf-sub">42 sites · 1,260 MWac</div>
+    </div>
+  </aside>
+
+  <!-- ============ MAIN ============ -->
+  <div class="main">
+    <div class="content">
+
+      <!-- Page head -->
+      <div class="page-head">
+        <div>
+          <h1>Fleet Overview</h1>
+          <div class="page-sub">42 sites · 1,260 MWac installed · Wednesday, 12 Feb 2025</div>
+        </div>
+        <button class="btn">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 3v12"/><path d="M8 11l4 4 4-4"/><path d="M4 19h16"/>
+          </svg>
+          Export report
+        </button>
+      </div>
+
+      <!-- Alert banner -->
+      <div class="alert" id="alert">
+        <svg class="alert-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M12 3.5 2.8 19.2h18.4L12 3.5z"/>
+          <path d="M12 9.6v4.2"/><path d="M12 16.6h.01"/>
+        </svg>
+        <div class="alert-body">
+          <strong>2 sites offline.</strong> Rio Verde (inverter fault, since 04:12 UTC) and Copper Mesa (grid curtailment instruction).
+          Field crews dispatched; ETR 16:30 UTC. Estimated lost generation: <strong>96 MWh</strong>.
+        </div>
+        <button class="alert-x" id="alertX" aria-label="Dismiss alert">&times;</button>
+      </div>
+
+      <!-- Filter bar -->
+      <div class="filters">
+        <div class="field">
+          <label for="rangeSel">Date range</label>
+          <div class="sel">
+            <select id="rangeSel">
+              <option value="7">Last 7 days</option>
+              <option value="14" selected>Last 14 days</option>
+              <option value="30">Last 30 days</option>
+            </select>
+            <svg class="chev" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2.4 4.4 6 8l3.6-3.6"/></svg>
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="siteSel">Site</label>
+          <div class="sel">
+            <select id="siteSel">
+              <option>All sites (42)</option>
+              <option>Mojave Ridge</option>
+              <option>Sonora Flats</option>
+              <option>High Plains III</option>
+              <option>Palmetto Bend</option>
+              <option>Great Lakes East</option>
+              <option>Rio Verde</option>
+            </select>
+            <svg class="chev" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2.4 4.4 6 8l3.6-3.6"/></svg>
+          </div>
+        </div>
+
+        <div class="field">
+          <label>Segment</label>
+          <div class="seg" id="seg">
+            <button class="seg-btn active" data-seg="all">All</button>
+            <button class="seg-btn" data-seg="utility">Utility</button>
+            <button class="seg-btn" data-seg="ci">C&amp;I</button>
+          </div>
+        </div>
+
+        <div class="filter-note">Comparing against forecast · 5-min refresh</div>
+      </div>
+
+      <!-- KPI row -->
+      <div class="kpis">
+        <div class="kpi">
+          <div class="kpi-head">
+            <span class="kpi-label">Energy generated</span>
+            <span class="kpi-ic">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M13 2.5 5.5 13.5H11l-1 8 8-11.5h-5.5L13 2.5z"/>
+              </svg>
+            </span>
+          </div>
+          <div class="kpi-val">6,840<span class="kpi-unit">MWh</span></div>
+          <div class="kpi-meta">
+            <span class="delta good">▲ 4.8%</span>
+            <span class="muted">vs prior 24h</span>
+          </div>
+          <svg class="spark" viewBox="0 0 120 34" preserveAspectRatio="none" aria-hidden="true">
+            <polyline points="0,29 10,26 20,28 30,21 40,23 50,17 60,19 70,12 80,14 90,9 100,11 110,6 120,4"
+              fill="none" stroke="#1F5FFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" vector-effect="non-scaling-stroke"/>
+          </svg>
+        </div>
+
+        <div class="kpi">
+          <div class="kpi-head">
+            <span class="kpi-label">Capacity factor</span>
+            <span class="kpi-ic">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M4.2 17.5a8.4 8.4 0 1 1 15.6 0"/>
+                <path d="M12 17.5 15.9 11"/>
+                <circle cx="12" cy="17.5" r="1.3" fill="currentColor" stroke="none"/>
+              </svg>
+            </span>
+          </div>
+          <div class="kpi-val">22.6<span class="kpi-unit">%</span></div>
+          <div class="kpi-meta">
+            <span class="delta good">▲ 1.0 pts</span>
+            <span class="muted">vs prior 24h</span>
+          </div>
+          <svg class="spark" viewBox="0 0 120 34" preserveAspectRatio="none" aria-hidden="true">
+            <polyline points="0,22 12,20 24,24 36,18 48,21 60,16 72,19 84,13 96,15 108,11 120,9"
+              fill="none" stroke="#1F5FFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" vector-effect="non-scaling-stroke"/>
+          </svg>
+        </div>
+
+        <div class="kpi">
+          <div class="kpi-head">
+            <span class="kpi-label">Fleet availability</span>
+            <span class="kpi-ic">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 2.8 19.2 5.6v6.2c0 4.3-3 7.6-7.2 9.4-4.2-1.8-7.2-5.1-7.2-9.4V5.6L12 2.8z"/>
+                <path d="m8.9 12.1 2.2 2.2 4.1-4.5"/>
+              </svg>
+            </span>
+          </div>
+          <div class="kpi-val">98.4<span class="kpi-unit">%</span></div>
+          <div class="kpi-meta">
+            <span class="delta bad">▼ 0.2 pts</span>
+            <span class="muted">30-day rolling</span>
+          </div>
+          <svg class="spark" viewBox="0 0 120 34" preserveAspectRatio="none" aria-hidden="true">
+            <polyline points="0,15 15,14 30,16 45,13 60,14 75,11 90,12 105,17 120,16"
+              fill="none" stroke="#1F5FFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" vector-effect="non-scaling-stroke"/>
+          </svg>
+        </div>
+
+        <div class="kpi">
+          <div class="kpi-head">
+            <span class="kpi-label">Open alerts</span>
+            <span class="kpi-ic amber">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M18 16.5V11a6 6 0 1 0-12 0v5.5L4.2 19h15.6L18 16.5z"/>
+                <path d="M9.8 21.4a2.4 2.4 0 0 0 4.4 0"/>
+              </svg>
+            </span>
+          </div>
+          <div class="kpi-val">7</div>
+          <div class="kpi-meta">
+            <span class="delta good">▼ 2</span>
+            <span class="muted">vs yesterday</span>
+          </div>
+          <svg class="spark" viewBox="0 0 120 34" preserveAspectRatio="none" aria-hidden="true">
+            <polyline points="0,6 12,8 24,7 36,12 48,11 60,17 72,16 84,22 96,21 108,26 120,28"
+              fill="none" stroke="#FF8A1F" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" vector-effect="non-scaling-stroke"/>
+          </svg>
+        </div>
+      </div>
+
+      <!-- Chart + donut -->
+      <div class="grid2">
+        <div class="card">
+          <div class="card-head">
+            <div>
+              <h2 class="card-title">Generation vs. forecast</h2>
+              <p class="card-sub" id="chartSub">All segments · MWh per day · last 14 days</p>
+            </div>
+            <div class="legend">
+              <span class="lg"><i class="sw"></i>Generation</span>
+              <span class="lg"><i class="sw dash"></i>Forecast</span>
+            </div>
+          </div>
+          <div class="card-pad" style="padding-top:0">
+            <div class="chart-body">
+              <div class="ylabels" id="ylabels"></div>
+              <div class="plot" id="plot">
+                <svg id="chart" viewBox="0 0 1000 300" preserveAspectRatio="none" role="img" aria-label="Daily generation versus forecast"></svg>
+                <div class="tip" id="tip"></div>
+              </div>
+            </div>
+            <div class="xlabels" id="xlabels"></div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-head">
+            <div>
+              <h2 class="card-title">Site status</h2>
+              <p class="card-sub">All 42 sites · live</p>
+            </div>
+          </div>
+          <div class="donut-wrap">
+            <div class="donut">
+              <svg viewBox="0 0 160 160" aria-hidden="true">
+                <g transform="rotate(-90 80 80)" fill="none" stroke-width="16">
+                  <circle cx="80" cy="80" r="58" stroke="#EEF3F9"/>
+                  <circle cx="80" cy="80" r="58" stroke="#0E9F6E"
+                          stroke-dasharray="312.36 364.42" stroke-dashoffset="0"/>
+                  <circle cx="80" cy="80" r="58" stroke="#FF8A1F"
+                          stroke-dasharray="34.71 364.42" stroke-dashoffset="-312.36"/>
+                  <circle cx="80" cy="80" r="58" stroke="#D93A3E"
+                          stroke-dasharray="17.35 364.42" stroke-dashoffset="-347.07"/>
+                </g>
+              </svg>
+              <div class="donut-center">
+                <div class="dc-num">42</div>
+                <div class="dc-lab">Sites</div>
+              </div>
+            </div>
+
+            <div class="donut-legend">
+              <div class="dl-item">
+                <span class="dl-dot" style="background:#0E9F6E"></span>
+                <span class="dl-name">Optimal</span>
+                <span class="dl-val">36</span>
+                <span class="dl-pct">86%</span>
+              </div>
+              <div class="dl-item">
+                <span class="dl-dot" style="background:#FF8A1F"></span>
+                <span class="dl-name">Degraded</span>
+                <span class="dl-val">4</span>
+                <span class="dl-pct">10%</span>
+              </div>
+              <div class="dl-item">
+                <span class="dl-dot" style="background:#D93A3E"></span>
+                <span class="dl-name">Offline</span>
+                <span class="dl-val">2</span>
+                <span class="dl-pct">5%</span>
+              </div>
+            </div>
+
+            <div class="donut-foot">
+              Energy-weighted availability <b>98.4%</b>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Table -->
+      <div class="card">
+        <div class="card-head">
+          <div>
+            <h2 class="card-title">Site performance</h2>
+            <p class="card-sub">6 of 42 sites · last 24 hours</p>
+          </div>
+          <a class="link" href="#">View all 42 sites →</a>
+        </div>
+        <div class="table-wrap">
+          <table id="siteTable">
+            <thead>
+              <tr>
+                <th data-key="name">Site<span class="arrows"><b class="up"></b><b class="dn"></b></span></th>
+                <th data-key="mw" class="num">Capacity (MW)<span class="arrows"><b class="up"></b><b class="dn"></b></span></th>
+                <th data-key="mwh" class="num">Output (MWh)<span class="arrows"><b class="up"></b><b class="dn"></b></span></th>
+                <th data-key="avail" class="num">Availability<span class="arrows"><b class="up"></b><b class="dn"></b></span></th>
+                <th data-key="alerts" class="num">Alerts<span class="arrows"><b class="up"></b><b class="dn"></b></span></th>
+                <th data-key="status">Status<span class="arrows"><b class="up"></b><b class="dn"></b></span></th>
+              </tr>
+            </thead>
+            <tbody id="tbody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Footer strip -->
+      <div class="foot">
+        <div class="foot-l">
+          <span class="pulse"></span>
+          Last updated 12 Feb 2025, 14:32 UTC
+        </div>
+        <div class="foot-r">Next sync in 3 min · Sources: SCADA, inverter telemetry, weather feed · Helio Ops 2.4</div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<script>
+(function(){
+  'use strict';
+
+  /* ---------------- DATA ---------------- */
+  var MONTHS = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+  var END = new Date(2025, 1, 12); // 12 Feb 2025
+
+  function fmtDate(d){ return d.getDate() + ' ' + MONTHS[d.getMonth()]; }
+
+  var ALL_DATES = [];
+  (function(){
+    for (var i = 29; i >= 0; i--){
+      var d = new Date(END.getTime());
+      d.setDate(d.getDate() - i);
+      ALL_DATES.push(fmtDate(d));
+    }
+  })();
+
+  // Last 14 days — hand-tuned so the final point matches the KPI (6,840 MWh)
+  var GEN14 = [6120,6480,5910,6340,6720,7050,6880,6420,6180,6690,7130,6980,6610,6840];
+  var FC14  = [6300,6350,6100,6400,6500,6800,6900,6600,6300,6600,6950,7000,6700,6760];
+
+  var GEN30 = [], FC30 = [];
+  (function(){
+    for (var i = 0; i < 16; i++){
+      var v = 6250 + 430 * Math.sin(i * 0.62) + 210 * Math.cos(i * 1.37);
+      GEN30.push(Math.round(v));
+      FC30.push(Math.round(v + 130 * Math.sin(i * 0.95)));
+    }
+    GEN30 = GEN30.concat(GEN14);
+    FC30  = FC30.concat(FC14);
+  })();
+
+  var SITES = [
+    { name:'Mojave Ridge',     region:'West',      mw:48.0, mwh:312, avail:99.2, alerts:0, status:'Optimal'  },
+    { name:'Sonora Flats',     region:'Southwest', mw:36.5, mwh:268, avail:98.7, alerts:1, status:'Optimal'  },
+    { name:'High Plains III',  region:'Central',   mw:42.0, mwh:254, avail:96.1, alerts:2, status:'Degraded' },
+    { name:'Palmetto Bend',    region:'Southeast', mw:28.5, mwh:191, avail:99.4, alerts:0, status:'Optimal'  },
+    { name:'Great Lakes East', region:'Midwest',   mw:24.0, mwh:152, avail:94.8, alerts:3, status:'Degraded' },
+    { name:'Rio Verde',        region:'Southwest', mw:31.0, mwh:0,   avail:0.0,  alerts:1, status:'Offline'  }
+  ];
+
+  /* ---------------- CHART ---------------- */
+  var VBW = 1000, VBH = 300;
+  var days = 14;
+  var segLabel = 'All segments';
+
+  var chartEl   = document.getElementById('chart');
+  var ylabelsEl = document.getElementById('ylabels');
+  var xlabelsEl = document.getElementById('xlabels');
+  var tipEl     = document.getElementById('tip');
+  var chartSub  = document.getElementById('chartSub');
+
+  var curGen = [], curFc = [], curLabels = [], curYOf = null, curXOf = null, curN = 14;
+
+  function nf(n){ return n.toLocaleString('en-US'); }
+
+  function renderChart(){
+    var gen    = GEN30.slice(-days),
+        fc     = FC30.slice(-days),
+        labels = ALL_DATES.slice(-days);
+    var n = gen.length;
+    curGen = gen; curFc = fc; curLabels = labels; curN = n;
+
+    var all = gen.concat(fc);
+    var lo = Math.min.apply(null, all);
+    var hi = Math.max.apply(null, all);
+    var pad = (hi - lo) * 0.16;
+    lo = Math.floor((lo - pad) / 250) * 250;
+    hi = Math.ceil((hi + pad) / 250) * 250;
+    if (hi === lo) hi = lo + 1000;
+
+    var yOf = function(v){ return VBH - (v - lo) / (hi - lo) * VBH; };
+    var xOf = function(i){ return (i + 0.5) / n * VBW; };
+    curYOf = yOf; curXOf = xOf;
+
+    var steps = 4;
+    var s = '';
+
+    s += '<defs>' +
+         '<linearGradient id="ag" x1="0" y1="0" x2="0" y2="1">' +
+         '<stop offset="0" stop-color="#1F5FFF" stop-opacity="0.16"/>' +
+         '<stop offset="1" stop-color="#1F5FFF" stop-opacity="0"/>' +
+         '</linearGradient></defs>';
+
+    // gridlines
+    for (var g = 0; g <= steps; g++){
+      var gv = lo + (hi - lo) * g / steps;
+      var gy = yOf(gv);
+      s += '<line x1="0" y1="' + gy.toFixed(1) + '" x2="' + VBW + '" y2="' + gy.toFixed(1) +
+           '" stroke="#EBF0F7" stroke-width="1" vector-effect="non-scaling-stroke"/>';
+    }
+
+    // points
+    var gp = [], fp = [];
+    for (var i = 0; i < n; i++){
+      gp.push(xOf(i).toFixed(1) + ',' + yOf(gen[i]).toFixed(1));
+      fp.push(xOf(i).toFixed(1) + ',' + yOf(fc[i]).toFixed(1));
+    }
+
+    // area
+    s += '<polygon points="' + xOf(0).toFixed(1) + ',' + VBH + ' ' + gp.join(' ') + ' ' +
+         xOf(n - 1).toFixed(1) + ',' + VBH + '" fill="url(#ag)"/>';
+
+    // forecast (dashed, underneath)
+    s += '<polyline points="' + fp.join(' ') + '" fill="none" stroke="#A9B6C7" stroke-width="2" ' +
+         'stroke-dasharray="7 6" stroke-linejoin="round" vector-effect="non-scaling-stroke"/>';
+
+    // generation line
+    s += '<polyline points="' + gp.join(' ') + '" fill="none" stroke="#1F5FFF" stroke-width="2.4" ' +
+         'stroke-linejoin="round" stroke-linecap="round" vector-effect="non-scaling-stroke"/>';
+
+    // hover markers
+    s += '<line id="hLine" x1="0" y1="0" x2="0" y2="' + VBH + '" stroke="#1F5FFF" stroke-width="1" ' +
+         'stroke-opacity="0.32" vector-effect="non-scaling-stroke" style="display:none"/>';
+    s += '<circle id="hDotF" cx="0" cy="0" r="4" fill="#A9B6C7" stroke="#FFFFFF" stroke-width="2" ' +
+         'vector-effect="non-scaling-stroke" style="display:none"/>';
+    s += '<circle id="hDotG" cx="0" cy="0" r="4.5" fill="#1F5FFF" stroke="#FFFFFF" stroke-width="2" ' +
+         'vector-effect="non-scaling-stroke" style="display:none"/>';
+
+    // hover hit cells
+    var cw = VBW / n;
+    for (var k = 0; k < n; k++){
+      s += '<rect class="hcell" data-i="' + k + '" x="' + (k * cw).toFixed(2) + '" y="0" width="' +
+           cw.toFixed(2) + '" height="' + VBH + '" fill="transparent"/>';
+    }
+
+    chartEl.innerHTML = s;
+
+    // y-axis labels (HTML, aligned by percentage)
+    var yl = '';
+    for (var y2 = 0; y2 <= steps; y2++){
+      var yv = lo + (hi - lo) * y2 / steps;
+      var pct = (1 - (yv - lo) / (hi - lo)) * 100;
+      yl += '<span style="top:' + pct.toFixed(2) + '%">' + nf(Math.round(yv)) + '</span>';
+    }
+    ylabelsEl.innerHTML = yl;
+
+    // x-axis labels
+    var showEvery = n <= 14 ? 1 : 5;
+    var xl = '';
+    for (var j = 0; j < n; j++){
+      var show = (j % showEvery === 0) || (j === n - 1);
+      if (show){
+        var parts = labels[j].split(' ');
+        xl += '<span>' + parts[0] + '<em> ' + parts[1] + '</em></span>';
+      } else {
+        xl += '<span></span>';
+      }
+    }
+    xlabelsEl.innerHTML = xl;
+
+    // hover wiring
+    var cells = chartEl.querySelectorAll('.hcell');
+    Array.prototype.forEach.call(cells, function(c){
+      c.addEventListener('mouseenter', function(){
+        showTip(parseInt(c.getAttribute('data-i'), 10));
+      });
+    });
+    chartEl.addEventListener('mouseleave', hideTip);
+
+    chartSub.textContent = segLabel + ' · MWh per day · last ' + days + ' days';
+  }
+
+  function showTip(i){
+    var line = document.getElementById('hLine');
+    var dg   = document.getElementById('hDotG');
+    var df   = document.getElementById('hDotF');
+    if (!line) return;
+
+    var x = curXOf(i);
+    line.setAttribute('x1', x); line.setAttribute('x2', x);
+    line.style.display = '';
+    dg.setAttribute('cx', x); dg.setAttribute('cy', curYOf(curGen[i])); dg.style.display = '';
+    df.setAttribute('cx', x); df.setAttribute('cy', curYOf(curFc[i]));  df.style.display = '';
+
+    var diff = curGen[i] - curFc[i];
+    var sign = diff >= 0 ? '+' : '−';
+
+    tipEl.innerHTML =
+      '<div class="tip-d">' + curLabels[i] + '</div>' +
+      '<div class="tip-r"><i style="background:#1F5FFF"></i>Generation<b>' + nf(curGen[i]) + ' MWh</b></div>' +
+      '<div class="tip-r"><i style="background:#A9B6C7"></i>Forecast<b>' + nf(curFc[i]) + ' MWh</b></div>' +
+      '<div class="tip-diff ' + (diff >= 0 ? 'pos' : 'neg') + '">' +
+        sign + nf(Math.abs(diff)) + ' MWh vs forecast</div>';
+
+    var leftPct = x / VBW * 100;
+    var topPct  = curYOf(curGen[i]) / VBH * 100;
+    leftPct = Math.min(85, Math.max(15, leftPct));
+    topPct  = Math.min(96, Math.max(45, topPct));
+
+    tipEl.style.left = leftPct + '%';
+    tipEl.style.top  = topPct + '%';
+    tipEl.style.opacity = '1';
+  }
+
+  function hideTip(){
+    tipEl.style.opacity = '0';
+    var line = document.getElementById('hLine');
+    var dg   = document.getElementById('hDotG');
+    var df   = document.getElementById('hDotF');
+    if (line) line.style.display = 'none';
+    if (dg)   dg.style.display   = 'none';
+    if (df)   df.style.display   = 'none';
+  }
+
+  /* ---------------- TABLE ---------------- */
+  var tbody = document.getElementById('tbody');
+  var sortKey = 'mwh', sortDir = 'desc';
+
+  function renderTable(){
+    var rows = SITES.slice().sort(function(a, b){
+      var av = a[sortKey], bv = b[sortKey];
+      if (typeof av === 'string'){
+        return sortDir === 'asc' ? av.localeCompare(bv) : bv.localeCompare(av);
+      }
+      return sortDir === 'asc' ? av - bv : bv - av;
+    });
+
+    var html = '';
+    rows.forEach(function(r){
+      var cls = r.status === 'Offline' ? ' class="offline-row"' : '';
+      html += '<tr' + cls + '>' +
+        '<td><div class="site-name">' + r.name + '</div><div class="site-region">' + r.region + '</div></td>' +
+        '<td class="num">' + r.mw.toFixed(1) + '</td>' +
+        '<td class="num">' + nf(r.mwh) + '</td>' +
+        '<td class="num">' + r.avail.toFixed(1) + '%</td>' +
+        '<td class="num">' + (r.alerts > 0
+            ? '<span class="al-count">' + r.alerts + '</span>'
+            : '<span class="muted">0</span>') + '</td>' +
+        '<td><span class="pill ' + r.status.toLowerCase() + '">' + r.status + '</span></td>' +
+      '</tr>';
+    });
+    tbody.innerHTML = html;
+
+    var headers = document.querySelectorAll('#siteTable thead th');
+    Array.prototype.forEach.call(headers, function(th){
+      th.classList.remove('sorted-asc', 'sorted-desc');
+      if (th.getAttribute('data-key') === sortKey){
+        th.classList.add(sortDir === 'asc' ? 'sorted-asc' : 'sorted-desc');
+      }
+    });
+  }
+
+  /* ---------------- EVENTS ---------------- */
+  var rangeSel = document.getElementById('rangeSel');
+  rangeSel.addEventListener('change', function(){
+    days = parseInt(rangeSel.value, 10);
+    hideTip();
+    renderChart();
+  });
+
+  var segBtns = document.querySelectorAll('.seg-btn');
+  var SEG_MAP = { all: 'All segments', utility: 'Utility-scale (28 sites)', ci: 'C&I (14 sites)' };
+  Array.prototype.forEach.call(segBtns, function(btn){
+    btn.addEventListener('click', function(){
+      Array.prototype.forEach.call(segBtns, function(b){ b.classList.remove('active'); });
+      btn.classList.add('active');
+      segLabel = SEG_MAP[btn.getAttribute('data-seg')];
+      chartSub.textContent = segLabel + ' · MWh per day · last ' + days + ' days';
+    });
+  });
+
+  var headers = document.querySelectorAll('#siteTable thead th');
+  Array.prototype.forEach.call(headers, function(th){
+    th.addEventListener('click', function(){
+      var key = th.getAttribute('data-key');
+      if (key === sortKey){
+        sortDir = sortDir === 'asc' ? 'desc' : 'asc';
+      } else {
+        sortKey = key;
+        sortDir = (key === 'name' || key === 'status') ? 'asc' : 'desc';
+      }
+      renderTable();
+    });
+  });
+
+  var alertEl = document.getElementById('alert');
+  document.getElementById('alertX').addEventListener('click', function(){
+    alertEl.parentNode.removeChild(alertEl);
+  });
+
+  /* ---------------- INIT ---------------- */
+  renderChart();
+  renderTable();
+
+})();
+</script>
+</body>
+</html>

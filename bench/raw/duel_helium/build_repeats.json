@@ -1,0 +1,50 @@
+[
+ {
+  "model": "gemini-helium",
+  "sample": 2,
+  "finish": "stop",
+  "tokens": 15032,
+  "seconds": 81.7,
+  "cost_usd": 0.1414,
+  "components": 13,
+  "interactive": 10,
+  "light": true,
+  "bytes": 39399
+ },
+ {
+  "model": "gemini-helium",
+  "sample": 3,
+  "finish": "stop",
+  "tokens": 14331,
+  "seconds": 78.1,
+  "cost_usd": 0.1348,
+  "components": 12,
+  "interactive": 11,
+  "light": true,
+  "bytes": 39730
+ },
+ {
+  "model": "deepseek-v4-1-flash-1214",
+  "sample": 2,
+  "finish": "stop",
+  "tokens": 30928,
+  "seconds": 137.0,
+  "cost_usd": 0.0186,
+  "components": 14,
+  "interactive": 7,
+  "light": true,
+  "bytes": 43941
+ },
+ {
+  "model": "deepseek-v4-1-flash-1214",
+  "sample": 3,
+  "finish": "stop",
+  "tokens": 37364,
+  "seconds": 156.9,
+  "cost_usd": 0.0225,
+  "components": 15,
+  "interactive": 6,
+  "light": true,
+  "bytes": 42118
+ }
+]

@@ -1,0 +1,20 @@
+{
+ "text": "```python\ndef merge_intervals(intervals):\n    if not intervals:\n        return []\n\n    ordered = sorted((interval[0], interval[1]) for interval in intervals)\n    merged = [[ordered[0][0], ordered[0][1]]]\n\n    for start, end in ordered[1:]:\n        if start <= merged[-1][1]:\n            if end > merged[-1][1]:\n                merged[-1][1] = end\n        else:\n            merged.append([start, end])\n\n    return merged\n```",
+ "reasoning_chars": 582,
+ "usage": {
+  "prompt_tokens": 140,
+  "completion_tokens": 249,
+  "total_tokens": 389,
+  "prompt_tokens_details": {
+   "cached_tokens": 0
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 136
+  }
+ },
+ "finish": "stop",
+ "t_first_delta": 1.0508318389765918,
+ "t_first_content": 2.1913899607025087,
+ "t_total": 2.623022635001689,
+ "cost": 0.0001704
+}

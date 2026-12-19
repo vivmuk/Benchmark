@@ -1,0 +1,20 @@
+{
+ "text": "{\"p1\":7.00357,\"p2\":2.22222,\"p3\":5480.318,\"p4\":30.0,\"p5\":2.19754,\"p6\":2.48,\"p7\":7.2,\"p8\":7546.05,\"p9\":10.0,\"p10\":548.39,\"m1\":0.71828,\"m2\":8,\"m3\":1,\"m4\":150,\"m5\":\"5,2\",\"m6\":\"1,2,3\",\"m7\":0.004525,\"m8\":0.5,\"m9\":31,\"m10\":24}",
+ "reasoning_chars": 8071,
+ "usage": {
+  "prompt_tokens": 866,
+  "completion_tokens": 3658,
+  "total_tokens": 4524,
+  "prompt_tokens_details": {
+   "cached_tokens": 0
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 3516
+  }
+ },
+ "finish": "stop",
+ "t_first_delta": 0.6931620121467859,
+ "t_first_content": 16.902777245966718,
+ "t_total": 17.393905400065705,
+ "cost": 0.00344614
+}
