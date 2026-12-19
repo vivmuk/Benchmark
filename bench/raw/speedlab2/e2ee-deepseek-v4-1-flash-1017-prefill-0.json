@@ -1,0 +1,24 @@
+{
+ "t_first_token": 2.3314750902354717,
+ "t_first_kind": "reasoning",
+ "t_first_content": 2.4078315501101315,
+ "t_last": 2.4078315501101315,
+ "content_chars": 2,
+ "reasoning_chars": 47,
+ "chunks": 4,
+ "finish": "stop",
+ "usage": {
+  "prompt_tokens": 4176,
+  "completion_tokens": 14,
+  "total_tokens": 4190,
+  "prompt_tokens_details": {
+   "cached_tokens": 0
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 11
+  }
+ },
+ "t_total": 2.416,
+ "probe": "prefill",
+ "cost": 0.00127
+}

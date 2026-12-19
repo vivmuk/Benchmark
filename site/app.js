@@ -47,8 +47,8 @@
     speedlab: {
       title: 'Speed lab',
       q: 'How fast does every model on the Venice API answer?',
-      lede: 'Every text model in the Venice catalogue — ' + ((window.SPEEDLAB && window.SPEEDLAB.catalog) || 144) + ' ids, e2ee and uncensored variants included — timed the same way: time to first token, time to the first visible word, streaming speed, a 120-word answer, and a ~4,000-token prompt.',
-      how: 'Time to first token is the wait from sending the request to the first streamed token; a hidden reasoning token counts. First word is the first visible character, so a model that thinks before it speaks shows the gap. Note that some providers deliver the whole short reply in one SSE chunk after a pause: for them the first-token number is the time to the complete reply, which is what any client sees. Tokens per second is billed output tokens (reasoning included) divided by total wall-clock seconds for the 120-word task ("Write a plain-prose explanation, about 120 words long, of how a bicycle works"), so it includes the wait; the 120-word answer column is that wall clock. The 4k prompt is one fixed ~4,000-token document followed by a one-word question: the column is seconds to its first token, and the small number is its token count divided by that time. Every model runs at its own default reasoning effort, printed under its name. First token and first word are medians of three runs of "Describe the ocean in one short sentence."; tokens per second and the 4k prompt are medians of two. One machine, one evening: treat it as a snapshot.'
+      lede: 'Every text model in the Venice catalogue — ' + ((window.SPEEDLAB && window.SPEEDLAB.catalog) || 144) + ' ids, e2ee and uncensored variants included — timed the same way across two back-to-back sweeps: time to first token, time to the first visible word, streaming speed, a 120-word answer, and a ~4,000-token prompt. Every figure is the median of all runs.',
+      how: 'Time to first token is the wait from sending the request to the first streamed token; a hidden reasoning token counts. First word is the first visible character, so a model that thinks before it speaks shows the gap. Note that some providers deliver the whole short reply in one SSE chunk after a pause: for them the first-token number is the time to the complete reply, which is what any client sees. Tokens per second is billed output tokens (reasoning included) divided by total wall-clock seconds for the 120-word task ("Write a plain-prose explanation, about 120 words long, of how a bicycle works"), so it includes the wait; the 120-word answer column is that wall clock. The 4k prompt is one fixed ~4,000-token document followed by a one-word question: the column is seconds to its first token, and the small number is its token count divided by that time. Every model runs at its own default reasoning effort, printed under its name. First token and first word come from "Describe the ocean in one short sentence."; tokens per second, the 120-word answer and the 4k prompt each come from their own probe. Two full sweeps were run back to back on the evening of 18 December, giving each model up to six pings and four of each other probe; every figure is the median of all successful runs across both sweeps (the tooltip on a bar shows its run count, range and, for first token, each sweep\'s own median). One machine, one evening: treat it as a snapshot, and small gaps between neighbours are noise.'
     }
   };
 
@@ -283,6 +283,19 @@
     if (v >= 1000000) return (Math.round(v / 10000) / 100) + 'M';
     return Math.round(v / 1000) + 'K';
   }
+  function slRuns(m, metric) {
+    var unit = metric === 'tps' ? ' tok/s' : 's';
+    var dgt = metric === 'tps' ? 1 : 2;
+    var t = (m[metric + '_n'] || 1) + ' runs';
+    if (metric === 'ttft' && m.ttft_sweeps) {
+      var sw = m.ttft_sweeps.filter(function (v) { return v != null; });
+      if (sw.length > 1) t += ' · sweep medians ' + sw.map(function (v) { return v.toFixed(2) + 's'; }).join(' / ');
+    }
+    if (m[metric + '_min'] != null && m[metric + '_max'] != null) {
+      t += ' · range ' + m[metric + '_min'].toFixed(dgt) + '–' + m[metric + '_max'].toFixed(dgt) + unit;
+    }
+    return t;
+  }
   function slTiles(S) {
     var ok = S.models.filter(function (m) { return m.status === 'ok' && m.ttft != null; });
     function pick(field, wantMax) {
@@ -326,9 +339,9 @@
     ok.forEach(function (m, i) {
       var sub = m.lab + ' · ' + (m.reasoning ? (m.effort ? 'reasoning ' + m.effort + ' by default' : 'reasoning on') : 'no reasoning');
       h += '<tr><td class="num">' + (i + 1) + '</td><td>' + who(m, sub) + '</td>' +
-        '<td><div class="bar" title="bar length scales with the square root of the time"><i style="width:' + Math.max(3, Math.sqrt(m.ttft / maxTtft) * 100) + '%"></i><b>' + m.ttft.toFixed(2) + 's</b></div></td>' +
+        '<td title="' + esc(slRuns(m, 'ttft')) + '"><div class="bar" title="bar length scales with the square root of the time"><i style="width:' + Math.max(3, Math.sqrt(m.ttft / maxTtft) * 100) + '%"></i><b>' + m.ttft.toFixed(2) + 's</b></div></td>' +
         '<td class="num">' + (m.first_word == null ? '—' : m.first_word.toFixed(2) + 's') + '</td>' +
-        '<td>' + (m.tps == null ? '—' : '<div class="bar"><i style="width:' + Math.max(3, m.tps / maxTps * 100) + '%"></i><b>' + m.tps + '</b></div>') + '</td>' +
+        '<td' + (m.tps == null ? '' : ' title="' + esc(slRuns(m, 'tps')) + '"') + '>' + (m.tps == null ? '—' : '<div class="bar"><i style="width:' + Math.max(3, m.tps / maxTps * 100) + '%"></i><b>' + m.tps + '</b></div>') + '</td>' +
         '<td class="num">' + (m.answer_s == null ? '—' : m.answer_s.toFixed(1) + 's') + '</td>' +
         '<td class="num">' + (m.prefill_s == null ? '<span title="' + esc(m.prefill_error || 'no result') + '">—</span>' : m.prefill_s.toFixed(2) + 's' + (m.prefill_tps ? '<small class="idx">' + num(m.prefill_tps) + ' tok/s</small>' : '')) + '</td>' +
         '<td class="num">' + slCtx(m.context) + '</td>' +

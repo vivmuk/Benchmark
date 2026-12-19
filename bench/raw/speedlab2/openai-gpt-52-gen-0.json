@@ -1,0 +1,21 @@
+{
+ "t_first_token": 2.5964591787196696,
+ "t_first_kind": "content",
+ "t_first_content": 2.5964591787196696,
+ "t_last": 3.7310230135917664,
+ "content_chars": 733,
+ "reasoning_chars": 2396,
+ "chunks": 147,
+ "finish": "stop",
+ "usage": {
+  "prompt_tokens": 35,
+  "completion_tokens": 198,
+  "total_tokens": 233,
+  "completion_tokens_details": {
+   "reasoning_tokens": 46
+  }
+ },
+ "t_total": 3.731,
+ "probe": "gen",
+ "cost": 0.002833
+}

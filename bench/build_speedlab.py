@@ -1,8 +1,15 @@
-"""Turn bench/raw/speedlab/*.json into site/speedlab.js (the Speed lab tab)."""
-import datetime, statistics
+"""Turn bench/raw/speedlab/*.json and bench/raw/speedlab2/*.json into site/speedlab.js (the Speed lab tab).
+
+Both directories hold the same probes for the same models (speedlab = sweep 1, speedlab2 = sweep 2).
+Every metric is the median over all successful runs from both sweeps: up to six pings, four
+120-word tasks and four 4k prompts per model.
+"""
+import datetime, re, statistics
 from common import *
 
 DIR = RAW / "speedlab"
+DIRS = [RAW / "speedlab", RAW / "speedlab2"]
+PROBES = ("ping", "gen", "prefill")
 
 
 def med(xs):
@@ -44,12 +51,46 @@ def lookup(mid, rules):
     return "Venice" if rules is LAB_RULES else "venice-color"
 
 
-def runs(mid, probe, n):
+def runs(mid, probe):
+    """Every stored result for this model and probe, sweep 1 then sweep 2."""
     out = []
-    for i in range(n):
-        r = load(DIR / ("%s-%s-%d.json" % (mid, probe, i)))
-        if r:
-            out.append(r)
+    prefix = "%s-%s-" % (mid, probe)
+    for d in DIRS:
+        if not d.exists():
+            continue
+        for p in sorted(d.iterdir(), key=lambda q: q.name):
+            name = p.name
+            if name.startswith(prefix) and name.endswith(".json") and name[len(prefix):-5].isdigit():
+                r = load(p)
+                if r:
+                    out.append(r)
+    return out
+
+
+def sweep_ttft(mid):
+    """Median time-to-first-token in each sweep, in DIRS order (None if that sweep has no run)."""
+    out = []
+    prefix = "%s-ping-" % mid
+    for d in DIRS:
+        vals = []
+        if d.exists():
+            for p in sorted(d.iterdir(), key=lambda q: q.name):
+                name = p.name
+                if name.startswith(prefix) and name.endswith(".json") and name[len(prefix):-5].isdigit():
+                    r = load(p)
+                    if r and not r.get("error") and r.get("t_first_token") is not None:
+                        vals.append(r["t_first_token"])
+        out.append(rnd(med(vals), 3))
+    return out
+
+
+def probe_files(mid):
+    """Probe result files for this model across both sweeps (a stricter match than a glob prefix)."""
+    pat = re.compile(r"^%s-(?:%s)-\d+\.json$" % (re.escape(mid), "|".join(PROBES)))
+    out = []
+    for d in DIRS:
+        if d.exists():
+            out += [p for p in d.iterdir() if pat.match(p.name)]
     return out
 
 
@@ -60,19 +101,20 @@ def build_model(mid, s):
          "price_in": s["in"], "price_out": s["out"], "context": s.get("context"), "privacy": s.get("privacy"),
          "reasoning": s["reasoning"], "effort": s.get("effort")}
 
-    ping = [r for r in runs(mid, "ping", 3) if not r.get("error")]
+    ping = [r for r in runs(mid, "ping") if not r.get("error")]
     ttfts = [r["t_first_token"] for r in ping if r.get("t_first_token") is not None]
     fws = [r["t_first_content"] for r in ping if r.get("t_first_content") is not None]
     m["ttft"] = rnd(med(ttfts), 3)
     m["ttft_min"] = rnd(min(ttfts), 3) if ttfts else None
     m["ttft_max"] = rnd(max(ttfts), 3) if ttfts else None
     m["ttft_n"] = len(ttfts)
+    m["ttft_sweeps"] = sweep_ttft(mid)
     m["first_word"] = rnd(med(fws), 3)
     m["first_word_min"] = rnd(min(fws), 3) if fws else None
     m["first_word_max"] = rnd(max(fws), 3) if fws else None
     m["first_word_n"] = len(fws)
 
-    gen = [r for r in runs(mid, "gen", 2)
+    gen = [r for r in runs(mid, "gen")
            if not r.get("error") and (r.get("usage") or {}).get("completion_tokens")]
     tps, ans, toks, trunc = [], [], [], 0
     for r in gen:
@@ -86,12 +128,14 @@ def build_model(mid, s):
         else:
             ans.append(r["t_total"])
     m["tps"] = rnd(med(tps), 1)
+    m["tps_min"] = rnd(min(tps), 1) if tps else None
+    m["tps_max"] = rnd(max(tps), 1) if tps else None
     m["tps_n"] = len(tps)
     m["out_tokens"] = rnd(med(toks), 0)
     m["answer_s"] = rnd(med(ans), 1)
     m["gen_truncated"] = trunc
 
-    pf = [r for r in runs(mid, "prefill", 2) if not r.get("error") and r.get("t_first_token") is not None]
+    pf = [r for r in runs(mid, "prefill") if not r.get("error") and r.get("t_first_token") is not None]
     pts = [r["t_first_token"] for r in pf]
     ptoks = [(r.get("usage") or {}).get("prompt_tokens") for r in pf]
     ptoks = [x for x in ptoks if x]
@@ -100,13 +144,13 @@ def build_model(mid, s):
     m["prefill_n"] = len(pts)
     m["prefill_tps"] = round(med(ptoks) / med(pts)) if (pts and ptoks) else None
     if m["prefill_s"] is None:
-        e = next((r for r in runs(mid, "prefill", 2) if r.get("error")), None)
+        e = next((r for r in runs(mid, "prefill") if r.get("error")), None)
         if e:
             m["prefill_error"] = ("timed out after 120 s" if e.get("error") == "exception"
                                   else "HTTP %s" % e.get("error"))
 
     if m["ttft"] is None:
-        e = next((r for r in runs(mid, "ping", 3) if r.get("error")), None)
+        e = next((r for r in runs(mid, "ping") if r.get("error")), None)
         m["status"] = "failed"
         m["error"] = ("%s: %s" % (e.get("error"), str(e.get("body", ""))[:180])) if e else "No result."
     else:
@@ -118,19 +162,19 @@ def main():
     specs = load(DIR / "specs.json") or {}
     models, spend = [], 0.0
     for mid, s in specs.items():
-        for p in sorted(DIR.glob(mid + "-*.json")):
+        for p in probe_files(mid):
             try:
                 spend += (json.loads(p.read_text()).get("cost") or 0)
             except Exception:
                 pass
-        if not (DIR / (mid + "-ping-0.json")).exists() and not (DIR / (mid + "-ping-1.json")).exists():
+        if not runs(mid, "ping"):
             continue
         models.append(build_model(mid, s))
     # newest first when equal on every other sort
     models.sort(key=lambda m: m["released"], reverse=True)
     ok = [m for m in models if m.get("ttft") is not None]
     data = {"generated": datetime.date.today().isoformat(), "catalog": len(specs), "tested": len(ok),
-            "spend": round(spend, 2), "models": models}
+            "sweeps": len(DIRS), "spend": round(spend, 2), "models": models}
     (SITE / "speedlab.js").write_text("window.SPEEDLAB = " + json.dumps(data, indent=1).replace("</", "<\\/") + ";\n")
     print("speedlab: %d models, %d with ttft, spend $%.2f" % (len(models), len(ok), spend))
     for m in sorted(ok, key=lambda x: x["ttft"])[:12]:
