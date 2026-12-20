@@ -1,0 +1,22 @@
+{
+ "text": "A suspension bridge supports its deck by converting downward loads into tension in its main cables, then delivering those cable forces to towers and anchorages. The weight of the roadway, traffic, and the deck structure itself first acts on floor beams and other deck members. These connect to a stiffening girder or truss that distributes concentrated wheel loads among several hangers and limits local bending. Most of the load on the long spans is not carried along the deck to its ends. Instead, vertical suspenders, usually called hangers, support the deck from the main cables. The hangers are in tension, and each transfers a share of the deck load upward to a cable.\n\nA main cable hangs in a curve between supports and also carries its own considerable weight. Because it is flexible, it supports load primarily through tension rather than bending. Under a uniformly distributed load, its ideal shape is approximately a parabola. Every hanger adds downward force, changing the cable\u2019s slope as load is collected along its length. Near midspan, where the cable is relatively flat, its tension is directed mostly horizontally. Closer to the towers, where the cable is steeper, the same tension has a much larger vertical component. Thus, the cable gradually gathers the deck and cable loads and redirects them toward its ends. Its sag is important: a flatter cable generally requires greater tension and exerts larger horizontal forces on its supports.\n\nAt each tower, the cable passes over a saddle. The cable segments on either side pull downward along their slopes, placing the tower largely in compression. Their horizontal pulls often oppose one another, especially when the spans are balanced, although the tower must also resist unbalanced forces caused by unequal spans, traffic, wind, and construction stages. The tower conveys the resulting vertical force and any bending effects into its foundation. A large footing, caisson, or group of piles then spreads that force into competent soil or rock, so the ground ultimately supplies the upward reaction.\n\nBeyond the towers, the cables continue down to anchorages at the ends of the bridge. Here the cable tension pulls inward toward the spans and usually upward as well. The anchorage must resist both effects. A gravity anchorage uses its enormous weight and friction against the ground; other designs embed concrete blocks in rock or use rock anchors and tensioned tendons. These elements transfer the horizontal pull and uplift safely into the surrounding ground.\n\nThe complete load path is therefore deck, floor system, hangers, main cables, towers and anchorages, foundations, and finally soil or rock. The stiffening deck keeps the roadway serviceable and shares loads locally, while the curved cables provide the long-span support and the ground-supported towers and anchorages close the structural system.",
+ "reasoning_chars": 6706,
+ "usage": {
+  "prompt_tokens": 52,
+  "completion_tokens": 1898,
+  "total_tokens": 1950,
+  "prompt_tokens_details": {
+   "cached_tokens": 0
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 1342,
+   "image_tokens": 0,
+   "audio_tokens": 0
+  }
+ },
+ "finish": "stop",
+ "t_first_delta": 0.6091076913289726,
+ "t_first_content": 10.51661956589669,
+ "t_total": 13.98509865719825,
+ "cost": 0.000459888
+}

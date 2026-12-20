@@ -1,0 +1,22 @@
+{
+ "text": "A suspension bridge carries load by putting its long main cables into tension and its towers into compression. The deck itself, usually supported by a stiffening truss or girder, forms the roadway and helps spread the weight of vehicles and the bridge\u2019s own materials. It does not simply span unsupported between the towers. Instead, loads travel through the deck and stiffening structure to vertical or inclined suspender cables, often called hangers. These hangers suspend the deck from the main cables at regular intervals. When a vehicle presses down on the deck, nearby hangers pull upward on it, while the deck and hangers in turn pull downward on the main cables. Because many hangers share the load, a concentrated weight is divided among several points rather than acting at one location.\n\nThe main cables are the bridge\u2019s principal spanning elements. They pass over saddles at the tops of the towers and continue beyond them to large anchorages. Under the downward forces from the hangers, each cable forms a curved shape and resists by developing tension along its length. Steel cable strands are especially effective in this role because they are strong in tension but comparatively weak in compression. The cable\u2019s curvature is important: inclined pulls on its small sections are balanced through the cable\u2019s slope and tension, so distributed deck loads become forces along the cable toward the towers and anchorages. The towers and cable profile are designed together so this transfer remains stable as traffic moves.\n\nAt each tower, the cables exert a downward force and pull along their respective spans over the saddle. The tower carries the downward component mainly in compression through its steel or concrete structure to the pier and foundation. Those foundations spread the force into soil or rock and resist settlement and sliding. The cable forces on opposite sides are not always identical, especially when one side is more heavily loaded or during wind and temperature changes, so the tower and its bracing must accommodate those imbalances.\n\nAt the ends, anchorages resist the large, mostly horizontal pull of the main cables. In a ground-anchored suspension bridge, they are commonly massive concrete blocks founded on competent soil or bedrock, though rock anchorages may instead be cut directly into stable rock. The cables are fixed into these structures so their tension passes through concrete, steel, friction, bearing, and the surrounding ground. Thus, an anchorage does not hold the bridge merely by its own weight; its mass, shape, and foundation provide the resistance needed to prevent movement.\n\nThe same basic path applies to permanent and temporary loads. The bridge\u2019s dead weight and the live weight of traffic pass from deck to hangers, from hangers into main-cable tension, and finally into tower compression and anchorage restraint before reaching the ground. Wind, vibration, temperature changes, and moving traffic also alter these forces. The stiffening deck limits excessive deflection and twisting, while the cables, saddles, hangers, towers, and foundations are detailed to keep loads flowing smoothly. A suspension bridge is therefore not supported by cables alone: it is a continuous system in which the deck, cables, towers, anchorages, and ground each perform a distinct part of the load-carrying role.",
+ "reasoning_chars": 7792,
+ "usage": {
+  "prompt_tokens": 52,
+  "completion_tokens": 2231,
+  "total_tokens": 2283,
+  "prompt_tokens_details": {
+   "cached_tokens": 0
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 1590,
+   "image_tokens": 0,
+   "audio_tokens": 0
+  }
+ },
+ "finish": "stop",
+ "t_first_delta": 0.6183629035949707,
+ "t_first_content": 4.881981484591961,
+ "t_total": 7.21737155970186,
+ "cost": 0.000269904
+}

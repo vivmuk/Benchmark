@@ -160,5 +160,20 @@
   "mean": 2.25,
   "changed_pct": 4.95,
   "leg_pct": 6.34
+ },
+ "mistral-5-flash": {
+  "mean": 1.88,
+  "changed_pct": 4.59,
+  "leg_pct": 7.9
+ },
+ "mistral-5-nano": {
+  "mean": 1.77,
+  "changed_pct": 5.07,
+  "leg_pct": 11.25
+ },
+ "muse-glimmer-1-5": {
+  "mean": 4.01,
+  "changed_pct": 8.69,
+  "leg_pct": 13.7
  }
 }

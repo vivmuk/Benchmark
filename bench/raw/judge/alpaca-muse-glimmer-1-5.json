@@ -1,0 +1,106 @@
+{
+ "rubric": "v13",
+ "median": {
+  "anatomy": 2,
+  "craft": 4,
+  "pace": 4,
+  "smoothness": 4
+ },
+ "rationale": {
+  "anatomy": "joints 0/4, chest and rump; level 1.80",
+  "craft": "level 3.80; A shadow sits on the grass below the raised hooves.",
+  "pace": "1.11 cycles/s (confidence 0.33), 8.82% change per frame",
+  "smoothness": "frame change [7.68, 8.69, 7.77], spread 0.12",
+  "proportions": "neck 1.18, head 0.46, leg/depth 0.61 (diagnostic, not scored)"
+ },
+ "judges_used": 2,
+ "captioner": "openai-gpt-6-sol",
+ "observations": {
+  "description": "A white alpaca with a striped blanket alternates its leg positions while remaining above a grassy path.",
+  "parts": {
+   "legs_visible": 4,
+   "legs_with_visible_joint": 0,
+   "leg_attachment": "chest_and_rump",
+   "ears": "small_pointed",
+   "tail_visible": false,
+   "detached_parts": false,
+   "notes": "All four hooves are visible above the path."
+  },
+  "points": {
+   "chest": [
+    594,
+    602
+   ],
+   "rump": [
+    385,
+    569
+   ],
+   "neck_base": [
+    580,
+    486
+   ],
+   "poll": [
+    650,
+    250
+   ],
+   "muzzle": [
+    690,
+    333
+   ],
+   "belly": [
+    500,
+    700
+   ],
+   "ground": [
+    590,
+    726
+   ]
+  },
+  "gait": {
+   "feet_planted": false,
+   "sliding_or_popping": true,
+   "legs_change_between_frames": true,
+   "notes": "The legs alternate between two positions, but the hooves do not reach the path."
+  },
+  "craft": {
+   "seams_or_stray_shapes": false,
+   "inconsistent_light": false,
+   "clipped_elements": false,
+   "contact_shadow": true,
+   "notes": "A shadow sits on the grass below the raised hooves."
+  }
+ },
+ "ratios": {
+  "body_len": 211.6,
+  "neck_len": 247.4,
+  "head_len": 96.2,
+  "leg_len": 70,
+  "neck_body": 1.178,
+  "head_body": 0.458,
+  "leg_depth": 0.606
+ },
+ "smoothness": {
+  "changed": [
+   7.68,
+   8.69,
+   7.77
+  ],
+  "mean": 8.05,
+  "spread": 0.12,
+  "score": 4
+ },
+ "pace": {
+  "cadence": 1.11,
+  "strength": 0.33,
+  "mean_change": 8.82,
+  "score": 4
+ },
+ "motion": {
+  "mean": 4.01,
+  "changed_pct": 8.69,
+  "leg_pct": 13.7
+ },
+ "verdict": {
+  "jev+openai-gpt-6-sol": "A white alpaca with a striped blanket alternates its leg positions while remaining above a grassy path."
+ }
+}

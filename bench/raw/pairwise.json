@@ -9545,165 +9545,1410 @@
      0.81
     ]
    }
+  },
+  "amazon-ergo-1-0|mistral-5-nano": {
+   "a": "amazon-ergo-1-0",
+   "b": "mistral-5-nano",
+   "vision": {
+    "anatomy": "B",
+    "craft": "A",
+    "note": "B\u2019s jointed legs are more clearly attached beneath the chest and rump, while A has cleaner, more consistent vector detailing."
+   },
+   "jev": {
+    "anatomy": "B",
+    "anatomy_p": [
+     0.01,
+     0.99
+    ],
+    "craft": "B",
+    "craft_p": [
+     0.31,
+     0.69
+    ]
+   }
+  },
+  "amazon-ergo-1-0|muse-glimmer-1-5": {
+   "a": "amazon-ergo-1-0",
+   "b": "muse-glimmer-1-5",
+   "vision": {
+    "anatomy": "A",
+    "craft": "A",
+    "note": "A shows clearer leg joints and attachments, and its construction and lighting are more consistent than B\u2019s."
+   },
+   "jev": {
+    "anatomy": "B",
+    "anatomy_p": [
+     0.29,
+     0.71
+    ],
+    "craft": "tie",
+    "craft_p": [
+     0.53,
+     0.47
+    ]
+   }
+  },
+  "claude-fable-5-2|gemini-helium": {
+   "a": "claude-fable-5-2",
+   "b": "gemini-helium",
+   "vision": {
+    "anatomy": "A",
+    "craft": "A",
+    "note": "A\u2019s legs connect more clearly to its body and its shapes are cleaner, while B has a foreleg that appears to end abruptly."
+   },
+   "jev": {
+    "anatomy": "B",
+    "anatomy_p": [
+     0.31,
+     0.69
+    ],
+    "craft": "B",
+    "craft_p": [
+     0.3,
+     0.7
+    ]
+   }
+  },
+  "claude-fable-5-2|muse-glimmer-1-5": {
+   "a": "claude-fable-5-2",
+   "b": "muse-glimmer-1-5",
+   "vision": {
+    "anatomy": "A",
+    "craft": "A",
+    "note": "A has four visibly jointed legs attached to its body and more coherent construction, while B\u2019s short legs lack clear joints and its basket interrupts the body outline."
+   },
+   "jev": {
+    "anatomy": "A",
+    "anatomy_p": [
+     0.93,
+     0.07
+    ],
+    "craft": "B",
+    "craft_p": [
+     0.15,
+     0.85
+    ]
+   }
+  },
+  "claude-fable-5-2|openai-gpt-63-astra": {
+   "a": "claude-fable-5-2",
+   "b": "openai-gpt-63-astra",
+   "vision": {
+    "anatomy": "B",
+    "craft": "B",
+    "note": "B has more proportionate features and visibly connected legs, with more consistent shading and cleaner construction."
+   },
+   "jev": {
+    "anatomy": "A",
+    "anatomy_p": [
+     1.0,
+     0.0
+    ],
+    "craft": "B",
+    "craft_p": [
+     0.3,
+     0.7
+    ]
+   }
+  },
+  "claude-haiku-5-5|mistral-5-flash": {
+   "a": "claude-haiku-5-5",
+   "b": "mistral-5-flash",
+   "vision": {
+    "anatomy": "B",
+    "craft": "B",
+    "note": "B has a visible tail and more proportionate, connected anatomy, while A\u2019s elongated neck and overlapping body shapes look less clean."
+   },
+   "jev": {
+    "anatomy": "B",
+    "anatomy_p": [
+     0.32,
+     0.68
+    ],
+    "craft": "B",
+    "craft_p": [
+     0.07,
+     0.93
+    ]
+   }
+  },
+  "claude-haiku-5-5|muse-glimmer-1-5": {
+   "a": "claude-haiku-5-5",
+   "b": "muse-glimmer-1-5",
+   "vision": {
+    "anatomy": "A",
+    "craft": "B",
+    "note": "A shows four legs attached beneath the body, while B has cleaner, more consistent vector shapes."
+   },
+   "jev": {
+    "anatomy": "A",
+    "anatomy_p": [
+     0.84,
+     0.16
+    ],
+    "craft": "B",
+    "craft_p": [
+     0.08,
+     0.92
+    ]
+   }
+  },
+  "claude-sonnet-5-5|gemini-helium": {
+   "a": "claude-sonnet-5-5",
+   "b": "gemini-helium",
+   "vision": {
+    "anatomy": "B",
+    "craft": "B",
+    "note": "B has more clearly attached, jointed legs and a proportionate head and neck, with cleaner shapes and fewer visible seams."
+   },
+   "jev": {
+    "anatomy": "B",
+    "anatomy_p": [
+     0.0,
+     1.0
+    ],
+    "craft": "B",
+    "craft_p": [
+     0.37,
+     0.63
+    ]
+   }
+  },
+  "claude-sonnet-5-5|qwen-4-35b-a3b": {
+   "a": "claude-sonnet-5-5",
+   "b": "qwen-4-35b-a3b",
+   "vision": {
+    "anatomy": "A",
+    "craft": "B",
+    "note": "A shows more clearly jointed legs, while B has cleaner shapes with fewer visible seams."
+   },
+   "jev": {
+    "anatomy": "tie",
+    "anatomy_p": [
+     0.51,
+     0.49
+    ],
+    "craft": "A",
+    "craft_p": [
+     0.63,
+     0.37
+    ]
+   }
+  },
+  "deepseek-v4-1-flash-1017|muse-glimmer-1-5": {
+   "a": "deepseek-v4-1-flash-1017",
+   "b": "muse-glimmer-1-5",
+   "vision": {
+    "anatomy": "B",
+    "craft": "B",
+    "note": "B has more clearly jointed, properly attached legs and cleaner vector shapes, while A\u2019s legs are straight and its fleece has visible seams."
+   },
+   "jev": {
+    "anatomy": "A",
+    "anatomy_p": [
+     0.93,
+     0.07
+    ],
+    "craft": "B",
+    "craft_p": [
+     0.1,
+     0.9
+    ]
+   }
+  },
+  "deepseek-v4-1-flash-1017-uncensored|mistral-5-flash": {
+   "a": "deepseek-v4-1-flash-1017-uncensored",
+   "b": "mistral-5-flash",
+   "vision": {
+    "anatomy": "A",
+    "craft": "B",
+    "note": "A shows four attached legs and a more proportionate body, while B has cleaner, more consistent vector shapes."
+   },
+   "jev": {
+    "anatomy": "B",
+    "anatomy_p": [
+     0.44,
+     0.56
+    ],
+    "craft": "B",
+    "craft_p": [
+     0.01,
+     0.99
+    ]
+   }
+  },
+  "deepseek-v4-1-flash-1017-uncensored|muse-glimmer-1-5": {
+   "a": "deepseek-v4-1-flash-1017-uncensored",
+   "b": "muse-glimmer-1-5",
+   "vision": {
+    "anatomy": "A",
+    "craft": "B",
+    "note": "A has more convincing leg placement and a visible tail, while B has cleaner, more consistent vector shapes."
+   },
+   "jev": {
+    "anatomy": "A",
+    "anatomy_p": [
+     0.86,
+     0.14
+    ],
+    "craft": "B",
+    "craft_p": [
+     0.01,
+     0.99
+    ]
+   }
+  },
+  "deepseek-v4-1-flash-1214|gemini-4-neon": {
+   "a": "deepseek-v4-1-flash-1214",
+   "b": "gemini-4-neon",
+   "vision": {
+    "anatomy": "B",
+    "craft": "B",
+    "note": "B has visibly jointed, attached legs and a tail, with more coherent shading and cleaner construction."
+   },
+   "jev": {
+    "anatomy": "B",
+    "anatomy_p": [
+     0.0,
+     1.0
+    ],
+    "craft": "A",
+    "craft_p": [
+     0.67,
+     0.33
+    ]
+   }
+  },
+  "deepseek-v4-1-flash-1214|mistral-5-nano": {
+   "a": "deepseek-v4-1-flash-1214",
+   "b": "mistral-5-nano",
+   "vision": {
+    "anatomy": "B",
+    "craft": "B",
+    "note": "B shows a tail and clearly jointed legs attached at the front and rear, with cleaner, less cluttered shapes."
+   },
+   "jev": {
+    "anatomy": "B",
+    "anatomy_p": [
+     0.0,
+     1.0
+    ],
+    "craft": "B",
+    "craft_p": [
+     0.14,
+     0.86
+    ]
+   }
+  },
+  "deepseek-v4-1-flash-1214|openai-gpt-62-sol-pro": {
+   "a": "deepseek-v4-1-flash-1214",
+   "b": "openai-gpt-62-sol-pro",
+   "vision": {
+    "anatomy": "B",
+    "craft": "B",
+    "note": "B has a visible tail and articulated, clearly attached legs, with cleaner and more consistent construction."
+   },
+   "jev": {
+    "anatomy": "B",
+    "anatomy_p": [
+     0.0,
+     1.0
+    ],
+    "craft": "B",
+    "craft_p": [
+     0.18,
+     0.82
+    ]
+   }
+  },
+  "deepseek-v4-1-flash-1214|pareto": {
+   "a": "deepseek-v4-1-flash-1214",
+   "b": "pareto",
+   "vision": {
+    "anatomy": "B",
+    "craft": "B",
+    "note": "B has a visible tail and more clearly jointed, proportionate legs, with cleaner, more consistent shapes."
+   },
+   "jev": {
+    "anatomy": "B",
+    "anatomy_p": [
+     0.0,
+     1.0
+    ],
+    "craft": "B",
+    "craft_p": [
+     0.23,
+     0.77
+    ]
+   }
+  },
+  "e2ee-kimi-k3-1-pro-p|mistral-5-nano": {
+   "a": "e2ee-kimi-k3-1-pro-p",
+   "b": "mistral-5-nano",
+   "vision": {
+    "anatomy": "A",
+    "craft": "A",
+    "note": "A has a more proportionate neck and clearly jointed, attached legs, while B\u2019s legs look disjointed and its neck is disproportionately long."
+   },
+   "jev": {
+    "anatomy": "B",
+    "anatomy_p": [
+     0.4,
+     0.6
+    ],
+    "craft": "B",
+    "craft_p": [
+     0.23,
+     0.77
+    ]
+   }
+  },
+  "e2ee-kimi-k3-1-pro-p|openai-gpt-62-astra": {
+   "a": "e2ee-kimi-k3-1-pro-p",
+   "b": "openai-gpt-62-astra",
+   "vision": {
+    "anatomy": "B",
+    "craft": "B",
+    "note": "B has a visible tail and more coherently attached legs, with cleaner contours than A\u2019s awkwardly overlapping limbs and fleece."
+   },
+   "jev": {
+    "anatomy": "A",
+    "anatomy_p": [
+     1.0,
+     0.0
+    ],
+    "craft": "A",
+    "craft_p": [
+     1.0,
+     0.0
+    ]
+   }
+  },
+  "e2ee-kimi-k3-1-pro-p|qwen-4-35b-a3b": {
+   "a": "e2ee-kimi-k3-1-pro-p",
+   "b": "qwen-4-35b-a3b",
+   "vision": {
+    "anatomy": "A",
+    "craft": "A",
+    "note": "A has visibly jointed legs and more defined, consistently constructed features, while B\u2019s legs are short and its body details are less distinct."
+   },
+   "jev": {
+    "anatomy": "A",
+    "anatomy_p": [
+     0.98,
+     0.02
+    ],
+    "craft": "A",
+    "craft_p": [
+     0.63,
+     0.37
+    ]
+   }
+  },
+  "gemini-4-carbon|muse-glimmer-1-5": {
+   "a": "gemini-4-carbon",
+   "b": "muse-glimmer-1-5",
+   "vision": {
+    "anatomy": "A",
+    "craft": "A",
+    "note": "A shows more clearly attached, jointed legs and cleaner construction; B\u2019s legs are obscured and it has a stray mark in the sky."
+   },
+   "jev": {
+    "anatomy": "B",
+    "anatomy_p": [
+     0.3,
+     0.7
+    ],
+    "craft": "B",
+    "craft_p": [
+     0.0,
+     1.0
+    ]
+   }
+  },
+  "gemini-4-hydrogen|mistral-5-nano": {
+   "a": "gemini-4-hydrogen",
+   "b": "mistral-5-nano",
+   "vision": {
+    "anatomy": "A",
+    "craft": "A",
+    "note": "A has more clearly attached, jointed legs and cleaner contours; B\u2019s lower legs and hooves look fragmented."
+   },
+   "jev": {
+    "anatomy": "B",
+    "anatomy_p": [
+     0.35,
+     0.65
+    ],
+    "craft": "B",
+    "craft_p": [
+     0.0,
+     1.0
+    ]
+   }
+  },
+  "gemini-4-hydrogen|muse-glimmer-1-5": {
+   "a": "gemini-4-hydrogen",
+   "b": "muse-glimmer-1-5",
+   "vision": {
+    "anatomy": "A",
+    "craft": "A",
+    "note": "A has more clearly jointed, attached legs and cleaner, more consistent construction; B has stubby legs and a stray mark in the sky."
+   },
+   "jev": {
+    "anatomy": "A",
+    "anatomy_p": [
+     0.95,
+     0.05
+    ],
+    "craft": "B",
+    "craft_p": [
+     0.0,
+     1.0
+    ]
+   }
+  },
+  "gemini-4-neon|muse-glimmer-1-5": {
+   "a": "gemini-4-neon",
+   "b": "muse-glimmer-1-5",
+   "vision": {
+    "anatomy": "A",
+    "craft": "A",
+    "note": "A has more clearly attached, jointed legs and a visible tail, with cleaner, more consistent construction than B."
+   },
+   "jev": {
+    "anatomy": "A",
+    "anatomy_p": [
+     0.96,
+     0.04
+    ],
+    "craft": "tie",
+    "craft_p": [
+     0.46,
+     0.54
+    ]
+   }
+  },
+  "gemini-helium|glm-5-3-flash-uncensored": {
+   "a": "gemini-helium",
+   "b": "glm-5-3-flash-uncensored",
+   "vision": {
+    "anatomy": "A",
+    "craft": "A",
+    "note": "A has clearly attached, jointed legs and more coherent vector construction, while B\u2019s limbs and body shapes look less cleanly assembled."
+   },
+   "jev": {
+    "anatomy": "A",
+    "anatomy_p": [
+     1.0,
+     0.0
+    ],
+    "craft": "A",
+    "craft_p": [
+     1.0,
+     0.0
+    ]
+   }
+  },
+  "gemini-helium|hy4": {
+   "a": "gemini-helium",
+   "b": "hy4",
+   "vision": {
+    "anatomy": "A",
+    "craft": "A",
+    "note": "A has a more proportionate head and visibly jointed legs, with smoother construction than B\u2019s thin, awkwardly attached legs."
+   },
+   "jev": {
+    "anatomy": "A",
+    "anatomy_p": [
+     0.97,
+     0.03
+    ],
+    "craft": "A",
+    "craft_p": [
+     0.66,
+     0.34
+    ]
+   }
+  },
+  "gemini-helium|inkling-2-mini": {
+   "a": "gemini-helium",
+   "b": "inkling-2-mini",
+   "vision": {
+    "anatomy": "B",
+    "craft": "A",
+    "note": "B has a more proportionate neck and clearer leg placement, while A has crisper vector shapes and more polished lighting."
+   },
+   "jev": {
+    "anatomy": "B",
+    "anatomy_p": [
+     0.44,
+     0.56
+    ],
+    "craft": "A",
+    "craft_p": [
+     1.0,
+     0.0
+    ]
+   }
+  },
+  "gemini-helium|kimi-k3-1-pro": {
+   "a": "gemini-helium",
+   "b": "kimi-k3-1-pro",
+   "vision": {
+    "anatomy": "B",
+    "craft": "B",
+    "note": "B shows four clearly connected, jointed legs and a more coherent outline, while A\u2019s legs are harder to distinguish and its construction has visible seams."
+   },
+   "jev": {
+    "anatomy": "B",
+    "anatomy_p": [
+     0.24,
+     0.76
+    ],
+    "craft": "A",
+    "craft_p": [
+     0.69,
+     0.31
+    ]
+   }
+  },
+  "gemini-helium|kimi-k3-1-pro-highspeed": {
+   "a": "gemini-helium",
+   "b": "kimi-k3-1-pro-highspeed",
+   "vision": {
+    "anatomy": "B",
+    "craft": "B",
+    "note": "B has more clearly jointed, attached legs and a more cohesive finish; A shows visible seams where its limbs meet the body."
+   },
+   "jev": {
+    "anatomy": "A",
+    "anatomy_p": [
+     0.99,
+     0.01
+    ],
+    "craft": "A",
+    "craft_p": [
+     0.74,
+     0.26
+    ]
+   }
+  },
+  "gemini-helium|mistral-5-nano": {
+   "a": "gemini-helium",
+   "b": "mistral-5-nano",
+   "vision": {
+    "anatomy": "A",
+    "craft": "A",
+    "note": "A has clearer leg attachments and a visible tail, with more cohesive shapes and lighting than B."
+   },
+   "jev": {
+    "anatomy": "A",
+    "anatomy_p": [
+     0.56,
+     0.44
+    ],
+    "craft": "B",
+    "craft_p": [
+     0.23,
+     0.77
+    ]
+   }
+  },
+  "gemini-helium|openai-gpt-62-astra": {
+   "a": "gemini-helium",
+   "b": "openai-gpt-62-astra",
+   "vision": {
+    "anatomy": "B",
+    "craft": "B",
+    "note": "B\u2019s legs remain connected and its construction is more cohesive, while A has a visibly detached hoof and seams at the leg joints."
+   },
+   "jev": {
+    "anatomy": "A",
+    "anatomy_p": [
+     1.0,
+     0.0
+    ],
+    "craft": "A",
+    "craft_p": [
+     1.0,
+     0.0
+    ]
+   }
+  },
+  "gemini-helium|qwen-4-max": {
+   "a": "gemini-helium",
+   "b": "qwen-4-max",
+   "vision": {
+    "anatomy": "A",
+    "craft": "A",
+    "note": "A has a continuous neck and more clearly attached legs, while B\u2019s neck appears fragmented and its construction less cohesive."
+   },
+   "jev": {
+    "anatomy": "A",
+    "anatomy_p": [
+     1.0,
+     0.0
+    ],
+    "craft": "A",
+    "craft_p": [
+     1.0,
+     0.0
+    ]
+   }
+  },
+  "glm-5-3-flash-uncensored|mistral-5-flash": {
+   "a": "glm-5-3-flash-uncensored",
+   "b": "mistral-5-flash",
+   "vision": {
+    "anatomy": "B",
+    "craft": "B",
+    "note": "B has a more coherent body with attached legs, neck, head, and tail, while A appears to float with a detached-looking leg."
+   },
+   "jev": {
+    "anatomy": "B",
+    "anatomy_p": [
+     0.01,
+     0.99
+    ],
+    "craft": "B",
+    "craft_p": [
+     0.0,
+     1.0
+    ]
+   }
+  },
+  "glm-5-3-flash-uncensored|muse-glimmer-1-5": {
+   "a": "glm-5-3-flash-uncensored",
+   "b": "muse-glimmer-1-5",
+   "vision": {
+    "anatomy": "B",
+    "craft": "A",
+    "note": "B has legs attached at both the chest and rump, while A has the cleaner, more cohesive vector finish."
+   },
+   "jev": {
+    "anatomy": "B",
+    "anatomy_p": [
+     0.07,
+     0.93
+    ],
+    "craft": "B",
+    "craft_p": [
+     0.0,
+     1.0
+    ]
+   }
+  },
+  "hy4|mistral-5-flash": {
+   "a": "hy4",
+   "b": "mistral-5-flash",
+   "vision": {
+    "anatomy": "B",
+    "craft": "B",
+    "note": "B has a visible tail and more coherent leg attachments, with cleaner shapes and fewer apparent seams than A."
+   },
+   "jev": {
+    "anatomy": "A",
+    "anatomy_p": [
+     0.99,
+     0.01
+    ],
+    "craft": "B",
+    "craft_p": [
+     0.22,
+     0.78
+    ]
+   }
+  },
+  "inkling-2-mini|mistral-5-flash": {
+   "a": "inkling-2-mini",
+   "b": "mistral-5-flash",
+   "vision": {
+    "anatomy": "A",
+    "craft": "B",
+    "note": "A shows four attached legs and a tail, while B has cleaner, more consistent vector shapes."
+   },
+   "jev": {
+    "anatomy": "A",
+    "anatomy_p": [
+     0.97,
+     0.03
+    ],
+    "craft": "B",
+    "craft_p": [
+     0.01,
+     0.99
+    ]
+   }
+  },
+  "inkling-2-mini|mistral-5-nano": {
+   "a": "inkling-2-mini",
+   "b": "mistral-5-nano",
+   "vision": {
+    "anatomy": "B",
+    "craft": "B",
+    "note": "B has clearer leg joints and a more proportionate head and neck, with fewer visible construction seams."
+   },
+   "jev": {
+    "anatomy": "A",
+    "anatomy_p": [
+     0.65,
+     0.35
+    ],
+    "craft": "B",
+    "craft_p": [
+     0.02,
+     0.98
+    ]
+   }
+  },
+  "inkling-2-mini|muse-glimmer-1-5": {
+   "a": "inkling-2-mini",
+   "b": "muse-glimmer-1-5",
+   "vision": {
+    "anatomy": "A",
+    "craft": "B",
+    "note": "A shows more clearly attached legs and a tail, while B has cleaner, more consistent vector construction."
+   },
+   "jev": {
+    "anatomy": "A",
+    "anatomy_p": [
+     0.91,
+     0.09
+    ],
+    "craft": "B",
+    "craft_p": [
+     0.01,
+     0.99
+    ]
+   }
+  },
+  "kimi-k3-1-pro|kimi-k3-1-pro-highspeed": {
+   "a": "kimi-k3-1-pro",
+   "b": "kimi-k3-1-pro-highspeed",
+   "vision": {
+    "anatomy": "A",
+    "craft": "A",
+    "note": "A has more clearly jointed, well-spaced legs and cleaner limb-to-body connections, while B\u2019s legs and fleece overlap awkwardly."
+   },
+   "jev": {
+    "anatomy": "A",
+    "anatomy_p": [
+     0.99,
+     0.01
+    ],
+    "craft": "A",
+    "craft_p": [
+     0.7,
+     0.3
+    ]
+   }
+  },
+  "kimi-k3-1-pro-highspeed|mistral-5-flash": {
+   "a": "kimi-k3-1-pro-highspeed",
+   "b": "mistral-5-flash",
+   "vision": {
+    "anatomy": "A",
+    "craft": "B",
+    "note": "A shows more visible, articulated legs, while B has cleaner, more consistent vector shapes."
+   },
+   "jev": {
+    "anatomy": "A",
+    "anatomy_p": [
+     0.92,
+     0.08
+    ],
+    "craft": "B",
+    "craft_p": [
+     0.08,
+     0.92
+    ]
+   }
+  },
+  "kimi-k3-1-pro-highspeed|mistral-5-nano": {
+   "a": "kimi-k3-1-pro-highspeed",
+   "b": "mistral-5-nano",
+   "vision": {
+    "anatomy": "A",
+    "craft": "A",
+    "note": "A has more naturally attached legs and a more coherent body, while B\u2019s circular leg joints and visible seams make its construction look less polished."
+   },
+   "jev": {
+    "anatomy": "B",
+    "anatomy_p": [
+     0.0,
+     1.0
+    ],
+    "craft": "B",
+    "craft_p": [
+     0.08,
+     0.92
+    ]
+   }
+  },
+  "minimax-m3-1-flash|mistral-5-flash": {
+   "a": "minimax-m3-1-flash",
+   "b": "mistral-5-flash",
+   "vision": {
+    "anatomy": "B",
+    "craft": "B",
+    "note": "B has more natural-looking legs and a cleaner, more cohesive silhouette; A has spindly limbs and stray marks in the sky."
+   },
+   "jev": {
+    "anatomy": "A",
+    "anatomy_p": [
+     0.99,
+     0.01
+    ],
+    "craft": "B",
+    "craft_p": [
+     0.2,
+     0.8
+    ]
+   }
+  },
+  "mistral-5-flash|muse-wonder": {
+   "a": "mistral-5-flash",
+   "b": "muse-wonder",
+   "vision": {
+    "anatomy": "B",
+    "craft": "B",
+    "note": "B has four clearly attached legs and cleaner, more consistent vector construction; A\u2019s oversized fleece obscures its leg anatomy."
+   },
+   "jev": {
+    "anatomy": "A",
+    "anatomy_p": [
+     0.98,
+     0.02
+    ],
+    "craft": "B",
+    "craft_p": [
+     0.37,
+     0.63
+    ]
+   }
+  },
+  "mistral-5-flash|openai-gpt-61-terra": {
+   "a": "mistral-5-flash",
+   "b": "openai-gpt-61-terra",
+   "vision": {
+    "anatomy": "A",
+    "craft": "B",
+    "note": "A shows a clearer tail and bent, attached legs, while B has more consistent, seamless detailing."
+   },
+   "jev": {
+    "anatomy": "tie",
+    "anatomy_p": [
+     0.54,
+     0.46
+    ],
+    "craft": "A",
+    "craft_p": [
+     0.86,
+     0.14
+    ]
+   }
+  },
+  "mistral-5-flash|openai-gpt-62-sol": {
+   "a": "mistral-5-flash",
+   "b": "openai-gpt-62-sol",
+   "vision": {
+    "anatomy": "B",
+    "craft": "B",
+    "note": "B has clearer jointed legs and more proportionate features, with cleaner, more consistent construction."
+   },
+   "jev": {
+    "anatomy": "B",
+    "anatomy_p": [
+     0.0,
+     1.0
+    ],
+    "craft": "B",
+    "craft_p": [
+     0.41,
+     0.59
+    ]
+   }
+  },
+  "mistral-5-flash|openai-gpt-63-astra": {
+   "a": "mistral-5-flash",
+   "b": "openai-gpt-63-astra",
+   "vision": {
+    "anatomy": "B",
+    "craft": "B",
+    "note": "B has clearer leg joints and body proportions, with more cohesive detailing and fewer awkward overlaps."
+   },
+   "jev": {
+    "anatomy": "B",
+    "anatomy_p": [
+     0.0,
+     1.0
+    ],
+    "craft": "A",
+    "craft_p": [
+     0.82,
+     0.18
+    ]
+   }
+  },
+  "mistral-5-flash|pareto": {
+   "a": "mistral-5-flash",
+   "b": "pareto",
+   "vision": {
+    "anatomy": "B",
+    "craft": "A",
+    "note": "B has clearer leg joints and attachments, while A has cleaner, more consistent vector shapes."
+   },
+   "jev": {
+    "anatomy": "B",
+    "anatomy_p": [
+     0.01,
+     0.99
+    ],
+    "craft": "tie",
+    "craft_p": [
+     0.5,
+     0.5
+    ]
+   }
+  },
+  "mistral-5-flash|qwen-4-max": {
+   "a": "mistral-5-flash",
+   "b": "qwen-4-max",
+   "vision": {
+    "anatomy": "A",
+    "craft": "A",
+    "note": "A has a more clearly connected neck and body and cleaner construction, while B\u2019s neck appears detached."
+   },
+   "jev": {
+    "anatomy": "A",
+    "anatomy_p": [
+     0.58,
+     0.42
+    ],
+    "craft": "A",
+    "craft_p": [
+     1.0,
+     0.0
+    ]
+   }
+  },
+  "mistral-5-nano|muse-glimmer-1-5": {
+   "a": "mistral-5-nano",
+   "b": "muse-glimmer-1-5",
+   "vision": {
+    "anatomy": "A",
+    "craft": "A",
+    "note": "A has more clearly jointed legs and a visible tail, while B has stubby legs and stray marks in the sky."
+   },
+   "jev": {
+    "anatomy": "A",
+    "anatomy_p": [
+     0.98,
+     0.02
+    ],
+    "craft": "A",
+    "craft_p": [
+     0.56,
+     0.44
+    ]
+   }
+  },
+  "mistral-5-nano|muse-wonder": {
+   "a": "mistral-5-nano",
+   "b": "muse-wonder",
+   "vision": {
+    "anatomy": "B",
+    "craft": "B",
+    "note": "B shows four clearly attached legs and a more coherent body, with cleaner vector shapes than A."
+   },
+   "jev": {
+    "anatomy": "A",
+    "anatomy_p": [
+     0.99,
+     0.01
+    ],
+    "craft": "tie",
+    "craft_p": [
+     0.53,
+     0.47
+    ]
+   }
+  },
+  "mistral-5-nano|nvidia-nemotron-3-5-super-vl-120b-a12b": {
+   "a": "mistral-5-nano",
+   "b": "nvidia-nemotron-3-5-super-vl-120b-a12b",
+   "vision": {
+    "anatomy": "A",
+    "craft": "A",
+    "note": "A has attached, jointed legs and a proportionate head and neck, while B has a detached head and stray-looking limbs."
+   },
+   "jev": {
+    "anatomy": "A",
+    "anatomy_p": [
+     1.0,
+     0.0
+    ],
+    "craft": "A",
+    "craft_p": [
+     1.0,
+     0.0
+    ]
+   }
+  },
+  "mistral-5-nano|openai-gpt-61-terra": {
+   "a": "mistral-5-nano",
+   "b": "openai-gpt-61-terra",
+   "vision": {
+    "anatomy": "A",
+    "craft": "B",
+    "note": "A shows four jointed legs attached at the rump and chest, while B has cleaner, more consistent vector construction."
+   },
+   "jev": {
+    "anatomy": "A",
+    "anatomy_p": [
+     0.99,
+     0.01
+    ],
+    "craft": "A",
+    "craft_p": [
+     0.7,
+     0.3
+    ]
+   }
+  },
+  "mistral-5-nano|openai-gpt-62-astra-pro": {
+   "a": "mistral-5-nano",
+   "b": "openai-gpt-62-astra-pro",
+   "vision": {
+    "anatomy": "B",
+    "craft": "B",
+    "note": "B has a more coherent body and leg structure, and its illustration has cleaner, more consistent detailing."
+   },
+   "jev": {
+    "anatomy": "A",
+    "anatomy_p": [
+     0.76,
+     0.24
+    ],
+    "craft": "A",
+    "craft_p": [
+     1.0,
+     0.0
+    ]
+   }
+  },
+  "muse-glimmer-1-5|muse-wonder": {
+   "a": "muse-glimmer-1-5",
+   "b": "muse-wonder",
+   "vision": {
+    "anatomy": "B",
+    "craft": "B",
+    "note": "B has clearer leg joints and a visible tail, with cleaner construction and fewer stray-looking shapes than A."
+   },
+   "jev": {
+    "anatomy": "tie",
+    "anatomy_p": [
+     0.52,
+     0.48
+    ],
+    "craft": "B",
+    "craft_p": [
+     0.2,
+     0.8
+    ]
+   }
+  },
+  "muse-glimmer-1-5|nvidia-nemotron-3-5-lightning-30b-a3b": {
+   "a": "muse-glimmer-1-5",
+   "b": "nvidia-nemotron-3-5-lightning-30b-a3b",
+   "vision": {
+    "anatomy": "A",
+    "craft": "A",
+    "note": "A has an attached head and legs and a cleaner, more complete construction, while B has detached shapes and disjointed limbs."
+   },
+   "jev": {
+    "anatomy": "A",
+    "anatomy_p": [
+     0.63,
+     0.37
+    ],
+    "craft": "A",
+    "craft_p": [
+     1.0,
+     0.0
+    ]
+   }
+  },
+  "muse-glimmer-1-5|nvidia-nemotron-3-5-super-vl-120b-a12b": {
+   "a": "muse-glimmer-1-5",
+   "b": "nvidia-nemotron-3-5-super-vl-120b-a12b",
+   "vision": {
+    "anatomy": "A",
+    "craft": "A",
+    "note": "A has a connected, proportionate body and cleaner construction, while B has a detached head and stray leg shapes."
+   },
+   "jev": {
+    "anatomy": "A",
+    "anatomy_p": [
+     1.0,
+     0.0
+    ],
+    "craft": "A",
+    "craft_p": [
+     1.0,
+     0.0
+    ]
+   }
+  },
+  "muse-glimmer-1-5|openai-gpt-62-astra": {
+   "a": "muse-glimmer-1-5",
+   "b": "openai-gpt-62-astra",
+   "vision": {
+    "anatomy": "B",
+    "craft": "B",
+    "note": "B has more clearly attached, jointed legs and a tail, with cleaner construction and fewer stray shapes."
+   },
+   "jev": {
+    "anatomy": "B",
+    "anatomy_p": [
+     0.09,
+     0.91
+    ],
+    "craft": "A",
+    "craft_p": [
+     1.0,
+     0.0
+    ]
+   }
+  },
+  "muse-glimmer-1-5|openai-gpt-62-astra-pro": {
+   "a": "muse-glimmer-1-5",
+   "b": "openai-gpt-62-astra-pro",
+   "vision": {
+    "anatomy": "B",
+    "craft": "B",
+    "note": "B has more clearly articulated, attached legs and a more cohesive drawing, while A has a detached stray shape."
+   },
+   "jev": {
+    "anatomy": "B",
+    "anatomy_p": [
+     0.0,
+     1.0
+    ],
+    "craft": "A",
+    "craft_p": [
+     0.99,
+     0.01
+    ]
+   }
+  },
+  "muse-glimmer-1-5|qwen3-6-27b": {
+   "a": "muse-glimmer-1-5",
+   "b": "qwen3-6-27b",
+   "vision": {
+    "anatomy": "B",
+    "craft": "A",
+    "note": "B shows a tail and more distinct legs at the chest and rump, while A has cleaner, more consistent vector construction."
+   },
+   "jev": {
+    "anatomy": "B",
+    "anatomy_p": [
+     0.33,
+     0.67
+    ],
+    "craft": "B",
+    "craft_p": [
+     0.19,
+     0.81
+    ]
+   }
+  },
+  "openai-gpt-61-terra|openai-gpt-63-astra": {
+   "a": "openai-gpt-61-terra",
+   "b": "openai-gpt-63-astra",
+   "vision": {
+    "anatomy": "B",
+    "craft": "B",
+    "note": "B has a visible tail and more clearly jointed, attached legs, with more consistent lighting and cleaner construction."
+   },
+   "jev": {
+    "anatomy": "B",
+    "anatomy_p": [
+     0.0,
+     1.0
+    ],
+    "craft": "B",
+    "craft_p": [
+     0.44,
+     0.56
+    ]
+   }
   }
  },
  "theta": {
-  "qwen-4-max": -220.13637427540152,
-  "gemini-4-hydrogen": 40.98766578905754,
-  "glm-5-3-flash-uncensored": 38.004512297710406,
-  "gemini-4-carbon": 40.993974958250796,
-  "claude-fable-5-2": 41.23333845343177,
-  "deepseek-v4-1-flash-1017-uncensored": 40.53024094201866,
-  "openai-gpt-61-terra": 40.729091800763825,
-  "kimi-k3-1-pro": 41.134556908871986,
-  "kimi-k3-1-pro-highspeed": 40.68724469082832,
-  "inkling-2-mini": 40.729091800763825,
-  "hy4": 40.31951991070301,
-  "gemini-4-neon": 41.28636292173999,
-  "openai-gpt-62-astra": 40.78488316039224,
-  "openai-gpt-62-astra-pro": 41.213337786725106,
-  "openai-gpt-62-sol": 41.40153430796208,
-  "openai-gpt-62-sol-pro": 41.31869830238293,
-  "e2ee-kimi-k3-1-pro-p": 41.31414248584707,
-  "deepseek-v4-1-flash-1017": 40.53024094201866,
-  "claude-opus-5-5": 41.118027606920776,
-  "claude-sonnet-5-5": 40.44685933307961,
-  "claude-haiku-5-5": 40.31951991070301,
-  "minimax-m3-1-flash": 40.099458025926204,
-  "nvidia-nemotron-3-5-super-vl-120b-a12b": -220.13637427540152,
-  "muse-wonder": 40.908677377738904,
-  "pareto": 41.118027606920776,
-  "qwen3-6-27b": -220.13637427540152,
-  "nvidia-nemotron-3-5-lightning-30b-a3b": -220.13637427540152,
-  "amazon-ergo-1-0": 40.9749267632801,
-  "qwen-4-35b-a3b": -220.13637427540152,
-  "openai-gpt-63-astra": 41.08412605524509,
-  "deepseek-v4-1-flash-1214": 40.76135266298205,
-  "gemini-helium": 40.65245857474291
+  "qwen-4-max": -244.48264676982208,
+  "gemini-4-hydrogen": 41.095554751068704,
+  "glm-5-3-flash-uncensored": 38.00451229771039,
+  "gemini-4-carbon": 41.043064568447306,
+  "claude-fable-5-2": 41.32774813790283,
+  "deepseek-v4-1-flash-1017-uncensored": 40.62555112182297,
+  "openai-gpt-61-terra": 40.73725511140297,
+  "kimi-k3-1-pro": 41.228375664089626,
+  "kimi-k3-1-pro-highspeed": 40.80026807923171,
+  "inkling-2-mini": 40.85232444118776,
+  "hy4": 40.294518608497576,
+  "gemini-4-neon": 41.36315006495375,
+  "openai-gpt-62-astra": 40.88791538629046,
+  "openai-gpt-62-astra-pro": 41.26260883573187,
+  "openai-gpt-62-sol": 41.43445909265853,
+  "openai-gpt-62-sol-pro": 41.354416384984994,
+  "e2ee-kimi-k3-1-pro-p": 41.4181321993711,
+  "deepseek-v4-1-flash-1017": 40.55004356931482,
+  "claude-opus-5-5": 41.11802760692076,
+  "claude-sonnet-5-5": 40.520190606165144,
+  "claude-haiku-5-5": 40.39097887468514,
+  "minimax-m3-1-flash": 40.12976337542152,
+  "nvidia-nemotron-3-5-super-vl-120b-a12b": -244.48264676982208,
+  "muse-wonder": 41.02493718385475,
+  "pareto": 41.177344184077185,
+  "qwen3-6-27b": -244.48264676982208,
+  "nvidia-nemotron-3-5-lightning-30b-a3b": -244.48264676982208,
+  "amazon-ergo-1-0": 41.05496947095363,
+  "qwen-4-35b-a3b": -244.48264676982208,
+  "openai-gpt-63-astra": 41.19292891509388,
+  "deepseek-v4-1-flash-1214": 40.77710101995017,
+  "gemini-helium": 41.13455690887197,
+  "mistral-5-flash": 40.09945802592619,
+  "mistral-5-nano": 39.9504224467657,
+  "muse-glimmer-1-5": 39.56265691575694
  },
  "scores": {
-  "qwen-4-max": 13.8,
-  "gemini-4-hydrogen": 65.5,
-  "glm-5-3-flash-uncensored": 15.5,
-  "gemini-4-carbon": 58.6,
-  "claude-fable-5-2": 58.6,
-  "deepseek-v4-1-flash-1017-uncensored": 37.1,
-  "openai-gpt-61-terra": 63.3,
-  "kimi-k3-1-pro": 71.4,
-  "kimi-k3-1-pro-highspeed": 57.4,
-  "inkling-2-mini": 46.7,
-  "hy4": 32.8,
-  "gemini-4-neon": 81.0,
-  "openai-gpt-62-astra": 81.0,
-  "openai-gpt-62-astra-pro": 92.2,
-  "openai-gpt-62-sol": 90.6,
-  "openai-gpt-62-sol-pro": 91.9,
-  "e2ee-kimi-k3-1-pro-p": 65.5,
-  "deepseek-v4-1-flash-1017": 23.4,
+  "qwen-4-max": 12.9,
+  "gemini-4-hydrogen": 67.7,
+  "glm-5-3-flash-uncensored": 15.6,
+  "gemini-4-carbon": 60.0,
+  "claude-fable-5-2": 59.4,
+  "deepseek-v4-1-flash-1017-uncensored": 37.9,
+  "openai-gpt-61-terra": 60.6,
+  "kimi-k3-1-pro": 73.3,
+  "kimi-k3-1-pro-highspeed": 58.1,
+  "inkling-2-mini": 45.6,
+  "hy4": 30.6,
+  "gemini-4-neon": 82.3,
+  "openai-gpt-62-astra": 82.8,
+  "openai-gpt-62-astra-pro": 92.6,
+  "openai-gpt-62-sol": 90.9,
+  "openai-gpt-62-sol-pro": 92.2,
+  "e2ee-kimi-k3-1-pro-p": 65.6,
+  "deepseek-v4-1-flash-1017": 22.7,
   "claude-opus-5-5": 48.4,
-  "claude-sonnet-5-5": 20.7,
-  "claude-haiku-5-5": 21.9,
-  "minimax-m3-1-flash": 29.7,
-  "nvidia-nemotron-3-5-super-vl-120b-a12b": 4.8,
-  "muse-wonder": 64.1,
-  "pareto": 77.4,
-  "qwen3-6-27b": 21.0,
+  "claude-sonnet-5-5": 21.0,
+  "claude-haiku-5-5": 22.1,
+  "minimax-m3-1-flash": 28.8,
+  "nvidia-nemotron-3-5-super-vl-120b-a12b": 4.5,
+  "muse-wonder": 67.1,
+  "pareto": 77.3,
+  "qwen3-6-27b": 21.9,
   "nvidia-nemotron-3-5-lightning-30b-a3b": 1.7,
-  "amazon-ergo-1-0": 43.5,
-  "qwen-4-35b-a3b": 20.7,
-  "openai-gpt-63-astra": 92.9,
-  "deepseek-v4-1-flash-1214": 52.1,
-  "gemini-helium": 61.1
+  "amazon-ergo-1-0": 45.5,
+  "qwen-4-35b-a3b": 21.0,
+  "openai-gpt-63-astra": 93.5,
+  "deepseek-v4-1-flash-1214": 44.6,
+  "gemini-helium": 58.9,
+  "mistral-5-flash": 57.1,
+  "mistral-5-nano": 42.3,
+  "muse-glimmer-1-5": 33.3
  },
  "record": {
   "qwen-4-max": [
    7,
-   49,
+   53,
    0
   ],
   "gemini-4-hydrogen": [
-   37,
+   41,
    19,
    0
   ],
   "glm-5-3-flash-uncensored": [
-   8,
-   48,
+   9,
+   53,
    0
   ],
   "gemini-4-carbon": [
-   33,
+   35,
    23,
    0
   ],
   "claude-fable-5-2": [
-   33,
-   23,
+   37,
+   25,
    0
   ],
   "deepseek-v4-1-flash-1017-uncensored": [
-   22,
-   38,
+   24,
+   40,
    0
   ],
   "openai-gpt-61-terra": [
-   37,
-   21,
+   39,
+   25,
    0
   ],
   "kimi-k3-1-pro": [
-   39,
+   43,
    15,
    0
   ],
   "kimi-k3-1-pro-highspeed": [
-   30,
-   22,
+   35,
+   25,
    0
   ],
   "inkling-2-mini": [
-   27,
-   31,
+   30,
+   36,
    0
   ],
   "hy4": [
    18,
-   38,
+   42,
    0
   ],
   "gemini-4-neon": [
-   46,
+   50,
    10,
    0
   ],
   "openai-gpt-62-astra": [
-   46,
+   52,
    10,
    0
   ],
   "openai-gpt-62-astra-pro": [
-   58,
+   62,
    4,
    0
   ],
   "openai-gpt-62-sol": [
-   57,
+   59,
    5,
    0
   ],
   "openai-gpt-62-sol-pro": [
-   56,
+   58,
    4,
    0
   ],
   "e2ee-kimi-k3-1-pro-p": [
-   37,
-   19,
+   41,
+   21,
    0
   ],
   "deepseek-v4-1-flash-1017": [
    14,
-   48,
+   50,
    0
   ],
   "claude-opus-5-5": [
@@ -9712,68 +10957,83 @@
    0
   ],
   "claude-sonnet-5-5": [
-   11,
-   45,
-   0
-  ],
-  "claude-haiku-5-5": [
-   13,
-   49,
-   0
-  ],
-  "minimax-m3-1-flash": [
-   18,
-   44,
-   0
-  ],
-  "nvidia-nemotron-3-5-super-vl-120b-a12b": [
-   2,
-   58,
-   0
-  ],
-  "muse-wonder": [
-   40,
-   22,
-   0
-  ],
-  "pareto": [
-   47,
-   13,
-   0
-  ],
-  "qwen3-6-27b": [
    12,
    48,
    0
   ],
+  "claude-haiku-5-5": [
+   14,
+   52,
+   0
+  ],
+  "minimax-m3-1-flash": [
+   18,
+   46,
+   0
+  ],
+  "nvidia-nemotron-3-5-super-vl-120b-a12b": [
+   2,
+   62,
+   0
+  ],
+  "muse-wonder": [
+   46,
+   22,
+   0
+  ],
+  "pareto": [
+   50,
+   14,
+   0
+  ],
+  "qwen3-6-27b": [
+   13,
+   49,
+   0
+  ],
   "nvidia-nemotron-3-5-lightning-30b-a3b": [
    0,
-   56,
+   58,
    0
   ],
   "amazon-ergo-1-0": [
-   26,
-   34,
+   29,
+   35,
    0
   ],
   "qwen-4-35b-a3b": [
-   11,
-   45,
+   12,
+   48,
    0
   ],
   "openai-gpt-63-astra": [
-   51,
+   57,
    3,
    0
   ],
   "deepseek-v4-1-flash-1214": [
    24,
-   22,
+   30,
    0
   ],
   "gemini-helium": [
-   21,
-   13,
+   32,
+   22,
+   0
+  ],
+  "mistral-5-flash": [
+   15,
+   11,
+   0
+  ],
+  "mistral-5-nano": [
+   10,
+   14,
+   0
+  ],
+  "muse-glimmer-1-5": [
+   11,
+   23,
    0
   ]
  },

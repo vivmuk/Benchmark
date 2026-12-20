@@ -1,0 +1,22 @@
+{
+ "text": "A suspension bridge carries load by moving it through several connected parts, with each part working mainly in tension or compression. The deck supports vehicles, pedestrians, and its own weight. This load is spread through the deck and the stiffening girders along its length, so that it is not carried entirely at one point. At intervals along the span, vertical suspenders, often called hangers, connect the deck to two main cables. The hangers pull upward on the deck and pull downward on the cables. In effect, they transfer the deck\u2019s weight into the cables while keeping the roadway at its proper height and shape.\n\nThe main cables are the key to the system. They sag in a curve between the bridge\u2019s ends and pass over the towers. When a hanger pulls down on a cable, the cable changes shape slightly and develops tension. Tension runs along the cable toward the towers and anchorages at either end. The curved form is important because it allows the cable to carry loads largely through tension rather than relying on bending. As vehicles move across the bridge, their positions change, but the cables and stiffening girders continually redistribute the forces so that every section shares part of the load.\n\nAt the towers, each cable is carried over a saddle or similar support. The cable remains under tension, while the tower receives a large downward force from the cable and from any deck connection at that point. The towers therefore act mainly as compression members. They push this force downward through their shafts into foundations, which spread it into the soil or rock below. Piles, caissons, or spread footings may be used, depending on the site. The foundation must resist settlement as well as the vertical force and provide stability against sideways movement.\n\nThe cable ends have another essential role. Because the cables are stretched, they must be held back at the bridge\u2019s ends. They pass into massive anchorages, often concrete blocks buried in the ground or supported by specialized foundations. The cables pull on these anchorages, and the anchorages transfer that pull into the surrounding earth or rock. Together, the towers and anchorages balance the cable forces: the towers carry much of the load downward, while the anchorages resist the outward pull of the cables.\n\nThe stiffening girder also helps the bridge behave as one structure. It ties the deck together, limits excessive bending, and helps distribute concentrated vehicle loads to several hangers. It also resists some wind and vibration effects, although cables and hangers remain the primary load-carrying system.\n\nIn short, the load path runs from vehicles and deck to girders and hangers, then into the main cables. From there, forces travel through the towers to their foundations and through the anchorages into the ground. The bridge stands safely because its cables and hangers work in tension, its towers in compression, and its foundations and anchorages hold every part firmly in place.",
+ "reasoning_chars": 8393,
+ "usage": {
+  "prompt_tokens": 52,
+  "completion_tokens": 2647,
+  "total_tokens": 2699,
+  "prompt_tokens_details": {
+   "cached_tokens": 0
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 2054,
+   "image_tokens": 0,
+   "audio_tokens": 0
+  }
+ },
+ "finish": "stop",
+ "t_first_delta": 0.522100224159658,
+ "t_first_content": 7.174617602024227,
+ "t_total": 8.00302961608395,
+ "cost": 0.000319824
+}

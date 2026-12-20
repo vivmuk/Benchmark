@@ -1,0 +1,20 @@
+{
+ "text": "A suspension bridge carries the weight of its deck not by pushing it down onto piers, but by hanging it from cables that are themselves anchored in the ground. The deck is a horizontal roadway supported at intervals by short vertical or slightly inclined steel hangers. Each hanger is attached at its lower end to the deck and at its upper end to one of two main cables that run in parallel above the deck, rising from one end of the bridge to the other over tall towers. When traffic and the deck itself press down, that downward force is transferred into each hanger as tension, and the hanger pulls down on the cable while the cable pulls up on the hanger and the deck. Because hangers are spaced closely, the load is not taken at a few points but is distributed along the whole length of the cables, forcing them to adopt a shallow, curved shape between supports. Between the towers, where there is no support underneath, the cable sags under the weight it carries, forming a curve close to a parabola because the load is roughly uniform along the span, rather than the catenary shape of a free hanging chain with no load. The cable resists this pull by remaining in tension throughout; it does not bend or take compression, but instead straightens slightly and stretches a little as load increases, and the geometry changes enough to balance the additional downward force with increased horizontal pull.\n\nAt each tower, the two sides of the cable do not meet in a simple joint. The cable passes over a large saddle set at the top of the tower and is allowed to slide or rotate within it, so that the tension on the approach side and on the main span side can differ. The saddle turns the cable downward on the far side, and the change in direction of the cable creates a strong downward resultant component of force at the tower top. That component is transmitted into the tower as compression, because the tower is a stiff vertical structure that can push down and resist being squeezed. The tower therefore acts as a bridge between the two spans: it takes the pull of the cables on both sides and carries that pull as a vertical load down through its legs to deep solid foundations. The legs stand either side of the deck, connected by cross bracing, but the load path remains through the cables into the tower tops and then straight down.\n\nThe cables do not end at the towers; they continue into anchorages, large concrete masses buried in the ground that hold the cable ends firmly. Because the cable slopes steeply in the short approach spans, most of its tension there pulls horizontally, and the anchorage resists that pull by its weight and by friction with the surrounding earth, completing the route from deck to ground. Without these anchors, the whole system would slide outward as traffic increased.",
+ "reasoning_chars": 21285,
+ "usage": {
+  "prompt_tokens": 188,
+  "completion_tokens": 5431,
+  "total_tokens": 5619,
+  "prompt_tokens_details": {
+   "cached_tokens": 0
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 4867
+  }
+ },
+ "finish": "stop",
+ "t_first_delta": 0.26556267170235515,
+ "t_first_content": 22.41937516676262,
+ "t_total": 23.634848542977124,
+ "cost": 0.0065736
+}

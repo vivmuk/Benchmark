@@ -1,0 +1,106 @@
+{
+ "rubric": "v13",
+ "median": {
+  "anatomy": 2,
+  "craft": 4,
+  "pace": 1,
+  "smoothness": 4
+ },
+ "rationale": {
+  "anatomy": "joints 0/4, chest and rump; level 1.92",
+  "craft": "level 3.94; none",
+  "pace": "0.0 cycles/s (confidence 0.21), 4.29% change per frame",
+  "smoothness": "frame change [3.84, 3.34, 4.59], spread 0.32",
+  "proportions": "neck 1.00, head 0.48, leg/depth 1.14 (diagnostic, not scored)"
+ },
+ "judges_used": 2,
+ "captioner": "openai-gpt-6-sol",
+ "observations": {
+  "description": "A fluffy cream alpaca walks across a grassy field beneath a sky with clouds and a sun.",
+  "parts": {
+   "legs_visible": 4,
+   "legs_with_visible_joint": 0,
+   "leg_attachment": "chest_and_rump",
+   "ears": "small_pointed",
+   "tail_visible": true,
+   "detached_parts": false,
+   "notes": "none"
+  },
+  "points": {
+   "chest": [
+    557,
+    568
+   ],
+   "rump": [
+    345,
+    563
+   ],
+   "neck_base": [
+    523,
+    455
+   ],
+   "poll": [
+    641,
+    278
+   ],
+   "muzzle": [
+    683,
+    370
+   ],
+   "belly": [
+    453,
+    703
+   ],
+   "ground": [
+    388,
+    821
+   ]
+  },
+  "gait": {
+   "feet_planted": true,
+   "sliding_or_popping": true,
+   "legs_change_between_frames": true,
+   "notes": "The legs alternate forward and back, with some hooves raised; ground-contact hooves shift relative to the scrolling grass."
+  },
+  "craft": {
+   "seams_or_stray_shapes": false,
+   "inconsistent_light": false,
+   "clipped_elements": false,
+   "contact_shadow": true,
+   "notes": "none"
+  }
+ },
+ "ratios": {
+  "body_len": 212.1,
+  "neck_len": 212.7,
+  "head_len": 101.1,
+  "leg_len": 118,
+  "neck_body": 1.003,
+  "head_body": 0.477,
+  "leg_depth": 1.143
+ },
+ "smoothness": {
+  "changed": [
+   3.84,
+   3.34,
+   4.59
+  ],
+  "mean": 3.92,
+  "spread": 0.32,
+  "score": 4
+ },
+ "pace": {
+  "cadence": 0.0,
+  "strength": 0.21,
+  "mean_change": 4.29,
+  "score": 1
+ },
+ "motion": {
+  "mean": 1.88,
+  "changed_pct": 4.59,
+  "leg_pct": 7.9
+ },
+ "verdict": {
+  "jev+openai-gpt-6-sol": "A fluffy cream alpaca walks across a grassy field beneath a sky with clouds and a sun."
+ }
+}

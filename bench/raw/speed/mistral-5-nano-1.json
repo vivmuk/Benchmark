@@ -1,0 +1,22 @@
+{
+ "text": "When a suspension bridge carries traffic, its own weight, and wind, the load is gathered by the deck and then handed to the main cables. A vehicle's wheels press on the road surface; the deck, acting as a series of beams and often a stiffening truss or box girder, spreads that concentrated force to several nearby points. Vertical suspender ropes or rods, called hangers, connect the deck to the main cables. As the loaded deck tends to move downward, the hangers are put under tension. They pull upward on the deck and downward on the cable at their attachment points. In this way, many small loads are collected along the span rather than all being carried by one hanger.\n\nThe main cables are the bridge's principal load-carrying elements. They run over the tops of the towers and down toward anchorages at or beyond the ends of the bridge. Their curved shape is important: a flexible cable carrying downward loads develops tension, and that tension has both a vertical component, which helps support the deck, and a horizontal component, which pulls along the cable. Between the towers, the cable rises and falls according to the bridge's design. At each tower top, it passes over a saddle and changes direction. The resulting forces are delivered into the tower, which is built to carry them mainly in compression. The tower therefore acts rather like a very stiff vertical post, transmitting the load downward.\n\nThe towers end in foundations that bear on soil or rock. Their foundations spread the concentrated vertical force over a larger area and, where necessary, transfer it into piles or drilled shafts. The ground ultimately supplies the upward reaction that keeps the whole structure in equilibrium.\n\nThe cables do not end at the towers. Beyond them, each cable continues to an anchorage, commonly a massive concrete block founded in ground or a connection into rock. The cable's tension pulls on these anchorages, so the anchorages must resist both vertical pull and horizontal pull. Together with the towers and foundations, they provide the reactions needed to balance the forces from the suspended spans and side spans. Without adequate anchorage, the cables would simply straighten and pull outward.\n\nThe deck and hangers also help distribute uneven loads. A heavy vehicle near midspan affects a range of hangers, and the stiffening girder reduces excessive local bending and helps the structure behave as a unified span. This sharing is why a suspension bridge can support heavy vehicles without relying on any single suspender, tower, or foundation to resist the entire load. Wind, temperature changes, and movement of traffic add further forces; the system must accommodate these without losing stability. In short, the load path runs from road surface to deck, from deck through hangers into the main cables, and then through cable tension into towers and anchorages. The towers carry much of the force in compression to their foundations, while the anchorages hold the cables back, leaving the ground to supply the final resistance.",
+ "reasoning_chars": 11894,
+ "usage": {
+  "prompt_tokens": 52,
+  "completion_tokens": 3339,
+  "total_tokens": 3391,
+  "prompt_tokens_details": {
+   "cached_tokens": 0
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 2743,
+   "image_tokens": 0,
+   "audio_tokens": 0
+  }
+ },
+ "finish": "stop",
+ "t_first_delta": 0.5685909073799849,
+ "t_first_content": 8.251063314266503,
+ "t_total": 9.428759740199894,
+ "cost": 0.000402864
+}

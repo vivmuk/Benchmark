@@ -1,0 +1,485 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Alpaca Walk</title>
+<style>
+  html, body {
+    margin: 0;
+    padding: 0;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    background: #bfe0ee;
+  }
+  #stage {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    display: block;
+  }
+</style>
+</head>
+<body>
+<svg id="stage" viewBox="0 0 1280 720" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="skyGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#8ec7e6"/>
+      <stop offset="42%" stop-color="#c6e4ef"/>
+      <stop offset="76%" stop-color="#eef3e6"/>
+      <stop offset="100%" stop-color="#fbf1dd"/>
+    </linearGradient>
+
+    <radialGradient id="sunGlow">
+      <stop offset="0%" stop-color="#fff9e6" stop-opacity="0.95"/>
+      <stop offset="40%" stop-color="#ffefc9" stop-opacity="0.45"/>
+      <stop offset="100%" stop-color="#ffefc9" stop-opacity="0"/>
+    </radialGradient>
+
+    <linearGradient id="groundGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#cbe2b4"/>
+      <stop offset="30%" stop-color="#aed49a"/>
+      <stop offset="100%" stop-color="#7cb073"/>
+    </linearGradient>
+
+    <linearGradient id="haze" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0"/>
+      <stop offset="55%" stop-color="#ffffff" stop-opacity="0.34"/>
+      <stop offset="100%" stop-color="#ffffff" stop-opacity="0"/>
+    </linearGradient>
+
+    <radialGradient id="shadowGrad">
+      <stop offset="0%" stop-color="#4a7340" stop-opacity="0.32"/>
+      <stop offset="60%" stop-color="#4a7340" stop-opacity="0.12"/>
+      <stop offset="100%" stop-color="#4a7340" stop-opacity="0"/>
+    </radialGradient>
+
+    <radialGradient id="bodyLight">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.9"/>
+      <stop offset="100%" stop-color="#ffffff" stop-opacity="0"/>
+    </radialGradient>
+
+    <radialGradient id="bodyShade">
+      <stop offset="0%" stop-color="#d9c3a4" stop-opacity="0.55"/>
+      <stop offset="100%" stop-color="#d9c3a4" stop-opacity="0"/>
+    </radialGradient>
+
+    <radialGradient id="vignette" cx="0.5" cy="0.45" r="0.78">
+      <stop offset="52%" stop-color="#000000" stop-opacity="0"/>
+      <stop offset="100%" stop-color="#24331f" stop-opacity="0.22"/>
+    </radialGradient>
+
+    <!-- fleece silhouette -->
+    <g id="fleeceCircles">
+      <circle cx="600" cy="400" r="88"/>
+      <circle cx="528" cy="392" r="62"/>
+      <circle cx="672" cy="392" r="62"/>
+      <circle cx="558" cy="348" r="54"/>
+      <circle cx="642" cy="348" r="54"/>
+      <circle cx="600" cy="334" r="52"/>
+      <circle cx="512" cy="418" r="44"/>
+      <circle cx="688" cy="418" r="44"/>
+      <circle cx="560" cy="452" r="54"/>
+      <circle cx="640" cy="452" r="54"/>
+      <circle cx="600" cy="458" r="50"/>
+      <circle cx="504" cy="370" r="34"/>
+      <circle cx="696" cy="370" r="34"/>
+      <circle cx="500" cy="440" r="44"/>
+      <circle cx="700" cy="440" r="44"/>
+    </g>
+
+    <!-- leg parts -->
+    <g id="upperLeg"><rect x="-14" y="-16" width="28" height="82" rx="14"/></g>
+    <g id="lowerLeg"><rect x="-10" y="-14" width="20" height="76" rx="10"/></g>
+    <g id="hoofShape"><rect x="-12" y="46" width="24" height="16" rx="7"/></g>
+
+    <!-- cloud -->
+    <g id="cloudShape">
+      <ellipse cx="0" cy="0" rx="62" ry="26"/>
+      <ellipse cx="-48" cy="9" rx="38" ry="19"/>
+      <ellipse cx="50" cy="7" rx="44" ry="21"/>
+      <ellipse cx="8" cy="-17" rx="44" ry="25"/>
+    </g>
+  </defs>
+
+  <!-- ============ SKY ============ -->
+  <rect x="0" y="0" width="1280" height="720" fill="url(#skyGrad)"/>
+
+  <!-- ============ SUN ============ -->
+  <circle cx="1010" cy="180" r="210" fill="url(#sunGlow)"/>
+  <circle cx="1010" cy="180" r="54" fill="#fffaea" opacity="0.92"/>
+
+  <!-- ============ CLOUDS ============ -->
+  <g id="clouds"></g>
+
+  <!-- ============ HILLS ============ -->
+  <path d="M -20 470 C 80 424 160 406 250 424 C 330 440 400 416 470 402 C 550 386 620 420 700 432 C 780 444 840 406 920 402 C 1010 398 1080 430 1150 432 C 1210 434 1250 422 1300 428 L 1300 560 L -20 560 Z" fill="#cfe4da"/>
+  <path d="M -20 512 C 100 472 180 464 280 484 C 380 504 460 476 550 466 C 650 455 720 486 810 488 C 910 490 990 460 1090 470 C 1170 478 1230 492 1300 486 L 1300 570 L -20 570 Z" fill="#b3d7c2"/>
+
+  <!-- ============ GROUND ============ -->
+  <path d="M -20 528 C 200 518 420 524 640 528 C 860 532 1080 522 1300 528 L 1300 740 L -20 740 Z" fill="url(#groundGrad)"/>
+  <rect x="0" y="460" width="1280" height="100" fill="url(#haze)"/>
+
+  <!-- ============ SCROLLING GROUND DETAIL ============ -->
+  <g id="groundScroll"></g>
+
+  <!-- ============ ALPACA ============ -->
+  <g id="alpaca" transform="translate(-20 0)">
+
+    <!-- ground shadow -->
+    <ellipse cx="600" cy="606" rx="212" ry="24" fill="url(#shadowGrad)"/>
+
+    <!-- FAR LEGS -->
+    <g id="leg-far-rear" transform="translate(496 466)">
+      <g class="upper"><use href="#upperLeg" fill="#b08a63"/></g>
+      <g class="lower" transform="translate(0 66)">
+        <use href="#lowerLeg" fill="#b08a63"/>
+        <use href="#hoofShape" fill="#4e3c2b"/>
+      </g>
+    </g>
+    <g id="leg-far-front" transform="translate(668 466)">
+      <g class="upper"><use href="#upperLeg" fill="#b08a63"/></g>
+      <g class="lower" transform="translate(0 66)">
+        <use href="#lowerLeg" fill="#b08a63"/>
+        <use href="#hoofShape" fill="#4e3c2b"/>
+      </g>
+    </g>
+
+    <!-- NEAR LEGS -->
+    <g id="leg-near-rear" transform="translate(526 472)">
+      <g class="upper"><use href="#upperLeg" fill="#d8b28a"/></g>
+      <g class="lower" transform="translate(0 66)">
+        <use href="#lowerLeg" fill="#d8b28a"/>
+        <use href="#hoofShape" fill="#6d5540"/>
+      </g>
+    </g>
+    <g id="leg-near-front" transform="translate(700 472)">
+      <g class="upper"><use href="#upperLeg" fill="#d8b28a"/></g>
+      <g class="lower" transform="translate(0 66)">
+        <use href="#lowerLeg" fill="#d8b28a"/>
+        <use href="#hoofShape" fill="#6d5540"/>
+      </g>
+    </g>
+
+    <!-- BODY -->
+    <g id="body">
+
+      <!-- tail -->
+      <g id="tail">
+        <circle cx="452" cy="372" r="26" fill="#f7eddd"/>
+        <circle cx="434" cy="392" r="20" fill="#f7eddd"/>
+        <circle cx="456" cy="396" r="18" fill="#f7eddd"/>
+      </g>
+
+      <!-- neck + head -->
+      <g id="neckHead">
+        <path id="neck" d="M 655 344 C 700 300 760 250 820 227 L 856 265 C 800 310 760 365 725 416 C 700 400 672 375 655 344 Z" fill="#f2e4cf"/>
+
+        <g id="head" transform="translate(838 246)">
+          <!-- ears -->
+          <ellipse cx="-20" cy="-46" rx="10" ry="27" transform="rotate(-15 -20 -46)" fill="#d8b28a"/>
+          <ellipse cx="-20" cy="-46" rx="5" ry="18" transform="rotate(-15 -20 -46)" fill="#e8b6a6" opacity="0.9"/>
+          <ellipse cx="18" cy="-48" rx="10" ry="27" transform="rotate(13 18 -48)" fill="#d8b28a"/>
+          <ellipse cx="18" cy="-48" rx="5" ry="18" transform="rotate(13 18 -48)" fill="#e8b6a6" opacity="0.9"/>
+
+          <!-- face -->
+          <ellipse cx="4" cy="2" rx="36" ry="30" fill="#d8b28a"/>
+
+          <!-- muzzle -->
+          <ellipse cx="34" cy="18" rx="22" ry="16" fill="#e9cda9"/>
+          <ellipse cx="48" cy="14" rx="9" ry="7" fill="#cba67e"/>
+          <ellipse cx="52" cy="14" rx="2.4" ry="2" fill="#7a5c40"/>
+          <path d="M40 28 Q46 32 52 27" stroke="#b08a63" stroke-width="2" fill="none" stroke-linecap="round"/>
+
+          <!-- eye -->
+          <circle cx="14" cy="-8" r="6" fill="#3b2b20"/>
+          <circle cx="16" cy="-10" r="2" fill="#ffffff" opacity="0.9"/>
+
+          <!-- fluffy crown -->
+          <circle cx="-10" cy="-24" r="21" fill="#fdf8f0"/>
+          <circle cx="10" cy="-30" r="16" fill="#fdf8f0"/>
+          <circle cx="-24" cy="-10" r="16" fill="#fdf8f0"/>
+          <circle cx="-2" cy="-40" r="14" fill="#fdf8f0"/>
+          <circle cx="-20" cy="14" r="17" fill="#fdf8f0"/>
+        </g>
+      </g>
+
+      <!-- fleece -->
+      <g id="fleece">
+        <use href="#fleeceCircles" transform="translate(0 7)" fill="#e8d8be"/>
+        <use href="#fleeceCircles" fill="#fdf8f0"/>
+        <ellipse cx="592" cy="344" rx="84" ry="34" fill="url(#bodyLight)"/>
+        <ellipse cx="608" cy="472" rx="92" ry="32" fill="url(#bodyShade)"/>
+      </g>
+
+    </g>
+  </g>
+
+  <!-- ============ FOREGROUND ============ -->
+  <g id="fgScroll"></g>
+
+  <!-- ============ FLOATING FLUFF ============ -->
+  <g id="fluff"></g>
+
+  <!-- ============ VIGNETTE ============ -->
+  <rect x="0" y="0" width="1280" height="720" fill="url(#vignette)" pointer-events="none"/>
+</svg>
+
+<script>
+(function () {
+  'use strict';
+
+  const NS = 'http://www.w3.org/2000/svg';
+
+  function el(tag, attrs) {
+    const e = document.createElementNS(NS, tag);
+    if (attrs) { for (const k in attrs) e.setAttribute(k, attrs[k]); }
+    return e;
+  }
+  function wrap(v, min, max) {
+    const r = max - min;
+    return ((v - min) % r + r) % r + min;
+  }
+  function rnd(a, b) { return a + Math.random() * (b - a); }
+
+  /* ------------------------------------------------------------------
+     GROUND DECORATION
+  ------------------------------------------------------------------ */
+  function makeTuft(x, y, s, color) {
+    const g = el('g', { transform: 'translate(' + x.toFixed(1) + ' ' + y.toFixed(1) + ') scale(' + s.toFixed(2) + ')' });
+    const blades = [
+      'M0 0 C -2 -8 -6 -14 -10 -18',
+      'M0 0 C 0 -10 1 -18 3 -24',
+      'M0 0 C 3 -7 7 -12 11 -15'
+    ];
+    for (let i = 0; i < blades.length; i++) {
+      g.appendChild(el('path', {
+        d: blades[i], stroke: color, 'stroke-width': 2.4,
+        fill: 'none', 'stroke-linecap': 'round'
+      }));
+    }
+    return g;
+  }
+
+  function makeFlower(x, y, s, color) {
+    const g = el('g', { transform: 'translate(' + x.toFixed(1) + ' ' + y.toFixed(1) + ') scale(' + s.toFixed(2) + ')' });
+    g.appendChild(el('path', { d: 'M0 0 L0 -13', stroke: '#6f9c62', 'stroke-width': 1.6, 'stroke-linecap': 'round' }));
+    for (let i = 0; i < 5; i++) {
+      const a = i * Math.PI * 2 / 5 - Math.PI / 2;
+      g.appendChild(el('circle', {
+        cx: (Math.cos(a) * 3.4).toFixed(2),
+        cy: (-13 + Math.sin(a) * 3.4).toFixed(2),
+        r: 2.3, fill: color
+      }));
+    }
+    g.appendChild(el('circle', { cx: 0, cy: -13, r: 1.5, fill: '#f7d774' }));
+    return g;
+  }
+
+  function buildLayer(cfg) {
+    const g = el('g', {});
+    for (let i = 0; i < cfg.tufts; i++) {
+      const x = Math.random() * 2560;
+      const y = rnd(cfg.yMin, cfg.yMax);
+      const t = (y - cfg.yMin) / (cfg.yMax - cfg.yMin);
+      const s = (cfg.sMin + (cfg.sMax - cfg.sMin) * t) * rnd(0.8, 1.2);
+      const c = cfg.tuftColors[Math.floor(Math.random() * cfg.tuftColors.length)];
+      g.appendChild(makeTuft(x, y, s, c));
+    }
+    for (let i = 0; i < cfg.flowers; i++) {
+      const x = Math.random() * 2560;
+      const y = rnd(cfg.yMin, cfg.yMax);
+      const t = (y - cfg.yMin) / (cfg.yMax - cfg.yMin);
+      const s = (cfg.sMin + (cfg.sMax - cfg.sMin) * t) * rnd(0.8, 1.2);
+      const c = cfg.flowerColors[Math.floor(Math.random() * cfg.flowerColors.length)];
+      g.appendChild(makeFlower(x, y, s * 0.9, c));
+    }
+    return g;
+  }
+
+  function mountScrollLayer(id, cfg) {
+    const holder = document.getElementById(id);
+    const layer = buildLayer(cfg);
+    holder.appendChild(layer);
+    const clone = layer.cloneNode(true);
+    clone.setAttribute('transform', 'translate(2560 0)');
+    holder.appendChild(clone);
+    return holder;
+  }
+
+  const groundScroll = mountScrollLayer('groundScroll', {
+    yMin: 532, yMax: 662, sMin: 0.45, sMax: 0.95,
+    tufts: 90, flowers: 22,
+    tuftColors: ['#93c17c', '#82b46d', '#a3cd8c', '#74a862'],
+    flowerColors: ['#ffffff', '#ffe6f2', '#fff6c9', '#e9dcff']
+  });
+
+  const fgScroll = mountScrollLayer('fgScroll', {
+    yMin: 662, yMax: 748, sMin: 1.1, sMax: 2.0,
+    tufts: 46, flowers: 10,
+    tuftColors: ['#5d9155', '#4f8250', '#6ba05e', '#487a49'],
+    flowerColors: ['#e8f5e0', '#ffffff', '#ffe9b8']
+  });
+
+  /* ------------------------------------------------------------------
+     CLOUDS
+  ------------------------------------------------------------------ */
+  const cloudsGroup = document.getElementById('clouds');
+  const cloudData = [
+    { x: 140,  y: 120, s: 1.05, o: 0.85, v: 4.5 },
+    { x: 520,  y: 78,  s: 0.70, o: 0.70, v: 3.0 },
+    { x: 860,  y: 152, s: 0.92, o: 0.75, v: 4.0 },
+    { x: 1180, y: 96,  s: 0.60, o: 0.60, v: 6.0 },
+    { x: 330,  y: 205, s: 0.48, o: 0.50, v: 7.0 },
+    { x: 700,  y: 232, s: 0.40, o: 0.40, v: 5.0 }
+  ];
+  cloudData.forEach(function (c) {
+    c.el = el('use', { href: '#cloudShape', fill: '#ffffff', opacity: c.o });
+    cloudsGroup.appendChild(c.el);
+  });
+
+  /* ------------------------------------------------------------------
+     FLOATING FLUFF
+  ------------------------------------------------------------------ */
+  const fluffGroup = document.getElementById('fluff');
+  const fluffData = [];
+  for (let i = 0; i < 18; i++) {
+    const f = {
+      x: Math.random() * 1280,
+      y: rnd(140, 560),
+      r: rnd(1.4, 3.6),
+      vx: rnd(3, 11),
+      ph: Math.random() * Math.PI * 2,
+      w: rnd(0.25, 0.7),
+      amp: rnd(10, 34)
+    };
+    f.el = el('circle', { r: f.r.toFixed(2), fill: '#ffffff', opacity: rnd(0.25, 0.7).toFixed(2) });
+    fluffData.push(f);
+    fluffGroup.appendChild(f.el);
+  }
+
+  /* ------------------------------------------------------------------
+     GAIT SETUP
+  ------------------------------------------------------------------ */
+  const CYCLE = 1.5;                       // seconds per full gait cycle
+  const STRIDE_A = 11 * Math.PI / 180;     // hip swing amplitude (radians)
+  const LEG_LEN = 128;                     // hip -> hoof, straight
+  const GROUND_SPEED = 2 * LEG_LEN * Math.sin(STRIDE_A) / (0.5 * CYCLE);
+
+  const legDefs = [
+    { id: 'leg-near-rear',  hip: [526, 472], phase: 0.00, knee: -24 },
+    { id: 'leg-near-front', hip: [700, 472], phase: 0.25, knee:  34 },
+    { id: 'leg-far-rear',   hip: [496, 466], phase: 0.50, knee: -24 },
+    { id: 'leg-far-front',  hip: [668, 466], phase: 0.75, knee:  34 }
+  ];
+
+  const legs = legDefs.map(function (d) {
+    const root = document.getElementById(d.id);
+    return {
+      root: root,
+      lower: root.querySelector('.lower'),
+      hip: d.hip,
+      phase: d.phase,
+      knee: d.knee * Math.PI / 180
+    };
+  });
+
+  const bodyEl = document.getElementById('body');
+  const neckEl = document.getElementById('neckHead');
+  const headEl = document.getElementById('head');
+  const tailEl = document.getElementById('tail');
+
+  /* Hip angle over the cycle.
+     stance  p in [0.75,1) U [0,0.25) : linear -A -> +A  (foot planted, moving back)
+     swing   p in (0.25,0.75)         : cosine ease +A -> -A */
+  function legAngle(p) {
+    if (p < 0.25 || p >= 0.75) {
+      const u = (p >= 0.75) ? (p - 0.75) / 0.5 : (p + 0.25) / 0.5;
+      return -STRIDE_A + 2 * STRIDE_A * u;
+    }
+    const u = (p - 0.25) / 0.5;
+    return STRIDE_A * Math.cos(Math.PI * u);
+  }
+
+  /* ------------------------------------------------------------------
+     ANIMATION LOOP
+  ------------------------------------------------------------------ */
+  let t0 = null;
+
+  function animate(ts) {
+    if (t0 === null) { t0 = ts; }
+    const t = (ts - t0) / 1000;
+    const tt = (t / CYCLE) % 1;
+
+    /* --- body bob & pitch --- */
+    const bob = -3.5 * (0.5 - 0.5 * Math.cos(4 * Math.PI * tt + 0.9));
+    const pitch = 1.3 * Math.sin(2 * Math.PI * tt + 0.4);
+    bodyEl.setAttribute('transform',
+      'translate(0 ' + bob.toFixed(2) + ') rotate(' + pitch.toFixed(2) + ' 600 420)');
+
+    /* --- neck & head nod --- */
+    const nod = 2.4 * Math.sin(2 * Math.PI * tt + 1.1);
+    neckEl.setAttribute('transform', 'rotate(' + (nod * 0.45).toFixed(2) + ' 690 380)');
+    headEl.setAttribute('transform', 'translate(838 246) rotate(' + nod.toFixed(2) + ')');
+
+    /* --- tail wag --- */
+    const wag = 7 * Math.sin(4 * Math.PI * tt + 0.3);
+    tailEl.setAttribute('transform', 'rotate(' + wag.toFixed(2) + ' 470 378)');
+
+    /* --- legs --- */
+    for (let i = 0; i < legs.length; i++) {
+      const L = legs[i];
+      const p = (tt + L.phase) % 1;
+      const a1 = legAngle(p);
+
+      let swing = 0;
+      if (p > 0.25 && p < 0.75) {
+        const u = (p - 0.25) / 0.5;
+        const s = Math.sin(Math.PI * u);
+        swing = s * s;
+      }
+      const a2 = L.knee * swing;
+      const lift = -12 * swing;
+
+      const hx = L.hip[0];
+      const hy = L.hip[1] + lift;
+
+      L.root.setAttribute('transform',
+        'translate(' + hx.toFixed(2) + ' ' + hy.toFixed(2) + ') rotate(' + (a1 * 180 / Math.PI).toFixed(2) + ')');
+      L.lower.setAttribute('transform',
+        'translate(0 66) rotate(' + (a2 * 180 / Math.PI).toFixed(2) + ')');
+    }
+
+    /* --- scrolling ground --- */
+    groundScroll.setAttribute('transform',
+      'translate(' + (-((GROUND_SPEED * t) % 2560)).toFixed(2) + ' 0)');
+    fgScroll.setAttribute('transform',
+      'translate(' + (-((GROUND_SPEED * 1.6 * t) % 2560)).toFixed(2) + ' 0)');
+
+    /* --- clouds --- */
+    for (let i = 0; i < cloudData.length; i++) {
+      const c = cloudData[i];
+      const x = wrap(c.x - c.v * t, -260, 1540);
+      c.el.setAttribute('transform',
+        'translate(' + x.toFixed(1) + ' ' + c.y + ') scale(' + c.s + ')');
+    }
+
+    /* --- floating fluff --- */
+    for (let i = 0; i < fluffData.length; i++) {
+      const f = fluffData[i];
+      const x = wrap(f.x - f.vx * t + Math.sin(t * f.w + f.ph) * f.amp, -60, 1340);
+      const y = f.y + Math.sin(t * f.w * 1.6 + f.ph) * 14;
+      f.el.setAttribute('cx', x.toFixed(1));
+      f.el.setAttribute('cy', y.toFixed(1));
+    }
+
+    requestAnimationFrame(animate);
+  }
+
+  requestAnimationFrame(animate);
+})();
+</script>
+</body>
+</html>

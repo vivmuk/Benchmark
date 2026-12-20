@@ -1,0 +1,22 @@
+{
+ "gemini-3-1-pro-preview": {
+  "scores": {
+   "subjects": 9.0,
+   "layout": 8.0,
+   "colour": 7.0,
+   "style": 6.0,
+   "overall": 7.0
+  },
+  "note": "The recreation includes all key subjects with a very similar layout, but differs noticeably in rendering style, sky color palette, and specific details like the moon's phase and the structure of the city."
+ },
+ "openai-gpt-6-sol": {
+  "scores": {
+   "subjects": 9.0,
+   "layout": 6.0,
+   "colour": 5.0,
+   "style": 6.0,
+   "overall": 5.0
+  },
+  "note": "Nearly all key elements are present, but the traveller and alpaca have swapped positions, the moon and track differ in scale and placement, and the recreation is brighter and more stylized."
+ }
+}

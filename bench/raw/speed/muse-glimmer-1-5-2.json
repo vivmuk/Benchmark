@@ -1,0 +1,20 @@
+{
+ "text": "A suspension bridge carries its weight and the weight of traffic not by pushing down on columns beneath the roadway, but by hanging the roadway from cables that are anchored in the ground. The path of the load begins at the deck itself. Vehicles, pedestrians, and the deck structure press downward on the horizontal girder that forms the roadway. That girder is not a simple beam spanning between towers; it is supported at intervals by vertical steel rods or cables called suspenders or hangers. Each suspender transfers a portion of the deck load upward in tension to the main supporting cables above.\n\nThe main cables are the heart of the system. They run in long curves from one anchorage, up over a tower, down to the next tower, and finally to the anchorage at the other end. Because the suspenders pull downward all along the span, the cables are held in a shape that is close to a parabola, sagging lowest near the middle of each span. A cable cannot push; it can only pull. Therefore the downward pull from the deck is converted into tension that travels along the cable toward the towers and toward the ends of the bridge. The flatter the cable, the greater the horizontal pull, while the steeper portions near the towers carry a larger vertical component.\n\nAt each tower the two sides of the cable meet, and the tension arriving from both directions is resolved into forces that push down through the tower. The tower itself acts essentially in compression, like a tall column. Its legs stand on deep foundations set into rock or bedrock, and the concentrated load from the cables passes through the tower steel or concrete directly into the ground. In this way a large part of the load that was originally pulling up on the suspenders becomes a downward push on the tower base. A suspension bridge therefore needs solid ground or rock at the tower positions, even if the river or valley below the main span is too deep or wide for piers.\n\nThe remaining horizontal pull does not go through the towers. It continues along the main cables to massive anchorages at each end of the bridge. There the cables are embedded in huge blocks of concrete, often with steel backstays or reinforced earth, and they pull against the ground in the opposite direction from the bridge. Each anchorage resists the pull by its own weight and by bearing against solid ground or rock behind it. Without this anchorage, the cables would simply pull the towers over and draw the ends of the bridge together. The horizontal force at the anchorage is often the largest single force in the structure, because it is the sum of the horizontal components from the entire cable system.\n\nThe stiffening girder helps distribute uneven loads, limit swinging, and keep cable shape stable. Together, hangers, main cables, towers, and anchorages form one continuous path carrying every force as tension or compression from deck to earth.",
+ "reasoning_chars": 11337,
+ "usage": {
+  "prompt_tokens": 188,
+  "completion_tokens": 3267,
+  "total_tokens": 3455,
+  "prompt_tokens_details": {
+   "cached_tokens": 0
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 2689
+  }
+ },
+ "finish": "stop",
+ "t_first_delta": 0.3592433421872556,
+ "t_first_content": 11.11661066301167,
+ "t_total": 12.60509018227458,
+ "cost": 0.0039768
+}

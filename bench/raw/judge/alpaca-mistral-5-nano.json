@@ -1,0 +1,106 @@
+{
+ "rubric": "v13",
+ "median": {
+  "anatomy": 4,
+  "craft": 4,
+  "pace": 1,
+  "smoothness": 4
+ },
+ "rationale": {
+  "anatomy": "joints 4/4, chest and rump; level 3.65",
+  "craft": "level 3.97; none",
+  "pace": "0.0 cycles/s (confidence 0.19), 5.34% change per frame",
+  "smoothness": "frame change [5.07, 4.73, 4.71], spread 0.07",
+  "proportions": "neck 1.07, head 0.39, leg/depth 1.34 (diagnostic, not scored)"
+ },
+ "judges_used": 2,
+ "captioner": "openai-gpt-6-sol",
+ "observations": {
+  "description": "A cream-colored alpaca with a fluffy body walks across a grassy scene beneath a blue sky.",
+  "parts": {
+   "legs_visible": 4,
+   "legs_with_visible_joint": 4,
+   "leg_attachment": "chest_and_rump",
+   "ears": "small_pointed",
+   "tail_visible": true,
+   "detached_parts": false,
+   "notes": "none"
+  },
+  "points": {
+   "chest": [
+    568,
+    550
+   ],
+   "rump": [
+    345,
+    540
+   ],
+   "neck_base": [
+    542,
+    420
+   ],
+   "poll": [
+    638,
+    200
+   ],
+   "muzzle": [
+    692,
+    267
+   ],
+   "belly": [
+    467,
+    674
+   ],
+   "ground": [
+    385,
+    826
+   ]
+  },
+  "gait": {
+   "feet_planted": true,
+   "sliding_or_popping": true,
+   "legs_change_between_frames": true,
+   "notes": "The legs alternate between bent, lifted positions and ground contact; some hooves remain at nearly the same screen position while the grass shifts behind them."
+  },
+  "craft": {
+   "seams_or_stray_shapes": false,
+   "inconsistent_light": false,
+   "clipped_elements": false,
+   "contact_shadow": false,
+   "notes": "none"
+  }
+ },
+ "ratios": {
+  "body_len": 230.0,
+  "neck_len": 240.0,
+  "head_len": 86.1,
+  "leg_len": 170,
+  "neck_body": 1.075,
+  "head_body": 0.385,
+  "leg_depth": 1.344
+ },
+ "smoothness": {
+  "changed": [
+   5.07,
+   4.73,
+   4.71
+  ],
+  "mean": 4.84,
+  "spread": 0.07,
+  "score": 4
+ },
+ "pace": {
+  "cadence": 0.0,
+  "strength": 0.19,
+  "mean_change": 5.34,
+  "score": 1
+ },
+ "motion": {
+  "mean": 1.77,
+  "changed_pct": 5.07,
+  "leg_pct": 11.25
+ },
+ "verdict": {
+  "jev+openai-gpt-6-sol": "A cream-colored alpaca with a fluffy body walks across a grassy scene beneath a blue sky."
+ }
+}

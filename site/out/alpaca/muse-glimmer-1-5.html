@@ -1,0 +1,451 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Alpaca — A Gentle Walk</title>
+<style>
+  * { box-sizing: border-box; }
+  html, body {
+    margin: 0;
+    padding: 0;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    background: #8ecae6;
+  }
+  #stage {
+    position: fixed;
+    inset: 0;
+    width: 100vw;
+    height: 100vh;
+    overflow: hidden;
+  }
+  svg {
+    display: block;
+    width: 100vw;
+    height: 100vh;
+  }
+  .vignette {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background: radial-gradient(ellipse at 50% 42%, transparent 55%, rgba(46, 74, 52, 0.14) 100%);
+  }
+  .caption {
+    position: absolute;
+    left: 32px;
+    bottom: 28px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 11px 18px;
+    border-radius: 999px;
+    background: rgba(255, 253, 245, 0.58);
+    border: 1px solid rgba(255, 255, 255, 0.7);
+    box-shadow: 0 10px 30px rgba(46, 74, 52, 0.16);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    color: #2e4a34;
+    font-family: ui-sans-system, -apple-system, "Segoe UI", Arial, sans-serif;
+    font-size: 12px;
+    letter-spacing: 0.18em;
+    font-weight: 700;
+    pointer-events: none;
+    user-select: none;
+    white-space: nowrap;
+  }
+  .caption .sub {
+    font-family: Georgia, "Times New Roman", serif;
+    font-style: italic;
+    font-weight: 400;
+    letter-spacing: 0.06em;
+    text-transform: lowercase;
+    font-size: 14px;
+    opacity: 0.75;
+    margin-left: 4px;
+  }
+  .pulse {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: #5da85e;
+    animation: pulse 1.8s ease-in-out infinite;
+  }
+  @keyframes pulse {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50% { opacity: 0.45; transform: scale(0.75); }
+  }
+</style>
+</head>
+<body>
+<div id="stage">
+<svg viewBox="0 0 1280 720" preserveAspectRatio="xMidYMid slice" role="img" aria-label="A fluffy alpaca walking across a sunny green hillside">
+  <defs>
+    <linearGradient id="skyGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#5fb2e6"/>
+      <stop offset="45%" stop-color="#a9dcf0"/>
+      <stop offset="78%" stop-color="#ffe9b8"/>
+      <stop offset="100%" stop-color="#ffd9a0"/>
+    </linearGradient>
+    <linearGradient id="groundGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#8cc184"/>
+      <stop offset="55%" stop-color="#67ad6b"/>
+      <stop offset="100%" stop-color="#4f9b5e"/>
+    </linearGradient>
+    <radialGradient id="sunGlow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#fff3a6" stop-opacity="0.9"/>
+      <stop offset="55%" stop-color="#ffec9e" stop-opacity="0.45"/>
+      <stop offset="100%" stop-color="#ffec9e" stop-opacity="0"/>
+    </radialGradient>
+    <clipPath id="blanketClip">
+      <path d="M -78,-62 Q 0,-84 82,-58 L 72,-8 Q 0,-24 -68,-8 Z"/>
+    </clipPath>
+  </defs>
+
+  <!-- Sky -->
+  <rect x="0" y="0" width="1280" height="720" fill="url(#skyGrad)"/>
+
+  <!-- Sun -->
+  <circle cx="1090" cy="115" r="105" fill="url(#sunGlow)"/>
+  <g id="sunRays" stroke="#ffec9e" stroke-width="7" stroke-linecap="round" opacity="0.85">
+    <line x1="1090" y1="38" x2="1090" y2="64"/>
+    <line x1="1090" y1="38" x2="1090" y2="64" transform="rotate(45 1090 115)"/>
+    <line x1="1090" y1="38" x2="1090" y2="64" transform="rotate(90 1090 115)"/>
+    <line x1="1090" y1="38" x2="1090" y2="64" transform="rotate(135 1090 115)"/>
+    <line x1="1090" y1="38" x2="1090" y2="64" transform="rotate(180 1090 115)"/>
+    <line x1="1090" y1="38" x2="1090" y2="64" transform="rotate(225 1090 115)"/>
+    <line x1="1090" y1="38" x2="1090" y2="64" transform="rotate(270 1090 115)"/>
+    <line x1="1090" y1="38" x2="1090" y2="64" transform="rotate(315 1090 115)"/>
+  </g>
+  <circle cx="1090" cy="115" r="52" fill="#ffd93d"/>
+  <circle cx="1090" cy="115" r="52" fill="#fff1a8" opacity="0.35"/>
+
+  <!-- Clouds -->
+  <g class="cloud" data-x="120" data-y="92" data-speed="13" opacity="0.95" fill="#ffffff">
+    <ellipse cx="0" cy="0" rx="48" ry="23"/><ellipse cx="40" cy="-11" rx="38" ry="21"/><ellipse cx="-40" cy="-6" rx="34" ry="18"/><ellipse cx="0" cy="12" rx="48" ry="14"/>
+  </g>
+  <g class="cloud" data-x="560" data-y="64" data-speed="19" opacity="0.9" fill="#ffffff">
+    <ellipse cx="0" cy="0" rx="38" ry="18"/><ellipse cx="32" cy="-9" rx="30" ry="17"/><ellipse cx="-32" cy="-5" rx="27" ry="14"/>
+  </g>
+  <g class="cloud" data-x="930" data-y="138" data-speed="10" opacity="0.88" fill="#ffffff">
+    <ellipse cx="0" cy="0" rx="42" ry="20"/><ellipse cx="36" cy="-10" rx="32" ry="18"/><ellipse cx="-36" cy="-5" rx="29" ry="15"/>
+  </g>
+
+  <!-- Birds -->
+  <g id="birds" fill="none" stroke="#334155" stroke-width="3" stroke-linecap="round">
+    <g id="bird1" transform="translate(-120 140)">
+      <g id="bird1Wing"><path d="M-16 0 Q-8 -9 0 0 Q8 -9 16 0"/></g>
+    </g>
+    <g id="bird2" transform="translate(-120 175)">
+      <g id="bird2Wing"><path d="M-13 0 Q-6 -8 0 0 Q6 -8 13 0"/></g>
+    </g>
+  </g>
+
+  <!-- Mountains -->
+  <path d="M0,430 L150,285 L260,370 L410,260 L560,380 L720,275 L880,385 L1040,290 L1200,380 L1280,330 L1280,480 L0,480 Z" fill="#93b2c8" opacity="0.92"/>
+  <path d="M150,285 L126,320 L138,313 L150,323 L162,313 L174,320 Z" fill="#ffffff"/>
+  <path d="M410,260 L384,298 L398,290 L410,301 L422,290 L436,298 Z" fill="#ffffff"/>
+  <path d="M720,275 L696,312 L709,304 L720,315 L732,304 L746,312 Z" fill="#ffffff"/>
+  <path d="M1040,290 L1016,324 L1028,317 L1040,327 L1052,317 L1064,324 Z" fill="#ffffff"/>
+  <path d="M0,470 L200,340 L360,440 L560,350 L760,450 L960,360 L1140,440 L1280,380 L1280,520 L0,520 Z" fill="#6fa58d" opacity="0.92"/>
+
+  <!-- Back hill -->
+  <path d="M0,470 Q220,430 430,462 T860,460 T1280,452 L1280,530 L0,530 Z" fill="#8dbf8a"/>
+
+  <!-- Trees -->
+  <g>
+    <path d="M172,518 L172,462" stroke="#7a5a3e" stroke-width="11" stroke-linecap="round"/>
+    <circle cx="172" cy="428" r="38" fill="#5e9b6b"/><circle cx="144" cy="450" r="28" fill="#6cab7d"/><circle cx="200" cy="450" r="28" fill="#548f62"/>
+    <path d="M1102,518 L1102,470" stroke="#7a5a3e" stroke-width="9" stroke-linecap="round"/>
+    <circle cx="1102" cy="440" r="32" fill="#5e9b6b"/><circle cx="1078" cy="458" r="23" fill="#6cab7d"/><circle cx="1126" cy="458" r="23" fill="#548f62"/>
+    <path d="M938,520 L938,482" stroke="#7a5a3e" stroke-width="8" stroke-linecap="round"/>
+    <circle cx="938" cy="458" r="26" fill="#6cab7d"/><circle cx="918" cy="472" r="19" fill="#5e9b6b"/>
+  </g>
+
+  <!-- Ground -->
+  <path d="M0,512 Q320,474 640,510 T1280,504 L1280,720 L0,720 Z" fill="url(#groundGrad)"/>
+
+  <!-- Scrolling ground decor -->
+  <g id="groundScroll">
+    <g id="decor1"></g>
+    <g id="decor2" transform="translate(1280 0)"></g>
+  </g>
+
+  <!-- Soft shadow -->
+  <g id="shadow" transform="translate(640 592)">
+    <ellipse cx="0" cy="0" rx="185" ry="16" fill="#1e4d2e" opacity="0.18"/>
+  </g>
+
+  <!-- ALPACA -->
+  <g id="alpaca" transform="translate(640 418) scale(1.07)">
+
+    <!-- Far legs -->
+    <g id="legFL" transform="translate(80 42)">
+      <circle cx="0" cy="2" r="15" fill="#ead9b4"/>
+      <path d="M-14,2 C-13,28 -11,48 -10,58 L10,58 C11,48 13,28 14,2 Q0,-8 -14,2 Z" fill="#ead9b4"/>
+      <g id="lowerFL" transform="rotate(0 0 58)">
+        <path d="M-10,0 C-9,20 -8,40 -7,50 L7,50 C8,40 9,20 10,0 Q0,-6 -10,0 Z" fill="#dec69c"/>
+        <ellipse cx="3" cy="53" rx="14" ry="7" fill="#dec69c"/>
+        <path d="M-8,50 L15,50 L15,57 Q3,62 -8,57 Z" fill="#6e5640"/>
+      </g>
+    </g>
+    <g id="legBL" transform="translate(-112 42)">
+      <circle cx="0" cy="2" r="15" fill="#ead9b4"/>
+      <path d="M-14,2 C-13,28 -11,48 -10,58 L10,58 C11,48 13,28 14,2 Q0,-8 -14,2 Z" fill="#ead9b4"/>
+      <g id="lowerBL" transform="rotate(0 0 58)">
+        <path d="M-10,0 C-9,20 -8,40 -7,50 L7,50 C8,40 9,20 10,0 Q0,-6 -10,0 Z" fill="#dec69c"/>
+        <ellipse cx="3" cy="53" rx="14" ry="7" fill="#dec69c"/>
+        <path d="M-8,50 L15,50 L15,57 Q3,62 -8,57 Z" fill="#6e5640"/>
+      </g>
+    </g>
+
+    <!-- Body group (bobs & breathes) -->
+    <g id="bodyGroup">
+      <!-- Tail -->
+      <g id="tailGroup" transform="translate(-128 -38)">
+        <circle cx="0" cy="0" r="24" fill="#fff8ec"/>
+        <circle cx="-16" cy="-6" r="18" fill="#fff8ec"/>
+        <circle cx="14" cy="-8" r="19" fill="#fff8ec"/>
+        <circle cx="-6" cy="-16" r="16" fill="#fff8ec"/>
+        <circle cx="-2" cy="2" r="12" fill="#f3e2c2" opacity="0.55"/>
+      </g>
+
+      <!-- Long neck -->
+      <path d="M88,18 C102,-55 118,-118 158,-168" fill="none" stroke="#fff8ec" stroke-width="56" stroke-linecap="round"/>
+      <circle cx="84" cy="-10" r="20" fill="#fff8ec"/>
+      <circle cx="94" cy="-55" r="22" fill="#fff8ec"/>
+      <circle cx="112" cy="-100" r="21" fill="#fff8ec"/>
+      <circle cx="136" cy="-138" r="19" fill="#fff8ec"/>
+      <circle cx="128" cy="-18" r="17" fill="#f7e8cd"/>
+      <circle cx="122" cy="-68" r="16" fill="#f7e8cd" opacity="0.8"/>
+      <path d="M102,-8 q7,-7 14,0 M112,-58 q7,-7 14,0 M126,-102 q7,-7 14,0" fill="none" stroke="#eadcb f" stroke="#ead9b8" stroke-width="2.5" stroke-linecap="round"/>
+
+      <!-- Fluffy body -->
+      <ellipse cx="-5" cy="-8" rx="138" ry="68" fill="#fff8ec"/>
+      <g fill="#fff8ec">
+        <circle cx="-110" cy="-55" r="24"/><circle cx="-70" cy="-68" r="26"/><circle cx="-30" cy="-72" r="27"/>
+        <circle cx="10" cy="-72" r="27"/><circle cx="50" cy="-68" r="26"/><circle cx="90" cy="-58" r="25"/>
+        <circle cx="118" cy="-35" r="23"/><circle cx="122" cy="0" r="22"/><circle cx="-125" cy="-30" r="24"/>
+        <circle cx="-128" cy="5" r="22"/><circle cx="-105" cy="48" r="24"/><circle cx="-60" cy="55" r="25"/>
+        <circle cx="-15" cy="58" r="26"/><circle cx="30" cy="55" r="25"/><circle cx="75" cy="50" r="24"/>
+        <circle cx="108" cy="32" r="22"/>
+      </g>
+      <ellipse cx="0" cy="22" rx="110" ry="28" fill="#f5e2c4" opacity="0.6"/>
+      <path d="M-90,-25 q7,-7 14,0 M-40,-35 q7,-7 14,0 M20,-30 q7,-7 14,0 M70,-22 q7,-7 14,0 M-70,20 q7,-7 14,0 M-10,28 q7,-7 14,0 M60,24 q7,-7 14,0" fill="none" stroke="#ead9b8" stroke-width="2.5" stroke-linecap="round"/>
+
+      <!-- Woven blanket -->
+      <g clip-path="url(#blanketClip)">
+        <rect x="-90" y="-90" width="180" height="20" fill="#e76f51"/>
+        <rect x="-90" y="-70" width="180" height="18" fill="#e9c46a"/>
+        <rect x="-90" y="-52" width="180" height="20" fill="#2a9d8f"/>
+        <rect x="-90" y="-32" width="180" height="18" fill="#f4a261"/>
+        <rect x="-90" y="-14" width="180" height="20" fill="#264653"/>
+        <path d="M-55,-90 L-55,0 M-25,-90 L-25,0 M5,-90 L5,0 M35,-90 L35,0 M65,-90 L65,0" stroke="#ffffff" stroke-width="2" opacity="0.28"/>
+      </g>
+      <path d="M -78,-62 Q 0,-84 82,-58 L 72,-8 Q 0,-24 -68,-8 Z" fill="none" stroke="#1f6f66" stroke-width="3" stroke-linejoin="round"/>
+      <g stroke="#fff6e0" stroke-width="3" stroke-linecap="round">
+        <path d="M-56,-11 L-56,-2"/><path d="M-28,-16 L-28,-7"/><path d="M0,-18 L0,-9"/><path d="M28,-16 L28,-7"/><path d="M56,-11 L56,-2"/>
+      </g>
+
+      <!-- Head -->
+      <g id="headGroup" transform="translate(168 -178)">
+        <g id="earL" transform="translate(-18 -32)">
+          <ellipse cx="0" cy="-20" rx="13" ry="28" fill="#fffbee"/>
+          <ellipse cx="0" cy="-18" rx="6" ry="17" fill="#f4b9b1"/>
+        </g>
+        <g id="earR" transform="translate(22 -34)">
+          <ellipse cx="0" cy="-20" rx="13" ry="28" fill="#fffbee"/>
+          <ellipse cx="0" cy="-18" rx="6" ry="17" fill="#f4b9b1"/>
+        </g>
+        <g fill="#fff8ec">
+          <circle cx="-12" cy="-34" r="18"/><circle cx="6" cy="-38" r="19"/><circle cx="22" cy="-32" r="17"/><circle cx="0" cy="-48" r="16"/>
+        </g>
+        <path d="M-28,-5 C-30,-30 -18,-48 2,-50 C26,-52 48,-40 55,-20 C60,-6 56,10 44,18 C32,27 12,30 -6,26 C-22,22 -30,12 -28,-5 Z" fill="#efcfa5"/>
+        <circle cx="-24" cy="2" r="10" fill="#efcfa5"/>
+        <circle cx="0" cy="22" r="10" fill="#efcfa5"/>
+        <ellipse cx="42" cy="8" rx="18" ry="12" fill="#f9e7cc"/>
+        <ellipse cx="52" cy="2" rx="7" ry="5.5" fill="#d98b8b"/>
+        <circle cx="49" cy="1" r="1.4" fill="#8a4b4b"/>
+        <circle cx="55" cy="1" r="1.4" fill="#8a4b4b"/>
+        <path d="M36,16 Q44,20 52,16" fill="none" stroke="#a67c52" stroke-width="2" stroke-linecap="round"/>
+        <circle cx="30" cy="8" r="7" fill="#f4a9a0" opacity="0.35"/>
+        <g id="eyeG" transform="translate(14 -18)">
+          <ellipse cx="0" cy="0" rx="6.5" ry="9" fill="#2b201a"/>
+          <circle cx="2.2" cy="-3" r="2.3" fill="#ffffff"/>
+        </g>
+        <path d="M6,-26 Q10,-30 15,-26" fill="none" stroke="#a67c52" stroke-width="1.6" stroke-linecap="round"/>
+      </g>
+    </g>
+
+    <!-- Near legs -->
+    <g id="legFR" transform="translate(98 42)">
+      <circle cx="0" cy="2" r="15" fill="#fffbec"/>
+      <path d="M-14,2 C-13,28 -11,48 -10,58 L10,58 C11,48 13,28 14,2 Q0,-8 -14,2 Z" fill="#fffbec"/>
+      <g id="lowerFR" transform="rotate(0 0 58)">
+        <path d="M-10,0 C-9,20 -8,40 -7,50 L7,50 C8,40 9,20 10,0 Q0,-6 -10,0 Z" fill="#f1ddbb"/>
+        <ellipse cx="3" cy="53" rx="14" ry="7" fill="#fffbec"/>
+        <path d="M-8,50 L15,50 L15,57 Q3,62 -8,57 Z" fill="#7d5f42"/>
+      </g>
+    </g>
+    <g id="legBR" transform="translate(-96 42)">
+      <circle cx="0" cy="2" r="15" fill="#fffbec"/>
+      <path d="M-14,2 C-13,28 -11,48 -10,58 L10,58 C11,48 13,28 14,2 Q0,-8 -14,2 Z" fill="#fffbec"/>
+      <g id="lowerBR" transform="rotate(0 0 58)">
+        <path d="M-10,0 C-9,20 -8,40 -7,50 L7,50 C8,40 9,20 10,0 Q0,-6 -10,0 Z" fill="#f1ddbb"/>
+        <ellipse cx="3" cy="53" rx="14" ry="7" fill="#fffbec"/>
+        <path d="M-8,50 L15,50 L15,57 Q3,62 -8,57 Z" fill="#7d5f42"/>
+      </g>
+    </g>
+  </g>
+
+  <!-- Butterfly -->
+  <g id="butterfly" transform="translate(980 475)">
+    <g id="bfWings">
+      <ellipse cx="-8" cy="-3" rx="8" ry="11" fill="#ff9f68" opacity="0.92"/>
+      <ellipse cx="8" cy="-3" rx="8" ry="11" fill="#ffb27a" opacity="0.92"/>
+    </g>
+    <ellipse cx="0" cy="0" rx="2.5" ry="9" fill="#6b4f3a"/>
+  </g>
+
+  <!-- Foreground grass -->
+  <g id="fgScroll">
+    <g id="fg1"></g>
+    <g id="fg2" transform="translate(1280 0)"></g>
+  </g>
+</svg>
+<div class="vignette"></div>
+<div class="caption"><span class="pulse"></span><span>ALPACA</span><span>·</span><span>ANDES TRAIL</span><span class="sub">a gentle walk</span></div>
+</div>
+
+<script>
+(function(){
+  const NS = 'http://www.w3.org/2000/svg';
+  function makeEl(tag, attrs, parent){
+    const e = document.createElementNS(NS, tag);
+    if(attrs) for(const k in attrs) e.setAttribute(k, attrs[k]);
+    if(parent) parent.appendChild(e);
+    return e;
+  }
+  let seed = 42;
+  function rnd(){ seed = (seed * 1664525 + 1013904223) >>> 0; return seed / 4294967296; }
+
+  function addGrass(parent, x, y, scale, color){
+    const g = makeEl('g', {transform: 'translate(' + x + ' ' + y + ') scale(' + scale + ')', fill: 'none', stroke: color || '#3f7e4b', 'stroke-width': 3, 'stroke-linecap': 'round'}, parent);
+    makeEl('path', {d: 'M0 0 Q-3 -12 -9 -20'}, g);
+    makeEl('path', {d: 'M0 0 Q0 -16 1 -24'}, g);
+    makeEl('path', {d: 'M0 0 Q4 -12 10 -19'}, g);
+  }
+  function addFlower(parent, x, y, scale, color){
+    const g = makeEl('g', {transform: 'translate(' + x + ' ' + y + ') scale(' + scale + ')'}, parent);
+    makeEl('path', {d: 'M0 0 Q-1 -10 0 -18', fill: 'none', stroke: '#3f7e4b', 'stroke-width': 3, 'stroke-linecap': 'round'}, g);
+    for(let i = 0; i < 5; i++){
+      const a = (i / 5) * Math.PI * 2 - Math.PI / 2;
+      makeEl('circle', {cx: Math.cos(a) * 8, cy: -18 + Math.sin(a) * 8, r: 5.5, fill: color}, g);
+    }
+    makeEl('circle', {cx: 0, cy: -18, r: 4, fill: '#ffd166'}, g);
+  }
+  function addStone(parent, x, y){
+    makeEl('ellipse', {cx: x, cy: y, rx: 12 + rnd() * 11, ry: 6 + rnd() * 4, fill: '#c2bba8', stroke: '#a99f8a', 'stroke-width': 1.5}, parent);
+  }
+
+  // Background ground decor (scrolls with the walk)
+  const decor1 = document.getElementById('decor1');
+  const decor2 = document.getElementById('decor2');
+  makeEl('path', {d: 'M0 606 Q160 596 320 606 T640 606 T960 606 T1280 606 L1280 652 Q960 642 640 652 T0 652 Z', fill: '#eddfaf', opacity: '0.95'}, decor1);
+  makeEl('path', {d: 'M0 606 Q160 596 320 606 T640 606 T960 606 T1280 606', fill: 'none', stroke: '#d9c48e', 'stroke-width': 2, opacity: '0.6'}, decor1);
+  const petalColors = ['#ff8fa3', '#ffd166', '#c77dff', '#ffffff', '#ff9f68'];
+  for(let i = 0; i < 32; i++){
+    const x = rnd() * 1280, y = 558 + rnd() * 118, r = rnd();
+    if(r < 0.42) addGrass(decor1, x, y, 0.8 + rnd() * 0.55);
+    else if(r < 0.68) addFlower(decor1, x, y, 0.85 + rnd() * 0.5, petalColors[Math.floor(rnd() * petalColors.length)]);
+    else if(r < 0.86) addStone(decor1, x, y);
+    else addGrass(decor1, x, y, 0.6 + rnd() * 0.4);
+  }
+  Array.from(decor1.children).forEach(c => decor2.appendChild(c.cloneNode(true)));
+
+  // Foreground grass (slightly faster for depth)
+  const fg1 = document.getElementById('fg1');
+  const fg2 = document.getElementById('fg2');
+  for(let i = 0; i < 6; i++){
+    addGrass(fg1, i * 213 + rnd() * 60 + 20, 708, 1.2 + rnd() * 0.45, '#2f6b3f');
+  }
+  Array.from(fg1.children).forEach(c => fg2.appendChild(c.cloneNode(true)));
+
+  const $ = id => document.getElementById(id);
+  const legs = [
+    {el: $('legFR'), lower: $('lowerFR'), x: 98,  y: 42, offset: 0,          front: true},
+    {el: $('legBL'), lower: $('lowerBL'), x: -112, y: 42, offset: 0,          front: false},
+    {el: $('legFL'), lower: $('lowerFL'), x: 80,  y: 42, offset: Math.PI,    front: true},
+    {el: $('legBR'), lower: $('lowerBR'), x: -96, y: 42, offset: Math.PI,    front: false}
+  ];
+  const bodyGroup = $('bodyGroup'), headGroup = $('headGroup'), earL = $('earL'), earR = $('earR'),
+        tailGroup = $('tailGroup'), shadow = $('shadow'), eyeG = $('eyeG'),
+        groundScroll = $('groundScroll'), fgScroll = $('fgScroll'),
+        sunRays = $('sunRays'), bird1 = $('bird1'), bird2 = $('bird2'),
+        bird1Wing = $('bird1Wing'), bird2Wing = $('bird2Wing'),
+        butterfly = $('butterfly'), bfWings = $('bfWings');
+  const clouds = Array.from(document.querySelectorAll('.cloud'));
+
+  function animate(now){
+    const t = now / 1000;
+    const period = 1.45;
+    const p0 = (Math.PI * 2) * (t / period);
+
+    // Scrolling ground = sense of forward motion
+    groundScroll.setAttribute('transform', 'translate(' + (-(t * 230) % 1280) + ' 0)');
+    fgScroll.setAttribute('transform', 'translate(' + (-(t * 265) % 1280) + ' 0)');
+
+    // Diagonal quadruped gait: hip swing + knee bend only during swing
+    legs.forEach(leg => {
+      const p = p0 + leg.offset;
+      const hip = -21 * Math.sin(p);
+      const swing = Math.max(0, Math.cos(p));
+      const knee = (leg.front ? 30 : 26) * Math.pow(swing, 1.15);
+      const lift = -3.5 * swing;
+      leg.el.setAttribute('transform', 'translate(' + leg.x + ' ' + (leg.y + lift) + ') rotate(' + hip + ')');
+      leg.lower.setAttribute('transform', 'rotate(' + knee + ' 0 58)');
+    });
+
+    // Body bob at twice the stride frequency + gentle pitch + breathing
+    const bobY = -4.2 * Math.sin(2 * p0 + 0.5);
+    const bobRot = 1.15 * Math.sin(p0);
+    const breath = 1 + 0.006 * Math.sin(t * 2.3);
+    bodyGroup.setAttribute('transform', 'translate(0 ' + bobY + ') rotate(' + bobRot + ') scale(' + breath + ')');
+
+    // Head counter-bob, ears, tail
+    const headAngle = -3.2 * Math.sin(p0 + 0.6) - 1.2 * Math.sin(2 * p0);
+    headGroup.setAttribute('transform', 'translate(168 -178) rotate(' + headAngle + ')');
+    earL.setAttribute('transform', 'translate(-18 -32) rotate(' + (-4 + 5 * Math.sin(t * 2.1)) + ')');
+    earR.setAttribute('transform', 'translate(22 -34) rotate(' + (4 + 5 * Math.sin(t * 2.6 + 1.3)) + ')');
+    tailGroup.setAttribute('transform', 'translate(-128 -38) rotate(' + (13 * Math.sin(t * 5.2)) + ')');
+
+    // Shadow breathing with the stride
+    shadow.setAttribute('transform', 'translate(640 592) scale(' + (1 + 0.035 * Math.sin(2 * p0)) + ' ' + (1 - 0.03 * Math.sin(2 * p0)) + ')');
+
+    // Sky life
+    clouds.forEach(c => {
+      const x = ((parseFloat(c.dataset.x) + t * parseFloat(c.dataset.speed)) % 1640) - 180;
+      c.setAttribute('transform', 'translate(' + x + ' ' + c.dataset.y + ')');
+    });
+    sunRays.setAttribute('transform', 'rotate(' + (t * 4) + ' 1090 115)');
+
+    bird1.setAttribute('transform', 'translate(' + (((t * 28) % 1500) - 120) + ' ' + (140 + 8 * Math.sin(t * 0.6)) + ')');
+    bird2.setAttribute('transform', 'translate(' + (((t * 22 + 420) % 1500) - 120) + ' ' + (175 + 8 * Math.sin(t * 0.5 + 1)) + ')');
+    bird1Wing.setAttribute('transform', 'scale(1 ' + (0.55 + 0.45 * Math.sin(t * 8)) + ')');
+    bird2Wing.setAttribute('transform', 'scale(1 ' + (0.55 + 0.45 * Math.sin(t * 7 + 1)) + ')');
+
+    butterfly.setAttribute('transform', 'translate(' + (980 + Math.sin(t * 0.65) * 70) + ' ' + (475 + Math.sin(t * 1.25) * 28) + ') rotate(' + (20 * Math.sin(t * 0.65)) + ')');
+    bfWings.setAttribute('transform', 'scale(' + (0.35 + 0.65 * Math.abs(Math.sin(t * 15))) + ' 1)');
+
+    // Occasional blink
+    const blink = (t % 3.8) < 0.13 ? 0.12 : 1;
+    eyeG.setAttribute('transform', 'translate(14 -18) scale(1 ' + blink + ')');
+
+    requestAnimationFrame(animate);
+  }
+  requestAnimationFrame(animate);
+})();
+</script>
+</body>
+</html>

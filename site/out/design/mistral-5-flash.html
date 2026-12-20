@@ -1,0 +1,1084 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dune Line — Overnight sleeper across the desert to Meridian City</title>
+<meta name="description" content="Dune Line is the overnight sleeper that crosses the desert from Dune's End to the neon towers of Meridian City. Four departures nightly.">
+<script>document.documentElement.classList.add('js');</script>
+<style>
+  /* ---------- tokens ---------- */
+  :root{
+    --bg:#08070D;
+    --bg-soft:#0D0B14;
+    --sand:#EADCC6;
+    --sand-dim:#C9BFAE;
+    --muted:#9A9082;
+    --line:rgba(234,220,198,.13);
+    --line-strong:rgba(234,220,198,.28);
+    --amber:#F0A868;
+    --neon:#FF5C8A;
+    --cyan:#6FE3EA;
+    --sans:ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+    --serif:Georgia,"Iowan Old Style","Times New Roman",serif;
+    --mono:ui-monospace,SFMono-Regular,"SF Mono",Menlo,Consolas,monospace;
+  }
+
+  /* ---------- base ---------- */
+  *,*::before,*::after{box-sizing:border-box}
+  html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+  body{
+    margin:0;
+    background-color:var(--bg);
+    background-image:
+      radial-gradient(900px 620px at 78% -8%, rgba(255,92,138,.10), transparent 70%),
+      radial-gradient(760px 520px at 4% 3%, rgba(240,168,104,.09), transparent 70%),
+      radial-gradient(1100px 700px at 50% 108%, rgba(111,227,234,.055), transparent 70%);
+    background-repeat:no-repeat;
+    background-attachment:fixed;
+    color:var(--sand);
+    font-family:var(--sans);
+    font-size:16px;
+    line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+    -moz-osx-font-smoothing:grayscale;
+    overflow-x:hidden;
+  }
+  /* film grain */
+  body::after{
+    content:"";
+    position:fixed;inset:0;pointer-events:none;z-index:80;opacity:.035;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+  h1,h2,h3,h4,p,figure,blockquote{margin:0}
+  a{color:inherit}
+  img,svg{max-width:100%}
+  button{font:inherit}
+  :focus-visible{outline:2px solid var(--neon);outline-offset:3px;border-radius:6px}
+  .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+  .skip{
+    position:fixed;left:16px;top:-70px;z-index:200;
+    background:var(--sand);color:#0A0810;padding:10px 18px;border-radius:10px;
+    font-size:14px;font-weight:600;text-decoration:none;transition:top .2s ease;
+  }
+  .skip:focus{top:16px}
+
+  .wrap{max-width:1180px;margin:0 auto;padding:0 40px}
+  section[id]{scroll-margin-top:92px}
+
+  /* ---------- buttons ---------- */
+  .btn{
+    display:inline-flex;align-items:center;justify-content:center;gap:8px;
+    font-size:14px;font-weight:600;letter-spacing:.01em;line-height:1;
+    padding:15px 26px;border-radius:999px;border:1px solid transparent;
+    cursor:pointer;text-decoration:none;white-space:nowrap;
+    transition:transform .18s ease,background .22s ease,border-color .22s ease,color .22s ease,box-shadow .22s ease;
+  }
+  .btn:active{transform:translateY(1px)}
+  .btn-primary{background:var(--sand);color:#0A0810}
+  .btn-primary:hover{background:#F7C583;box-shadow:0 14px 34px -14px rgba(240,168,104,.8)}
+  .btn-ghost{background:transparent;color:var(--sand);border-color:var(--line-strong)}
+  .btn-ghost:hover{border-color:rgba(234,220,198,.5);background:rgba(234,220,198,.06)}
+  .btn-sm{padding:11px 20px;font-size:13px}
+  .btn-xs{padding:8px 16px;font-size:12.5px}
+  .btn-block{width:100%}
+
+  /* ---------- nav ---------- */
+  .nav{
+    position:sticky;top:0;z-index:60;
+    background:rgba(8,7,13,.55);
+    -webkit-backdrop-filter:blur(16px) saturate(140%);
+    backdrop-filter:blur(16px) saturate(140%);
+    border-bottom:1px solid transparent;
+    transition:background .3s ease,border-color .3s ease;
+  }
+  .nav.is-stuck{background:rgba(8,7,13,.88);border-bottom-color:var(--line)}
+  .nav-inner{
+    max-width:1180px;margin:0 auto;padding:16px 40px;
+    display:flex;align-items:center;gap:24px;
+  }
+  .brand{display:inline-flex;align-items:center;gap:11px;text-decoration:none;flex:none}
+  .brand-mark{width:26px;height:26px;flex:none;color:var(--sand)}
+  .brand-name{font-size:13px;font-weight:700;letter-spacing:.22em;text-transform:uppercase;color:var(--sand)}
+  .nav-links{display:flex;gap:30px;margin-left:auto}
+  .nav-links a{
+    position:relative;font-size:14px;color:var(--muted);text-decoration:none;
+    padding:6px 0;transition:color .2s ease;
+  }
+  .nav-links a::after{
+    content:"";position:absolute;left:0;right:0;bottom:0;height:1px;
+    background:var(--amber);transform:scaleX(0);transform-origin:left;
+    transition:transform .28s cubic-bezier(.2,.7,.3,1);
+  }
+  .nav-links a:hover{color:var(--sand)}
+  .nav-links a:hover::after{transform:scaleX(1)}
+  .nav-actions{display:flex;align-items:center;gap:10px;margin-left:32px}
+  .menu-btn{
+    display:none;width:42px;height:42px;flex-direction:column;gap:5px;
+    align-items:center;justify-content:center;padding:0;
+    border-radius:12px;border:1px solid var(--line);background:transparent;cursor:pointer;
+  }
+  .menu-btn span{display:block;width:16px;height:1.5px;background:var(--sand);transition:transform .25s ease}
+  .menu-btn[aria-expanded="true"] span:nth-child(1){transform:translateY(3.25px) rotate(45deg)}
+  .menu-btn[aria-expanded="true"] span:nth-child(2){transform:translateY(-3.25px) rotate(-45deg)}
+  .mobile-menu{
+    display:none;flex-direction:column;gap:2px;
+    max-height:0;overflow:hidden;padding:0 40px;
+    transition:max-height .38s cubic-bezier(.2,.7,.3,1),padding .38s ease;
+  }
+  .mobile-menu a{
+    padding:13px 0;font-size:15px;color:var(--sand);text-decoration:none;
+    border-bottom:1px solid var(--line);
+  }
+  .mobile-menu a:last-child{border-bottom:0;margin-top:14px}
+  .mobile-menu.open{max-height:380px;padding:8px 40px 22px}
+
+  /* ---------- hero ---------- */
+  .hero{padding:64px 0 104px;position:relative}
+  .hero-grid{
+    max-width:1180px;margin:0 auto;padding:0 40px;
+    display:grid;grid-template-columns:.94fr 1.06fr;gap:60px;align-items:center;
+  }
+  .eyebrow{
+    display:flex;align-items:center;gap:11px;
+    font-family:var(--mono);font-size:11px;font-weight:500;
+    letter-spacing:.18em;text-transform:uppercase;color:var(--amber);
+  }
+  .eyebrow::before{content:"";width:26px;height:1px;background:currentColor;opacity:.6}
+  .pulse{
+    width:6px;height:6px;border-radius:50%;background:var(--neon);
+    box-shadow:0 0 0 0 rgba(255,92,138,.55);
+    animation:ping 2.6s ease-out infinite;
+  }
+  @keyframes ping{
+    0%{box-shadow:0 0 0 0 rgba(255,92,138,.5)}
+    70%{box-shadow:0 0 0 9px rgba(255,92,138,0)}
+    100%{box-shadow:0 0 0 0 rgba(255,92,138,0)}
+  }
+  .hero h1{
+    margin-top:22px;
+    font-size:clamp(2.5rem,5vw,4.15rem);
+    line-height:1.02;
+    letter-spacing:-.04em;
+    font-weight:600;
+    color:#F3E9D9;
+  }
+  .neon-text{
+    background:linear-gradient(96deg,#FF9AB8 0%,#FF5C8A 52%,#F0A868 100%);
+    -webkit-background-clip:text;background-clip:text;color:transparent;
+    filter:drop-shadow(0 0 26px rgba(255,92,138,.28));
+  }
+  .hero p.lede{
+    margin-top:24px;max-width:46ch;
+    font-size:17px;line-height:1.65;color:var(--muted);
+  }
+  .hero-actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:34px}
+  .hero-stats{
+    display:flex;flex-wrap:wrap;gap:38px;
+    margin-top:44px;padding-top:26px;border-top:1px solid var(--line);
+  }
+  .stat b{
+    display:block;font-family:var(--mono);font-size:15px;font-weight:600;
+    letter-spacing:-.01em;color:var(--sand);
+  }
+  .stat span{
+    display:block;margin-top:5px;font-size:10.5px;letter-spacing:.15em;
+    text-transform:uppercase;color:var(--muted);font-family:var(--mono);
+  }
+
+  /* hero art */
+  .hero-art{
+    position:relative;border-radius:22px;overflow:hidden;
+    border:1px solid rgba(234,220,198,.16);
+    background:#0A0812;
+    box-shadow:0 50px 90px -50px rgba(0,0,0,.95),0 0 0 1px rgba(255,255,255,.02) inset;
+  }
+  .hero-art svg{display:block;width:100%;height:auto}
+  .art-badge{
+    position:absolute;left:16px;bottom:16px;
+    display:inline-flex;align-items:center;gap:9px;
+    padding:9px 15px;border-radius:999px;
+    background:rgba(8,7,13,.58);
+    border:1px solid rgba(234,220,198,.18);
+    -webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);
+    font-family:var(--mono);font-size:10px;letter-spacing:.13em;
+    text-transform:uppercase;color:var(--sand);white-space:nowrap;
+  }
+  .art-badge::before{
+    content:"";width:6px;height:6px;border-radius:50%;background:var(--neon);
+    box-shadow:0 0 10px var(--neon);animation:blink 2.4s ease-in-out infinite;
+  }
+  @keyframes blink{0%,100%{opacity:1}50%{opacity:.25}}
+  .twinkle{animation:twinkle 4.5s ease-in-out infinite}
+  @keyframes twinkle{0%,100%{opacity:.2}50%{opacity:.95}}
+  .neon{animation:neonPulse 5.5s ease-in-out infinite}
+  @keyframes neonPulse{0%,100%{opacity:.6}50%{opacity:1}}
+
+  /* ---------- sections ---------- */
+  .section{padding:96px 0}
+  .section-head{
+    display:flex;align-items:flex-end;justify-content:space-between;
+    gap:48px;margin-bottom:52px;
+  }
+  .section-head h2{
+    margin-top:14px;
+    font-size:clamp(1.7rem,3vw,2.4rem);
+    line-height:1.1;letter-spacing:-.03em;font-weight:600;color:#F0E6D6;
+    max-width:20ch;
+  }
+  .section-note{
+    max-width:330px;font-size:14px;line-height:1.65;color:var(--muted);
+    padding-bottom:4px;
+  }
+
+  /* ---------- features ---------- */
+  .features-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:44px}
+  .feature{
+    position:relative;padding-top:30px;border-top:1px solid var(--line);
+  }
+  .feature::before{
+    content:"";position:absolute;top:-1px;left:0;width:40px;height:1px;background:var(--amber);
+  }
+  .feature-icon{width:30px;height:30px;color:var(--amber);display:block}
+  .feature h3{
+    margin:22px 0 10px;font-size:17px;font-weight:600;
+    letter-spacing:-.01em;color:#F0E6D6;
+  }
+  .feature p{font-size:14.5px;line-height:1.68;color:var(--muted)}
+
+  /* ---------- timetable ---------- */
+  .tt-card{
+    border:1px solid var(--line);border-radius:20px;
+    background:linear-gradient(180deg,rgba(234,220,198,.035),rgba(234,220,198,.008));
+    padding:10px 26px 6px;
+    overflow:hidden;
+  }
+  .tt{width:100%;border-collapse:collapse}
+  .tt th{
+    text-align:left;padding:16px 14px 14px;
+    font-family:var(--mono);font-size:10px;font-weight:500;
+    letter-spacing:.16em;text-transform:uppercase;color:var(--muted);
+    border-bottom:1px solid var(--line);white-space:nowrap;
+  }
+  .tt td{
+    padding:20px 14px;border-bottom:1px solid var(--line);
+    font-size:14.5px;vertical-align:middle;
+    transition:background .2s ease;
+  }
+  .tt tbody tr:last-child td{border-bottom:0}
+  .tt tbody tr:hover td{background:rgba(234,220,198,.035)}
+  .tt tbody tr:hover .tt-time{color:var(--amber)}
+  .tt th:last-child,.tt td:last-child{text-align:right;padding-right:0}
+  .tt-time{
+    font-family:var(--mono);font-size:19px;font-weight:600;
+    letter-spacing:-.02em;color:var(--sand);white-space:nowrap;
+    transition:color .2s ease;
+  }
+  .tt-mono{font-family:var(--mono);font-size:13px;color:var(--muted);white-space:nowrap}
+  .tt-price{font-family:var(--mono);font-size:14px;color:var(--sand);white-space:nowrap}
+  .tt-action{padding-left:14px}
+  .pill{
+    display:inline-block;padding:5px 11px;border-radius:999px;
+    border:1px solid var(--line-strong);
+    font-family:var(--mono);font-size:10px;letter-spacing:.13em;
+    text-transform:uppercase;color:var(--sand-dim);white-space:nowrap;
+  }
+  .tt-action .btn.is-selected{
+    border-color:rgba(255,92,138,.6);color:var(--neon);
+    background:rgba(255,92,138,.10);
+  }
+
+  /* ---------- pricing ---------- */
+  .tiers{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;align-items:start}
+  .tier{
+    position:relative;border:1px solid var(--line);border-radius:20px;
+    padding:32px 28px 30px;
+    background:linear-gradient(180deg,rgba(234,220,198,.035),rgba(234,220,198,0) 45%);
+    transition:border-color .25s ease,transform .25s ease,box-shadow .25s ease;
+  }
+  .tier:hover{border-color:var(--line-strong);transform:translateY(-3px)}
+  .tier.featured{
+    border-color:rgba(255,92,138,.42);
+    background:linear-gradient(180deg,rgba(255,92,138,.11),rgba(255,92,138,.02) 46%,rgba(234,220,198,0));
+    box-shadow:0 40px 70px -46px rgba(255,92,138,.85);
+  }
+  .tier.featured:hover{border-color:rgba(255,92,138,.62)}
+  .tier-badge{
+    position:absolute;top:-11px;left:28px;
+    padding:5px 11px;border-radius:999px;
+    background:linear-gradient(96deg,#FF8FB1,#FF5C8A);
+    color:#180710;font-family:var(--mono);font-size:9.5px;font-weight:700;
+    letter-spacing:.14em;text-transform:uppercase;
+  }
+  .tier-name{
+    font-family:var(--mono);font-size:10.5px;letter-spacing:.2em;
+    text-transform:uppercase;color:var(--amber);
+  }
+  .tier.featured .tier-name{color:var(--neon)}
+  .tier-price{display:flex;align-items:baseline;gap:9px;margin:16px 0 12px}
+  .tier-price .amount{font-size:2.6rem;font-weight:600;letter-spacing:-.04em;line-height:1;color:#F3E9D9}
+  .tier-price .per{font-family:var(--mono);font-size:11.5px;letter-spacing:.06em;color:var(--muted)}
+  .tier-desc{font-size:14px;line-height:1.62;color:var(--muted);min-height:66px}
+  .tier-list{
+    list-style:none;margin:22px 0 26px;padding:22px 0 0;
+    border-top:1px solid var(--line);
+    display:grid;gap:11px;
+  }
+  .tier-list li{
+    display:flex;align-items:flex-start;gap:10px;
+    font-size:14px;line-height:1.5;color:var(--sand-dim);
+  }
+  .tick{width:14px;height:14px;flex:none;margin-top:4px;color:var(--amber)}
+  .tier.featured .tick{color:var(--neon)}
+
+  /* ---------- testimonial ---------- */
+  .story{padding:104px 0 112px}
+  .quote{max-width:820px;margin:0 auto;text-align:center;position:relative}
+  .quote-mark{
+    display:block;font-family:var(--serif);font-size:76px;line-height:.6;
+    color:var(--amber);opacity:.35;margin-bottom:18px;
+  }
+  .quote blockquote{
+    font-family:var(--serif);font-style:italic;
+    font-size:clamp(1.3rem,2.6vw,1.95rem);
+    line-height:1.45;letter-spacing:-.01em;color:#F0E6D6;
+  }
+  .quote figcaption{
+    display:flex;align-items:center;justify-content:center;gap:14px;
+    margin-top:32px;
+  }
+  .avatar{
+    width:44px;height:44px;border-radius:50%;flex:none;
+    display:grid;place-items:center;
+    background:linear-gradient(135deg,#F0A868,#FF5C8A);
+    color:#150810;font-size:13px;font-weight:700;letter-spacing:.02em;
+    box-shadow:0 0 0 1px rgba(234,220,198,.2),0 12px 24px -14px rgba(255,92,138,.9);
+  }
+  .quote-meta{text-align:left}
+  .quote-meta strong{display:block;font-size:14px;font-weight:600;color:var(--sand)}
+  .quote-meta span{display:block;font-family:var(--mono);font-size:11px;letter-spacing:.06em;color:var(--muted);margin-top:3px}
+
+  /* ---------- footer ---------- */
+  .foot{border-top:1px solid var(--line);background:rgba(6,5,10,.55);padding:64px 0 30px}
+  .foot-top{
+    display:grid;grid-template-columns:1.15fr 1.4fr;gap:64px;
+    padding-bottom:52px;border-bottom:1px solid var(--line);
+  }
+  .foot-tag{margin-top:18px;max-width:34ch;font-size:14px;line-height:1.68;color:var(--muted)}
+  .signup{display:flex;gap:10px;margin-top:24px;max-width:400px}
+  .signup input{
+    flex:1;min-width:0;padding:13px 16px;border-radius:999px;
+    background:rgba(234,220,198,.05);border:1px solid var(--line);
+    color:var(--sand);font-family:var(--sans);font-size:13.5px;
+    transition:border-color .2s ease,background .2s ease;
+  }
+  .signup input::placeholder{color:#7C7365}
+  .signup input:focus{outline:none;border-color:rgba(240,168,104,.6);background:rgba(234,220,198,.08)}
+  .signup-note{font-size:12.5px;margin-top:10px;min-height:18px;font-family:var(--mono);letter-spacing:.03em}
+  .signup-note.ok{color:var(--cyan)}
+  .signup-note.err{color:var(--neon)}
+  .foot-cols{display:grid;grid-template-columns:repeat(3,1fr);gap:32px}
+  .foot-cols h4{
+    font-family:var(--mono);font-size:10px;font-weight:500;
+    letter-spacing:.18em;text-transform:uppercase;color:var(--amber);
+    margin-bottom:16px;
+  }
+  .foot-cols a{
+    display:block;font-size:14px;color:var(--muted);text-decoration:none;
+    padding:5px 0;transition:color .2s ease;
+  }
+  .foot-cols a:hover{color:var(--sand)}
+  .foot-bottom{
+    display:flex;justify-content:space-between;align-items:center;gap:20px;
+    padding-top:26px;flex-wrap:wrap;
+  }
+  .foot-bottom p{font-size:12.5px;color:#6F675C}
+  .foot-mono{font-family:var(--mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:#6F675C}
+
+  /* ---------- toast ---------- */
+  .toast{
+    position:fixed;left:50%;bottom:28px;z-index:120;
+    transform:translate(-50%,20px);
+    opacity:0;pointer-events:none;
+    max-width:calc(100vw - 40px);
+    padding:13px 22px;border-radius:999px;
+    background:rgba(16,13,24,.92);
+    border:1px solid rgba(255,92,138,.42);
+    -webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);
+    box-shadow:0 24px 50px -24px rgba(0,0,0,.9);
+    font-size:13px;color:var(--sand);text-align:center;
+    transition:opacity .3s ease,transform .3s cubic-bezier(.2,.7,.3,1);
+  }
+  .toast.show{opacity:1;transform:translate(-50%,0)}
+
+  /* ---------- reveal ---------- */
+  .js .reveal{opacity:0;transform:translateY(18px);transition:opacity .75s ease,transform .75s cubic-bezier(.2,.7,.3,1);transition-delay:var(--d,0s)}
+  .js .reveal.in{opacity:1;transform:none}
+
+  /* ---------- responsive ---------- */
+  @media (max-width:1080px){
+    .hero-grid{gap:40px}
+    .features-grid{gap:30px}
+    .section-head{gap:32px}
+  }
+  @media (max-width:980px){
+    .hero{padding:44px 0 76px}
+    .hero-grid{grid-template-columns:1fr;gap:44px}
+    .hero-art{max-width:640px}
+    .section{padding:76px 0}
+    .section-head{flex-direction:column;align-items:flex-start;gap:20px;margin-bottom:40px}
+    .section-note{max-width:52ch}
+    .foot-top{grid-template-columns:1fr;gap:44px}
+  }
+  @media (max-width:880px){
+    .wrap,.hero-grid,.nav-inner{padding-left:26px;padding-right:26px}
+    .nav-links{display:none}
+    .menu-btn{display:flex}
+    .mobile-menu{display:flex}
+    .nav-actions{margin-left:auto}
+    .features-grid{grid-template-columns:1fr;gap:0}
+    .feature{padding:28px 0 30px}
+    .feature:first-child{padding-top:30px}
+    .tiers{grid-template-columns:1fr;gap:18px}
+    .tier-desc{min-height:0}
+    .story{padding:76px 0 84px}
+  }
+  @media (max-width:820px){
+    .tt-card{padding:6px 16px;border-radius:16px}
+    .tt thead{display:none}
+    .tt,.tt tbody,.tt tr,.tt td{display:block;width:100%}
+    .tt tbody tr{
+      display:grid;grid-template-columns:1fr 1fr;gap:14px 18px;
+      padding:18px 4px;border-bottom:1px solid var(--line);
+    }
+    .tt tbody tr:last-child{border-bottom:0}
+    .tt td{padding:0;border:0}
+    .tt td::before{
+      content:attr(data-label);display:block;margin-bottom:5px;
+      font-family:var(--mono);font-size:9.5px;letter-spacing:.16em;
+      text-transform:uppercase;color:var(--muted);
+    }
+    .tt-time{grid-column:1 / -1;font-size:24px}
+    .tt-time::before{display:none}
+    .tt td.tt-action{grid-column:1 / -1;text-align:left;padding-top:4px}
+    .tt td.tt-action::before{display:none}
+    .tt-action .btn{width:100%}
+    .tt tbody tr:hover td{background:transparent}
+    .quote figcaption{flex-direction:column;text-align:center}
+    .quote-meta{text-align:center}
+  }
+  @media (max-width:560px){
+    .wrap,.hero-grid,.nav-inner{padding-left:20px;padding-right:20px}
+    .mobile-menu.open{padding-left:20px;padding-right:20px}
+    .nav-actions .btn{display:none}
+    .hero-stats{gap:26px}
+    .foot-cols{grid-template-columns:1fr 1fr;gap:26px}
+    .signup{flex-direction:column}
+    .signup .btn{width:100%}
+    .art-badge{font-size:9px;left:12px;bottom:12px;padding:8px 12px}
+  }
+
+  @media (prefers-reduced-motion:reduce){
+    html{scroll-behavior:auto}
+    *,*::before,*::after{
+      animation-duration:.001ms !important;
+      animation-iteration-count:1 !important;
+      transition-duration:.001ms !important;
+    }
+    .js .reveal{opacity:1;transform:none}
+  }
+</style>
+</head>
+<body id="top">
+<a class="skip" href="#main">Skip to content</a>
+
+<!-- ================= NAV ================= -->
+<header class="nav" id="nav">
+  <div class="nav-inner">
+    <a class="brand" href="#top" aria-label="Dune Line, home">
+      <svg class="brand-mark" viewBox="0 0 28 28" aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round">
+        <path d="M2 19.5c4.8-8 8.8-8 12-4 3.2 4 7 4 12-2" stroke-width="1.7"/>
+        <path d="M2 25c5.6-6 9.6-6 12.6-3 3 3 6.4 2.2 11.4-1" stroke-width="1.7" opacity=".45"/>
+        <circle cx="20.5" cy="7.5" r="2.1" fill="#FF5C8A" stroke="none"/>
+      </svg>
+      <span class="brand-name">Dune Line</span>
+    </a>
+
+    <nav class="nav-links" aria-label="Primary">
+      <a href="#onboard">On board</a>
+      <a href="#timetable">Timetable</a>
+      <a href="#fares">Fares</a>
+      <a href="#story">Story</a>
+    </nav>
+
+    <div class="nav-actions">
+      <a class="btn btn-primary btn-sm" href="#fares">Book a berth</a>
+      <button class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="mobileMenu" aria-label="Open menu">
+        <span></span><span></span>
+      </button>
+    </div>
+  </div>
+
+  <div class="mobile-menu" id="mobileMenu">
+    <a href="#onboard">On board</a>
+    <a href="#timetable">Timetable</a>
+    <a href="#fares">Fares</a>
+    <a href="#story">Story</a>
+    <a class="btn btn-primary" href="#fares">Book a berth</a>
+  </div>
+</header>
+
+<main id="main">
+
+  <!-- ================= HERO ================= -->
+  <section class="hero">
+    <div class="hero-grid">
+      <div class="hero-copy">
+        <p class="eyebrow"><span class="pulse" aria-hidden="true"></span>Nightly · Dusk to dawn</p>
+        <h1>Cross the desert.<br>Wake in <span class="neon-text">neon</span>.</h1>
+        <p class="lede">
+          Dune Line is the overnight sleeper that runs from the last red dune to the glass towers
+          of Meridian City. Board at sunset, sleep through the dunes, step onto a lit platform
+          at first light.
+        </p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#fares">Reserve a cabin</a>
+          <a class="btn btn-ghost" href="#timetable">See the timetable</a>
+        </div>
+        <div class="hero-stats">
+          <div class="stat"><b>9h 40m</b><span>Dusk to dawn</span></div>
+          <div class="stat"><b>1,140 km</b><span>Dune's End → Meridian</span></div>
+          <div class="stat"><b>4</b><span>Nightly departures</span></div>
+        </div>
+      </div>
+
+      <div class="hero-art">
+        <svg viewBox="0 0 720 560" role="img" aria-labelledby="artTitle">
+          <title id="artTitle">A night train crossing desert dunes toward the neon skyline of Meridian City</title>
+          <defs>
+            <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#08070F"/>
+              <stop offset=".40" stop-color="#191129"/>
+              <stop offset=".70" stop-color="#3A1E3B"/>
+              <stop offset="1" stop-color="#7C4147"/>
+            </linearGradient>
+            <radialGradient id="glowAmber" cx=".5" cy=".5" r=".5">
+              <stop offset="0" stop-color="#F2A65A" stop-opacity=".5"/>
+              <stop offset="1" stop-color="#F2A65A" stop-opacity="0"/>
+            </radialGradient>
+            <radialGradient id="glowNeon" cx=".5" cy=".5" r=".5">
+              <stop offset="0" stop-color="#FF5C8A" stop-opacity=".55"/>
+              <stop offset="1" stop-color="#FF5C8A" stop-opacity="0"/>
+            </radialGradient>
+            <radialGradient id="moonGlow" cx=".5" cy=".5" r=".5">
+              <stop offset="0" stop-color="#FBEBD5" stop-opacity=".30"/>
+              <stop offset="1" stop-color="#FBEBD5" stop-opacity="0"/>
+            </radialGradient>
+            <linearGradient id="beam" x1="0" y1="0" x2="1" y2="0">
+              <stop offset="0" stop-color="#FFE9C4" stop-opacity=".45"/>
+              <stop offset="1" stop-color="#FFE9C4" stop-opacity="0"/>
+            </linearGradient>
+            <linearGradient id="beamV" x1="0" y1="1" x2="0" y2="0">
+              <stop offset="0" stop-color="#FF5C8A" stop-opacity=".5"/>
+              <stop offset="1" stop-color="#FF5C8A" stop-opacity="0"/>
+            </linearGradient>
+            <linearGradient id="beamC" x1="0" y1="1" x2="0" y2="0">
+              <stop offset="0" stop-color="#6FE3EA" stop-opacity=".45"/>
+              <stop offset="1" stop-color="#6FE3EA" stop-opacity="0"/>
+            </linearGradient>
+            <filter id="soft" x="-60%" y="-60%" width="220%" height="220%">
+              <feGaussianBlur stdDeviation="7"/>
+            </filter>
+          </defs>
+
+          <!-- sky -->
+          <rect width="720" height="560" fill="url(#sky)"/>
+
+          <!-- stars -->
+          <g fill="#F6E9D6">
+            <circle cx="60" cy="58" r="1.3" opacity=".75"/>
+            <circle cx="118" cy="96" r="1" opacity=".45"/>
+            <circle cx="176" cy="44" r="1.6" opacity=".85" class="twinkle"/>
+            <circle cx="232" cy="120" r="1" opacity=".4"/>
+            <circle cx="290" cy="70" r="1.2" opacity=".65"/>
+            <circle cx="344" cy="30" r="1" opacity=".5"/>
+            <circle cx="398" cy="88" r="1.5" opacity=".8" class="twinkle" style="animation-delay:1.4s"/>
+            <circle cx="452" cy="52" r="1" opacity=".45"/>
+            <circle cx="506" cy="118" r="1.2" opacity=".6"/>
+            <circle cx="560" cy="40" r="1.5" opacity=".75"/>
+            <circle cx="612" cy="96" r="1" opacity=".45"/>
+            <circle cx="664" cy="58" r="1.3" opacity=".7" class="twinkle" style="animation-delay:2.6s"/>
+            <circle cx="700" cy="130" r="1" opacity=".4"/>
+            <circle cx="30" cy="140" r="1" opacity=".35"/>
+            <circle cx="150" cy="170" r="1" opacity=".3"/>
+            <circle cx="250" cy="182" r="1.2" opacity=".45"/>
+            <circle cx="330" cy="150" r="1" opacity=".35"/>
+            <circle cx="420" cy="190" r="1" opacity=".3"/>
+            <circle cx="490" cy="150" r="1.3" opacity=".5"/>
+            <circle cx="600" cy="182" r="1" opacity=".35"/>
+            <circle cx="680" cy="192" r="1.1" opacity=".45"/>
+            <circle cx="90" cy="222" r="1" opacity=".25"/>
+            <circle cx="380" cy="240" r="1" opacity=".2"/>
+            <circle cx="640" cy="250" r="1" opacity=".25"/>
+          </g>
+
+          <!-- moon -->
+          <circle cx="588" cy="96" r="88" fill="url(#moonGlow)"/>
+          <circle cx="588" cy="96" r="25" fill="#F7E8D2" opacity=".92"/>
+
+          <!-- horizon glow -->
+          <ellipse cx="300" cy="372" rx="400" ry="130" fill="url(#glowAmber)"/>
+          <ellipse cx="640" cy="360" rx="170" ry="120" fill="url(#glowNeon)"/>
+
+          <!-- city light beams -->
+          <g>
+            <rect x="612" y="150" width="2" height="120" fill="url(#beamV)" opacity=".7"/>
+            <rect x="670" y="170" width="2" height="110" fill="url(#beamC)" opacity=".6"/>
+            <rect x="556" y="185" width="1.5" height="110" fill="url(#beamV)" opacity=".45"/>
+          </g>
+
+          <!-- city -->
+          <g fill="#120C1E">
+            <rect x="520" y="320" width="18" height="56"/>
+            <rect x="544" y="294" width="24" height="82"/>
+            <rect x="574" y="332" width="16" height="44"/>
+            <rect x="596" y="268" width="30" height="108"/>
+            <rect x="632" y="302" width="20" height="74"/>
+            <rect x="658" y="278" width="26" height="98"/>
+            <rect x="690" y="318" width="20" height="58"/>
+          </g>
+          <g class="neon" stroke-linecap="round">
+            <path d="M596 268h30" stroke="#FF5C8A" stroke-width="2.4"/>
+            <path d="M658 278h26" stroke="#6FE3EA" stroke-width="2.4"/>
+            <path d="M544 294h24" stroke="#FF5C8A" stroke-width="1.8" opacity=".85"/>
+            <path d="M632 302h20" stroke="#6FE3EA" stroke-width="1.8" opacity=".8"/>
+            <path d="M520 320h18" stroke="#F2A65A" stroke-width="1.6" opacity=".8"/>
+            <path d="M690 318h20" stroke="#FF5C8A" stroke-width="1.6" opacity=".7"/>
+          </g>
+          <g fill="#FFD9A0" opacity=".75">
+            <rect x="602" y="286" width="3" height="4"/>
+            <rect x="610" y="286" width="3" height="4"/>
+            <rect x="618" y="286" width="3" height="4"/>
+            <rect x="602" y="298" width="3" height="4"/>
+            <rect x="618" y="298" width="3" height="4"/>
+            <rect x="602" y="310" width="3" height="4"/>
+            <rect x="610" y="310" width="3" height="4"/>
+            <rect x="618" y="310" width="3" height="4"/>
+            <rect x="664" y="296" width="3" height="4"/>
+            <rect x="672" y="296" width="3" height="4"/>
+            <rect x="664" y="308" width="3" height="4"/>
+            <rect x="672" y="308" width="3" height="4"/>
+            <rect x="550" y="312" width="3" height="4"/>
+            <rect x="558" y="312" width="3" height="4"/>
+            <rect x="550" y="324" width="3" height="4"/>
+            <rect x="638" y="320" width="3" height="4"/>
+          </g>
+          <g fill="#6FE3EA" opacity=".7">
+            <rect x="610" y="298" width="3" height="4"/>
+            <rect x="672" y="320" width="3" height="4"/>
+            <rect x="558" y="324" width="3" height="4"/>
+          </g>
+
+          <!-- far dune -->
+          <path d="M0 378 C 90 350 180 372 260 360 C 350 346 430 374 510 360 C 590 346 660 368 720 352 L720 560 L0 560 Z" fill="#241733"/>
+          <path d="M0 378 C 90 350 180 372 260 360 C 350 346 430 374 510 360 C 590 346 660 368 720 352" fill="none" stroke="#F0A868" stroke-width="1" opacity=".22"/>
+
+          <!-- mid dune -->
+          <path d="M0 418 C 110 384 210 428 330 408 C 450 388 550 428 720 400 L720 560 L0 560 Z" fill="#190F25"/>
+          <path d="M0 418 C 110 384 210 428 330 408 C 450 388 550 428 720 400" fill="none" stroke="#5A3E62" stroke-width="1" opacity=".5"/>
+
+          <!-- track -->
+          <path d="M20 432 C 200 410 420 416 700 434" fill="none" stroke="#EADCC6" stroke-opacity=".14" stroke-width="1.4" stroke-dasharray="6 10"/>
+
+          <!-- train -->
+          <g>
+            <ellipse cx="298" cy="414" rx="152" ry="9" fill="#000" opacity=".55" filter="url(#soft)"/>
+            <ellipse cx="298" cy="416" rx="130" ry="7" fill="#F7C583" opacity=".10" filter="url(#soft)"/>
+            <path d="M446 396 L604 372 L604 426 L446 404 Z" fill="url(#beam)" opacity=".45"/>
+            <rect x="166" y="382" width="206" height="16" rx="4" fill="#F7C583" opacity=".22" filter="url(#soft)"/>
+            <path d="M148 408 L148 390 Q148 376 164 376 L380 376 Q420 376 436 396 L452 408 Z"
+                  fill="#100A1A" stroke="#3B2A4A" stroke-width="1.2"/>
+            <path d="M150 388 Q150 377 165 377 L379 377 Q416 377 433 394" fill="none"
+                  stroke="#6A5078" stroke-width="1.1" opacity=".75"/>
+            <g fill="#F7C583">
+              <rect x="170" y="384" width="17" height="12" rx="2"/>
+              <rect x="196" y="384" width="17" height="12" rx="2"/>
+              <rect x="222" y="384" width="17" height="12" rx="2"/>
+              <rect x="248" y="384" width="17" height="12" rx="2"/>
+              <rect x="274" y="384" width="17" height="12" rx="2"/>
+              <rect x="300" y="384" width="17" height="12" rx="2"/>
+              <rect x="326" y="384" width="17" height="12" rx="2"/>
+              <rect x="352" y="384" width="17" height="12" rx="2"/>
+            </g>
+            <circle cx="444" cy="400" r="9" fill="#FFF6E2" opacity=".35" filter="url(#soft)"/>
+            <circle cx="444" cy="400" r="3.2" fill="#FFF6E2"/>
+            <circle cx="151" cy="400" r="2.4" fill="#FF5C8A"/>
+          </g>
+
+          <!-- front dune -->
+          <path d="M0 496 C 140 456 300 516 460 488 C 580 466 660 500 720 484 L720 560 L0 560 Z" fill="#0B0812"/>
+          <path d="M0 496 C 140 456 300 516 460 488 C 580 466 660 500 720 484" fill="none" stroke="#3A2A4A" stroke-width="1.2" opacity=".7"/>
+        </svg>
+        <span class="art-badge">19:40 Dune's End → 05:20 Meridian</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= FEATURES ================= -->
+  <section class="section" id="onboard">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <div>
+          <p class="eyebrow">01 — On board</p>
+          <h2>Nine hours of quiet, then a city of light.</h2>
+        </div>
+        <p class="section-note">
+          Every carriage is staffed, every window faces the dunes. Nothing is rushed
+          between sunset and sunrise.
+        </p>
+      </div>
+
+      <div class="features-grid">
+        <article class="feature reveal" style="--d:.05s">
+          <svg class="feature-icon" viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M4 21V7"/>
+            <path d="M4 15h20v6"/>
+            <path d="M24 21v-4a2 2 0 0 0-2-2h-7v6"/>
+            <circle cx="8.5" cy="12" r="2"/>
+          </svg>
+          <h3>Private sleeper cabins</h3>
+          <p>A berth that folds out of the wall, blackout curtains, and a door that actually closes. Wake rested, not rattled.</p>
+        </article>
+
+        <article class="feature reveal" style="--d:.13s">
+          <svg class="feature-icon" viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M8 4h12l-1.4 7.6a4.6 4.6 0 0 1-9.2 0L8 4Z"/>
+            <path d="M14 16.2V23"/>
+            <path d="M9.5 23h9"/>
+            <path d="M11 8h6"/>
+          </svg>
+          <h3>Dune-side dining</h3>
+          <p>The observation car serves slow-cooked lamb, date wine, and coffee poured at three in the morning for the insomniacs.</p>
+        </article>
+
+        <article class="feature reveal" style="--d:.21s">
+          <svg class="feature-icon" viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M3 22h22"/>
+            <path d="M6.5 22v-8h4v8"/>
+            <path d="M14 22V6h4.5v16"/>
+            <path d="M21.5 22v-5h3v5"/>
+            <circle cx="22.5" cy="4.5" r="1.6"/>
+          </svg>
+          <h3>Arrive lit</h3>
+          <p>Step off at Meridian Central and the city does the rest — neon, noodles, and a taxi rank at the door.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= TIMETABLE ================= -->
+  <section class="section" id="timetable">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <div>
+          <p class="eyebrow">02 — Departures</p>
+          <h2>Tonight on the line</h2>
+        </div>
+        <p class="section-note">
+          All times local. Platforms are posted twenty minutes before departure —
+          the desert waits for no one.
+        </p>
+      </div>
+
+      <div class="tt-card reveal" style="--d:.05s">
+        <table class="tt">
+          <caption class="sr-only">Departures tonight</caption>
+          <thead>
+            <tr>
+              <th scope="col">Departs</th>
+              <th scope="col">From</th>
+              <th scope="col">To</th>
+              <th scope="col">Journey</th>
+              <th scope="col">Service</th>
+              <th scope="col">Fares from</th>
+              <th scope="col"><span class="sr-only">Select</span></th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr data-time="19:40" data-from="Dune's End" data-to="Meridian Central">
+              <td class="tt-time" data-label="Departs">19:40</td>
+              <td data-label="From">Dune's End</td>
+              <td data-label="To">Meridian Central</td>
+              <td class="tt-mono" data-label="Journey">9h 40m</td>
+              <td data-label="Service"><span class="pill">Sleeper</span></td>
+              <td class="tt-price" data-label="Fares from">$189</td>
+              <td class="tt-action"><button class="btn btn-ghost btn-xs" data-select type="button">Select</button></td>
+            </tr>
+            <tr data-time="21:15" data-from="Dune's End" data-to="Meridian Central">
+              <td class="tt-time" data-label="Departs">21:15</td>
+              <td data-label="From">Dune's End</td>
+              <td data-label="To">Meridian Central</td>
+              <td class="tt-mono" data-label="Journey">8h 55m</td>
+              <td data-label="Service"><span class="pill">Express</span></td>
+              <td class="tt-price" data-label="Fares from">$229</td>
+              <td class="tt-action"><button class="btn btn-ghost btn-xs" data-select type="button">Select</button></td>
+            </tr>
+            <tr data-time="23:05" data-from="Red Mesa" data-to="Meridian Central">
+              <td class="tt-time" data-label="Departs">23:05</td>
+              <td data-label="From">Red Mesa</td>
+              <td data-label="To">Meridian Central</td>
+              <td class="tt-mono" data-label="Journey">7h 30m</td>
+              <td data-label="Service"><span class="pill">Sleeper</span></td>
+              <td class="tt-price" data-label="Fares from">$249</td>
+              <td class="tt-action"><button class="btn btn-ghost btn-xs" data-select type="button">Select</button></td>
+            </tr>
+            <tr data-time="01:20" data-from="Red Mesa" data-to="Neon Harbour">
+              <td class="tt-time" data-label="Departs">01:20</td>
+              <td data-label="From">Red Mesa</td>
+              <td data-label="To">Neon Harbour</td>
+              <td class="tt-mono" data-label="Journey">5h 10m</td>
+              <td data-label="Service"><span class="pill">Night Owl</span></td>
+              <td class="tt-price" data-label="Fares from">$159</td>
+              <td class="tt-action"><button class="btn btn-ghost btn-xs" data-select type="button">Select</button></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= PRICING ================= -->
+  <section class="section" id="fares">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <div>
+          <p class="eyebrow">03 — Fares</p>
+          <h2>Choose how you travel</h2>
+        </div>
+        <p class="section-note">
+          One night, one direction. Every fare includes dinner and breakfast.
+          Prices per passenger.
+        </p>
+      </div>
+
+      <div class="tiers">
+        <article class="tier reveal" style="--d:.05s">
+          <p class="tier-name">Seat</p>
+          <p class="tier-price"><span class="amount">$189</span><span class="per">/ night</span></p>
+          <p class="tier-desc">A reclining seat in the quiet car. Blanket, pillow, and a window worth the price.</p>
+          <ul class="tier-list">
+            <li><svg class="tick" viewBox="0 0 12 12" aria-hidden="true"><path d="M2 6.5 4.8 9 10 3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Reclining seat, 42° pitch</li>
+            <li><svg class="tick" viewBox="0 0 12 12" aria-hidden="true"><path d="M2 6.5 4.8 9 10 3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Shared washroom</li>
+            <li><svg class="tick" viewBox="0 0 12 12" aria-hidden="true"><path d="M2 6.5 4.8 9 10 3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Breakfast coffee</li>
+          </ul>
+          <a class="btn btn-ghost btn-block" href="#timetable">Choose seat</a>
+        </article>
+
+        <article class="tier featured reveal" style="--d:.13s">
+          <span class="tier-badge">Most chosen</span>
+          <p class="tier-name">Cabin</p>
+          <p class="tier-price"><span class="amount">$329</span><span class="per">/ night</span></p>
+          <p class="tier-desc">A private compartment for one or two, with a proper bed and a door that latches.</p>
+          <ul class="tier-list">
+            <li><svg class="tick" viewBox="0 0 12 12" aria-hidden="true"><path d="M2 6.5 4.8 9 10 3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Private cabin for two</li>
+            <li><svg class="tick" viewBox="0 0 12 12" aria-hidden="true"><path d="M2 6.5 4.8 9 10 3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Fold-out double bed</li>
+            <li><svg class="tick" viewBox="0 0 12 12" aria-hidden="true"><path d="M2 6.5 4.8 9 10 3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Washbasin &amp; mirror</li>
+            <li><svg class="tick" viewBox="0 0 12 12" aria-hidden="true"><path d="M2 6.5 4.8 9 10 3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Dune-side dining included</li>
+            <li><svg class="tick" viewBox="0 0 12 12" aria-hidden="true"><path d="M2 6.5 4.8 9 10 3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Priority boarding</li>
+          </ul>
+          <a class="btn btn-primary btn-block" href="#timetable">Reserve a cabin</a>
+        </article>
+
+        <article class="tier reveal" style="--d:.21s">
+          <p class="tier-name">Suite</p>
+          <p class="tier-price"><span class="amount">$589</span><span class="per">/ night</span></p>
+          <p class="tier-desc">The whole end of the carriage. Bath, attendant, and the best window on the line.</p>
+          <ul class="tier-list">
+            <li><svg class="tick" viewBox="0 0 12 12" aria-hidden="true"><path d="M2 6.5 4.8 9 10 3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Two-room suite</li>
+            <li><svg class="tick" viewBox="0 0 12 12" aria-hidden="true"><path d="M2 6.5 4.8 9 10 3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Private bath</li>
+            <li><svg class="tick" viewBox="0 0 12 12" aria-hidden="true"><path d="M2 6.5 4.8 9 10 3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Attendant service</li>
+            <li><svg class="tick" viewBox="0 0 12 12" aria-hidden="true"><path d="M2 6.5 4.8 9 10 3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Observation car access</li>
+            <li><svg class="tick" viewBox="0 0 12 12" aria-hidden="true"><path d="M2 6.5 4.8 9 10 3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Transfer at Meridian</li>
+          </ul>
+          <a class="btn btn-ghost btn-block" href="#timetable">Book the suite</a>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= TESTIMONIAL ================= -->
+  <section class="section story" id="story">
+    <div class="wrap">
+      <figure class="quote reveal">
+        <span class="quote-mark" aria-hidden="true">&ldquo;</span>
+        <blockquote>
+          I slept through the whole desert and woke up to a city made of light.
+          I have never arrived anywhere so calmly.
+        </blockquote>
+        <figcaption>
+          <span class="avatar" aria-hidden="true">AO</span>
+          <span class="quote-meta">
+            <strong>Adaeze Okonkwo</strong>
+            <span>Cabin 12 · 21:15 Dune's End → Meridian Central</span>
+          </span>
+        </figcaption>
+      </figure>
+    </div>
+  </section>
+
+</main>
+
+<!-- ================= FOOTER ================= -->
+<footer class="foot">
+  <div class="wrap">
+    <div class="foot-top">
+      <div class="foot-brand">
+        <a class="brand" href="#top" aria-label="Dune Line, home">
+          <svg class="brand-mark" viewBox="0 0 28 28" aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round">
+            <path d="M2 19.5c4.8-8 8.8-8 12-4 3.2 4 7 4 12-2" stroke-width="1.7"/>
+            <path d="M2 25c5.6-6 9.6-6 12.6-3 3 3 6.4 2.2 11.4-1" stroke-width="1.7" opacity=".45"/>
+            <circle cx="20.5" cy="7.5" r="2.1" fill="#FF5C8A" stroke="none"/>
+          </svg>
+          <span class="brand-name">Dune Line</span>
+        </a>
+        <p class="foot-tag">
+          Overnight sleepers between the last red dune and the first neon tower.
+          Four departures, every night, all year.
+        </p>
+
+        <form class="signup" id="signup" novalidate>
+          <label class="sr-only" for="email">Email address</label>
+          <input id="email" name="email" type="email" placeholder="Email for departure alerts" autocomplete="email" required>
+          <button class="btn btn-primary btn-sm" type="submit">Notify</button>
+        </form>
+        <p class="signup-note" id="signupNote" role="status" aria-live="polite"></p>
+      </div>
+
+      <nav class="foot-cols" aria-label="Footer">
+        <div>
+          <h4>Journey</h4>
+          <a href="#timetable">Timetable</a>
+          <a href="#onboard">On board</a>
+          <a href="#fares">Fares</a>
+          <a href="#top">Route map</a>
+        </div>
+        <div>
+          <h4>Company</h4>
+          <a href="#story">About</a>
+          <a href="#top">Careers</a>
+          <a href="#top">Press</a>
+          <a href="#top">Contact</a>
+        </div>
+        <div>
+          <h4>Small print</h4>
+          <a href="#top">Terms</a>
+          <a href="#top">Privacy</a>
+          <a href="#top">Accessibility</a>
+          <a href="#top">Refunds</a>
+        </div>
+      </nav>
+    </div>
+
+    <div class="foot-bottom">
+      <p>© 2025 Dune Line Railways — a fictional service, drawn entirely in code.</p>
+      <p class="foot-mono">Dusk 19:40 · Dawn 05:20</p>
+    </div>
+  </div>
+</footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+  /* nav shadow on scroll */
+  (function(){
+    var nav = document.getElementById('nav');
+    function onScroll(){ nav.classList.toggle('is-stuck', window.scrollY > 8); }
+    onScroll();
+    window.addEventListener('scroll', onScroll, {passive:true});
+  })();
+
+  /* mobile menu */
+  (function(){
+    var btn = document.getElementById('menuBtn');
+    var menu = document.getElementById('mobileMenu');
+    btn.addEventListener('click', function(){
+      var open = btn.getAttribute('aria-expanded') === 'true';
+      btn.setAttribute('aria-expanded', String(!open));
+      btn.setAttribute('aria-label', open ? 'Open menu' : 'Close menu');
+      menu.classList.toggle('open', !open);
+    });
+    menu.querySelectorAll('a').forEach(function(a){
+      a.addEventListener('click', function(){
+        btn.setAttribute('aria-expanded','false');
+        btn.setAttribute('aria-label','Open menu');
+        menu.classList.remove('open');
+      });
+    });
+  })();
+
+  /* toast */
+  var toastEl = document.getElementById('toast');
+  var toastTimer;
+  function showToast(msg){
+    toastEl.textContent = msg;
+    toastEl.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ toastEl.classList.remove('show'); }, 3400);
+  }
+
+  /* departure selection */
+  (function(){
+    var btns = Array.prototype.slice.call(document.querySelectorAll('[data-select]'));
+    btns.forEach(function(btn){
+      btn.addEventListener('click', function(){
+        btns.forEach(function(b){ b.textContent = 'Select'; b.classList.remove('is-selected'); });
+        btn.textContent = 'Held ✓';
+        btn.classList.add('is-selected');
+        var tr = btn.closest('tr');
+        if (tr) {
+          showToast(tr.dataset.time + ' · ' + tr.dataset.from + ' → ' + tr.dataset.to + ' — held for 10 minutes');
+        }
+      });
+    });
+  })();
+
+  /* newsletter */
+  (function(){
+    var form = document.getElementById('signup');
+    var input = document.getElementById('email');
+    var note = document.getElementById('signupNote');
+    form.addEventListener('submit', function(e){
+      e.preventDefault();
+      var val = input.value.trim();
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(val)) {
+        note.textContent = 'That address doesn’t look right — try again?';
+        note.className = 'signup-note err';
+        input.focus();
+        return;
+      }
+      note.textContent = 'You’re on the list — we’ll write before the 19:40.';
+      note.className = 'signup-note ok';
+      form.reset();
+    });
+  })();
+
+  /* reveal on scroll */
+  (function(){
+    var els = document.querySelectorAll('.reveal');
+    if (!('IntersectionObserver' in window)) {
+      els.forEach(function(el){ el.classList.add('in'); });
+      return;
+    }
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(entry){
+        if (entry.isIntersecting) {
+          entry.target.classList.add('in');
+          io.unobserve(entry.target);
+        }
+      });
+    }, {threshold:0.12, rootMargin:'0px 0px -40px 0px'});
+    els.forEach(function(el){ io.observe(el); });
+  })();
+</script>
+</body>
+</html>

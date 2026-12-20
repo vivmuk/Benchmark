@@ -1,0 +1,20 @@
+{
+ "text": "The deck of a suspension bridge is supported not by ground beneath it but by cables that carry its weight to towers and anchorages. Traffic, pedestrians, and the deck itself press down on the roadway. That load is collected by a stiffening structure, usually a steel truss or deep girder, which spreads concentrated weights along its length and keeps the roadway straight against wind and twisting forces. The stiffening structure is held by hangers, short members attached at intervals to the main cable above. Each hanger pulls down on the cable and the cable pulls up on the deck, delivering a portion of the load into the cable as a downward force.\n\nThe main cable is the central element. It is a continuous steel cable or a bundle of wires gathered into one, hanging in a shallow curve between towers and continuing beyond them to anchorages in the ground. A cable can only resist tension, so its shape follows the loads it carries. Under even loading it takes approximately the form of a parabola, with greatest tension near the towers and least at midspan. A crossing vehicle deflects it slightly, but it remains in tension throughout. The downward force from a hanger is balanced by the cable on either side of its attachment. The two segments meet at a small angle, and their vertical components add to support the hanger while their horizontal components cancel. As the cable rises toward the towers it becomes steeper and steeper, so a greater share of its tension becomes vertical, while the horizontal component remains nearly constant.\n\nAt the tower the cable passes over a saddle at the top, changing direction from main span to side span. The vertical component of tension on each side pulls down on the tower, and the horizontal component pulls sideways. The tower, built of steel or concrete, works mainly in compression and transmits that downward pull to its foundation. When both sides are loaded equally the sideways pulls largely cancel, leaving mainly vertical load. When loading is unequal a net sideways pull remains, which the tower resists, often as paired legs joined by cross bracing. The foundation spreads the load over bedrock or deep, solid soil, transferring it into the ground over a wide area so the soil can bear it without excessive settlement.\n\nThe horizontal pull does not stop at the tower. It continues through the side span, where the cable flattens further, to the anchorage at the end of the bridge. An anchorage is a large concrete block buried in earth or rock, or a tunnel or group of piles, to which the cable ends are fixed. It resists the great horizontal pull by its mass, by friction, and by bearing against surrounding soil or rock, holding the cable back and preventing the towers from being drawn together. Thus load travels from deck to hangers, from hangers to cable, and from cable partly down the towers to their foundations and partly outward to the anchorages, each part working in tension or compression and each foundation bearing against the ground.",
+ "reasoning_chars": 21971,
+ "usage": {
+  "prompt_tokens": 188,
+  "completion_tokens": 5670,
+  "total_tokens": 5858,
+  "prompt_tokens_details": {
+   "cached_tokens": 0
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 5075
+  }
+ },
+ "finish": "stop",
+ "t_first_delta": 0.29872236400842667,
+ "t_first_content": 23.63390751602128,
+ "t_total": 25.08163608191535,
+ "cost": 0.0068604
+}

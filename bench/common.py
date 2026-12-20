@@ -43,15 +43,18 @@ MODELS = [
     "openai-gpt-63-astra",
     "deepseek-v4-1-flash-1214",
     "gemini-helium",
+    "mistral-5-flash",
+    "mistral-5-nano",
+    "muse-glimmer-1-5",
 ]
 ICONS = [("qwen", "qwen-color"), ("gemini", "gemini-color"), ("glm", "zai"), ("claude", "claude-color"),
          ("deepseek", "deepseek-color"), ("openai", "openai"), ("kimi", "kimi-color"),
          ("inkling", "thinkingmachines"), ("hy4", "hy4"), ("minimax", "minimax"), ("nvidia", "nvidia"),
-         ("amazon", "amazon-color")]
+         ("amazon", "amazon-color"), ("mistral", "mistral-color"), ("muse", "meta-color")]
 LABS = {"qwen": "Alibaba", "gemini": "Google", "glm": "Z.ai", "claude": "Anthropic",
         "deepseek": "DeepSeek", "openai": "OpenAI", "kimi": "Moonshot AI",
         "inkling": "Thinking Machines", "hy4": "Tencent", "minimax": "MiniMax", "nvidia": "NVIDIA",
-        "amazon": "Amazon"}
+        "amazon": "Amazon", "mistral": "Mistral", "muse": "Meta"}
 IMAGE_MODEL = "nano-banana-2-1"
 # A model that reasons without bound will burn the whole 262k budget on one answer.
 # The cap sits above what any model on the board has actually produced (46k), so it

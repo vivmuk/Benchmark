@@ -1,5 +1,5 @@
 window.BENCH = {
- "generated": "2026-12-18",
+ "generated": "2026-12-20",
  "models": [
   {
    "id": "qwen-4-max",
@@ -16,7 +16,7 @@ window.BENCH = {
     "seconds": 725.0,
     "finish": "stop",
     "status": "ok",
-    "score": 13.8,
+    "score": 12.9,
     "criteria": {
      "anatomy": 2,
      "craft": 2,
@@ -70,10 +70,10 @@ window.BENCH = {
     "motion_leg": 10.9,
     "compliance": 4,
     "compliance_notes": [],
-    "score_pairwise": 13.8,
+    "score_pairwise": 12.9,
     "record": [
      7,
-     49,
+     53,
      0
     ],
     "method": "pairwise"
@@ -142,8 +142,8 @@ window.BENCH = {
     "per_1k": 2.98,
     "per_dollar": 515,
     "per_correct_cost": 0.001941,
-    "index": 5.4,
-    "index_rank": 25
+    "index": 3.3,
+    "index_rank": 28
    }
   },
   {
@@ -161,7 +161,7 @@ window.BENCH = {
     "seconds": 188.5,
     "finish": "stop",
     "status": "ok",
-    "score": 65.5,
+    "score": 67.7,
     "criteria": {
      "anatomy": 3,
      "craft": 3,
@@ -215,9 +215,9 @@ window.BENCH = {
     "motion_leg": 8.91,
     "compliance": 4,
     "compliance_notes": [],
-    "score_pairwise": 65.5,
+    "score_pairwise": 67.7,
     "record": [
-     37,
+     41,
      19,
      0
     ],
@@ -307,8 +307,8 @@ window.BENCH = {
     "per_1k": 1.51,
     "per_dollar": 160,
     "per_correct_cost": 0.006262,
-    "index": 2.1,
-    "index_rank": 33
+    "index": 1.3,
+    "index_rank": 36
    }
   },
   {
@@ -326,7 +326,7 @@ window.BENCH = {
     "seconds": 94.9,
     "finish": "stop",
     "status": "ok",
-    "score": 15.5,
+    "score": 15.6,
     "criteria": {
      "anatomy": 1,
      "craft": 3,
@@ -380,10 +380,10 @@ window.BENCH = {
     "motion_leg": 4.92,
     "compliance": 4,
     "compliance_notes": [],
-    "score_pairwise": 15.5,
+    "score_pairwise": 15.6,
     "record": [
-     8,
-     48,
+     9,
+     53,
      0
     ],
     "method": "pairwise"
@@ -472,8 +472,8 @@ window.BENCH = {
     "per_1k": 7.06,
     "per_dollar": 12179,
     "per_correct_cost": 8.2e-05,
-    "index": 40.1,
-    "index_rank": 2
+    "index": 24.8,
+    "index_rank": 4
    }
   },
   {
@@ -491,7 +491,7 @@ window.BENCH = {
     "seconds": 252.3,
     "finish": "stop",
     "status": "ok",
-    "score": 58.6,
+    "score": 60.0,
     "criteria": {
      "anatomy": 4,
      "craft": 2,
@@ -545,9 +545,9 @@ window.BENCH = {
     "motion_leg": 15.58,
     "compliance": 4,
     "compliance_notes": [],
-    "score_pairwise": 58.6,
+    "score_pairwise": 60.0,
     "record": [
-     33,
+     35,
      23,
      0
     ],
@@ -637,8 +637,8 @@ window.BENCH = {
     "per_1k": 2.71,
     "per_dollar": 213,
     "per_correct_cost": 0.004696,
-    "index": 3.3,
-    "index_rank": 31
+    "index": 2.0,
+    "index_rank": 34
    }
   },
   {
@@ -656,7 +656,7 @@ window.BENCH = {
     "seconds": 699.1,
     "finish": "stop",
     "status": "ok",
-    "score": 58.6,
+    "score": 59.4,
     "criteria": {
      "anatomy": 3,
      "craft": 4,
@@ -710,10 +710,10 @@ window.BENCH = {
     "motion_leg": 23.31,
     "compliance": 4,
     "compliance_notes": [],
-    "score_pairwise": 58.6,
+    "score_pairwise": 59.4,
     "record": [
-     33,
-     23,
+     37,
+     25,
      0
     ],
     "method": "pairwise"
@@ -802,8 +802,8 @@ window.BENCH = {
     "per_1k": 13.54,
     "per_dollar": 309,
     "per_correct_cost": 0.003237,
-    "index": 8.9,
-    "index_rank": 21
+    "index": 5.5,
+    "index_rank": 24
    }
   },
   {
@@ -882,8 +882,8 @@ window.BENCH = {
     "per_1k": 4.23,
     "per_dollar": 2739,
     "per_correct_cost": 0.000365,
-    "index": 14.7,
-    "index_rank": 15
+    "index": 9.1,
+    "index_rank": 17
    }
   },
   {
@@ -901,7 +901,7 @@ window.BENCH = {
     "seconds": 267.9,
     "finish": "stop",
     "status": "ok",
-    "score": 37.1,
+    "score": 37.9,
     "criteria": {
      "anatomy": 2,
      "craft": 2,
@@ -955,10 +955,10 @@ window.BENCH = {
     "motion_leg": 13.96,
     "compliance": 4,
     "compliance_notes": [],
-    "score_pairwise": 37.1,
+    "score_pairwise": 37.9,
     "record": [
-     22,
-     38,
+     24,
+     40,
      0
     ],
     "method": "pairwise"
@@ -1047,8 +1047,8 @@ window.BENCH = {
     "per_1k": 4.6,
     "per_dollar": 3381,
     "per_correct_cost": 0.000296,
-    "index": 17.1,
-    "index_rank": 13
+    "index": 10.6,
+    "index_rank": 15
    }
   },
   {
@@ -1066,7 +1066,7 @@ window.BENCH = {
     "seconds": 118.1,
     "finish": "stop",
     "status": "ok",
-    "score": 63.3,
+    "score": 60.6,
     "criteria": {
      "anatomy": 2,
      "craft": 4,
@@ -1120,10 +1120,10 @@ window.BENCH = {
     "motion_leg": 4.66,
     "compliance": 4,
     "compliance_notes": [],
-    "score_pairwise": 63.3,
+    "score_pairwise": 60.6,
     "record": [
-     37,
-     21,
+     39,
+     25,
      0
     ],
     "method": "pairwise"
@@ -1212,8 +1212,8 @@ window.BENCH = {
     "per_1k": 10.96,
     "per_dollar": 2078,
     "per_correct_cost": 0.000481,
-    "index": 20.7,
-    "index_rank": 9
+    "index": 12.8,
+    "index_rank": 11
    }
   },
   {
@@ -1231,7 +1231,7 @@ window.BENCH = {
     "seconds": 198.9,
     "finish": "stop",
     "status": "ok",
-    "score": 71.4,
+    "score": 73.3,
     "criteria": {
      "anatomy": 4,
      "craft": 4,
@@ -1285,9 +1285,9 @@ window.BENCH = {
     "motion_leg": 2.89,
     "compliance": 4,
     "compliance_notes": [],
-    "score_pairwise": 71.4,
+    "score_pairwise": 73.3,
     "record": [
-     39,
+     43,
      15,
      0
     ],
@@ -1377,8 +1377,8 @@ window.BENCH = {
     "per_1k": 4.91,
     "per_dollar": 476,
     "per_correct_cost": 0.002099,
-    "index": 6.6,
-    "index_rank": 22
+    "index": 4.1,
+    "index_rank": 25
    }
   },
   {
@@ -1396,7 +1396,7 @@ window.BENCH = {
     "seconds": 145.3,
     "finish": "stop",
     "status": "ok",
-    "score": 57.4,
+    "score": 58.1,
     "criteria": {
      "anatomy": 2,
      "craft": 4,
@@ -1450,10 +1450,10 @@ window.BENCH = {
     "motion_leg": 1.8,
     "compliance": 4,
     "compliance_notes": [],
-    "score_pairwise": 57.4,
+    "score_pairwise": 58.1,
     "record": [
-     30,
-     22,
+     35,
+     25,
      0
     ],
     "method": "pairwise"
@@ -1542,8 +1542,8 @@ window.BENCH = {
     "per_1k": 5.85,
     "per_dollar": 226,
     "per_correct_cost": 0.004433,
-    "index": 5.0,
-    "index_rank": 26
+    "index": 3.1,
+    "index_rank": 29
    }
   },
   {
@@ -1561,7 +1561,7 @@ window.BENCH = {
     "seconds": 86.1,
     "finish": "stop",
     "status": "ok",
-    "score": 46.7,
+    "score": 45.6,
     "criteria": {
      "anatomy": 4,
      "craft": 3,
@@ -1615,10 +1615,10 @@ window.BENCH = {
     "motion_leg": 4.72,
     "compliance": 4,
     "compliance_notes": [],
-    "score_pairwise": 46.7,
+    "score_pairwise": 45.6,
     "record": [
-     27,
-     31,
+     30,
+     36,
      0
     ],
     "method": "pairwise"
@@ -1707,8 +1707,8 @@ window.BENCH = {
     "per_1k": 1.51,
     "per_dollar": 2979,
     "per_correct_cost": 0.000336,
-    "index": 9.2,
-    "index_rank": 20
+    "index": 5.7,
+    "index_rank": 23
    }
   },
   {
@@ -1726,7 +1726,7 @@ window.BENCH = {
     "seconds": 257.5,
     "finish": "stop",
     "status": "ok",
-    "score": 32.8,
+    "score": 30.6,
     "criteria": {
      "anatomy": 2,
      "craft": 4,
@@ -1780,10 +1780,10 @@ window.BENCH = {
     "motion_leg": 5.03,
     "compliance": 4,
     "compliance_notes": [],
-    "score_pairwise": 32.8,
+    "score_pairwise": 30.6,
     "record": [
      18,
-     38,
+     42,
      0
     ],
     "method": "pairwise"
@@ -1851,8 +1851,8 @@ window.BENCH = {
     "per_1k": 1.52,
     "per_dollar": 481,
     "per_correct_cost": 0.00208,
-    "index": 3.7,
-    "index_rank": 28
+    "index": 2.3,
+    "index_rank": 31
    }
   },
   {
@@ -1870,7 +1870,7 @@ window.BENCH = {
     "seconds": 203.4,
     "finish": "stop",
     "status": "ok",
-    "score": 81.0,
+    "score": 82.3,
     "criteria": {
      "anatomy": 2,
      "craft": 4,
@@ -1924,9 +1924,9 @@ window.BENCH = {
     "motion_leg": 15.24,
     "compliance": 4,
     "compliance_notes": [],
-    "score_pairwise": 81.0,
+    "score_pairwise": 82.3,
     "record": [
-     46,
+     50,
      10,
      0
     ],
@@ -2016,8 +2016,8 @@ window.BENCH = {
     "per_1k": 1.4,
     "per_dollar": 74,
     "per_correct_cost": 0.013532,
-    "index": 1.4,
-    "index_rank": 34
+    "index": 0.9,
+    "index_rank": 37
    }
   },
   {
@@ -2035,7 +2035,7 @@ window.BENCH = {
     "seconds": 247.4,
     "finish": "stop",
     "status": "ok",
-    "score": 81.0,
+    "score": 82.8,
     "criteria": {
      "anatomy": 2,
      "craft": 2,
@@ -2089,9 +2089,9 @@ window.BENCH = {
     "motion_leg": 6.13,
     "compliance": 4,
     "compliance_notes": [],
-    "score_pairwise": 81.0,
+    "score_pairwise": 82.8,
     "record": [
-     46,
+     52,
      10,
      0
     ],
@@ -2181,8 +2181,8 @@ window.BENCH = {
     "per_1k": 28.64,
     "per_dollar": 627,
     "per_correct_cost": 0.001596,
-    "index": 18.3,
-    "index_rank": 12
+    "index": 11.3,
+    "index_rank": 14
    }
   },
   {
@@ -2200,7 +2200,7 @@ window.BENCH = {
     "seconds": 299.7,
     "finish": "stop",
     "status": "ok",
-    "score": 92.2,
+    "score": 92.6,
     "criteria": {
      "anatomy": 3,
      "craft": 3,
@@ -2254,9 +2254,9 @@ window.BENCH = {
     "motion_leg": 11.15,
     "compliance": 4,
     "compliance_notes": [],
-    "score_pairwise": 92.2,
+    "score_pairwise": 92.6,
     "record": [
-     58,
+     62,
      4,
      0
     ],
@@ -2346,8 +2346,8 @@ window.BENCH = {
     "per_1k": 11.08,
     "per_dollar": 167,
     "per_correct_cost": 0.005971,
-    "index": 5.9,
-    "index_rank": 24
+    "index": 3.6,
+    "index_rank": 27
    }
   },
   {
@@ -2365,7 +2365,7 @@ window.BENCH = {
     "seconds": 205.9,
     "finish": "stop",
     "status": "ok",
-    "score": 90.6,
+    "score": 90.9,
     "criteria": {
      "anatomy": 4,
      "craft": 4,
@@ -2419,9 +2419,9 @@ window.BENCH = {
     "motion_leg": 6.77,
     "compliance": 4,
     "compliance_notes": [],
-    "score_pairwise": 90.6,
+    "score_pairwise": 90.9,
     "record": [
-     57,
+     59,
      5,
      0
     ],
@@ -2511,8 +2511,8 @@ window.BENCH = {
     "per_1k": 27.27,
     "per_dollar": 2401,
     "per_correct_cost": 0.000416,
-    "index": 35.0,
-    "index_rank": 4
+    "index": 21.7,
+    "index_rank": 6
    }
   },
   {
@@ -2530,7 +2530,7 @@ window.BENCH = {
     "seconds": 241.6,
     "finish": "stop",
     "status": "ok",
-    "score": 91.9,
+    "score": 92.2,
     "criteria": {
      "anatomy": 4,
      "craft": 4,
@@ -2584,9 +2584,9 @@ window.BENCH = {
     "motion_leg": 3.73,
     "compliance": 4,
     "compliance_notes": [],
-    "score_pairwise": 91.9,
+    "score_pairwise": 92.2,
     "record": [
-     56,
+     58,
      4,
      0
     ],
@@ -2676,8 +2676,8 @@ window.BENCH = {
     "per_1k": 10.09,
     "per_dollar": 626,
     "per_correct_cost": 0.001598,
-    "index": 10.9,
-    "index_rank": 19
+    "index": 6.7,
+    "index_rank": 22
    }
   },
   {
@@ -2695,7 +2695,7 @@ window.BENCH = {
     "seconds": 408.6,
     "finish": "stop",
     "status": "ok",
-    "score": 65.5,
+    "score": 65.6,
     "criteria": {
      "anatomy": 4,
      "craft": 4,
@@ -2749,10 +2749,10 @@ window.BENCH = {
     "motion_leg": 2.66,
     "compliance": 4,
     "compliance_notes": [],
-    "score_pairwise": 65.5,
+    "score_pairwise": 65.6,
     "record": [
-     37,
-     19,
+     41,
+     21,
      0
     ],
     "method": "pairwise"
@@ -2841,8 +2841,8 @@ window.BENCH = {
     "per_1k": 3.95,
     "per_dollar": 308,
     "per_correct_cost": 0.003244,
-    "index": 4.8,
-    "index_rank": 27
+    "index": 3.0,
+    "index_rank": 30
    }
   },
   {
@@ -2860,7 +2860,7 @@ window.BENCH = {
     "seconds": 257.8,
     "finish": "stop",
     "status": "ok",
-    "score": 23.4,
+    "score": 22.7,
     "criteria": {
      "anatomy": 2,
      "craft": 4,
@@ -2914,10 +2914,10 @@ window.BENCH = {
     "motion_leg": 5.21,
     "compliance": 4,
     "compliance_notes": [],
-    "score_pairwise": 23.4,
+    "score_pairwise": 22.7,
     "record": [
      14,
-     48,
+     50,
      0
     ],
     "method": "pairwise"
@@ -3006,8 +3006,8 @@ window.BENCH = {
     "per_1k": 4.76,
     "per_dollar": 3841,
     "per_correct_cost": 0.00026,
-    "index": 18.5,
-    "index_rank": 11
+    "index": 11.4,
+    "index_rank": 13
    }
   },
   {
@@ -3171,8 +3171,8 @@ window.BENCH = {
     "per_1k": 14.44,
     "per_dollar": 655,
     "per_correct_cost": 0.001527,
-    "index": 13.3,
-    "index_rank": 16
+    "index": 8.2,
+    "index_rank": 18
    }
   },
   {
@@ -3190,7 +3190,7 @@ window.BENCH = {
     "seconds": 101.0,
     "finish": "stop",
     "status": "ok",
-    "score": 20.7,
+    "score": 21.0,
     "criteria": {
      "anatomy": 2,
      "craft": 4,
@@ -3244,10 +3244,10 @@ window.BENCH = {
     "motion_leg": 13.61,
     "compliance": 4,
     "compliance_notes": [],
-    "score_pairwise": 20.7,
+    "score_pairwise": 21.0,
     "record": [
-     11,
-     45,
+     12,
+     48,
      0
     ],
     "method": "pairwise"
@@ -3336,8 +3336,8 @@ window.BENCH = {
     "per_1k": 11.26,
     "per_dollar": 1043,
     "per_correct_cost": 0.000959,
-    "index": 14.8,
-    "index_rank": 14
+    "index": 9.2,
+    "index_rank": 16
    }
   },
   {
@@ -3355,7 +3355,7 @@ window.BENCH = {
     "seconds": 119.5,
     "finish": "stop",
     "status": "ok",
-    "score": 21.9,
+    "score": 22.1,
     "criteria": {
      "anatomy": 2,
      "craft": 4,
@@ -3409,10 +3409,10 @@ window.BENCH = {
     "motion_leg": 14.28,
     "compliance": 4,
     "compliance_notes": [],
-    "score_pairwise": 21.9,
+    "score_pairwise": 22.1,
     "record": [
-     13,
-     49,
+     14,
+     52,
      0
     ],
     "method": "pairwise"
@@ -3501,8 +3501,8 @@ window.BENCH = {
     "per_1k": 4.41,
     "per_dollar": 8556,
     "per_correct_cost": 0.000117,
-    "index": 26.6,
-    "index_rank": 5
+    "index": 16.4,
+    "index_rank": 7
    }
   },
   {
@@ -3520,7 +3520,7 @@ window.BENCH = {
     "seconds": 436.7,
     "finish": "stop",
     "status": "ok",
-    "score": 29.7,
+    "score": 28.8,
     "criteria": {
      "anatomy": 2,
      "craft": 4,
@@ -3574,10 +3574,10 @@ window.BENCH = {
     "motion_leg": 16.82,
     "compliance": 4,
     "compliance_notes": [],
-    "score_pairwise": 29.7,
+    "score_pairwise": 28.8,
     "record": [
      18,
-     44,
+     46,
      0
     ],
     "method": "pairwise"
@@ -3666,8 +3666,8 @@ window.BENCH = {
     "per_1k": 4.8,
     "per_dollar": 6096,
     "per_correct_cost": 0.000164,
-    "index": 23.4,
-    "index_rank": 8
+    "index": 14.5,
+    "index_rank": 9
    }
   },
   {
@@ -3685,7 +3685,7 @@ window.BENCH = {
     "seconds": 24.2,
     "finish": "stop",
     "status": "ok",
-    "score": 4.8,
+    "score": 4.5,
     "criteria": {
      "anatomy": 1,
      "craft": 2,
@@ -3741,10 +3741,10 @@ window.BENCH = {
     "compliance_notes": [
      "barely animates"
     ],
-    "score_pairwise": 4.8,
+    "score_pairwise": 4.5,
     "record": [
      2,
-     58,
+     62,
      0
     ],
     "method": "pairwise"
@@ -3833,15 +3833,15 @@ window.BENCH = {
     "per_1k": 1.95,
     "per_dollar": 3814,
     "per_correct_cost": 0.000262,
-    "index": 11.8,
-    "index_rank": 18
+    "index": 7.3,
+    "index_rank": 19
    }
   },
   {
    "id": "muse-wonder",
    "name": "Muse Wonder",
-   "lab": "Venice",
-   "icon": "logos/venice-color.svg",
+   "lab": "Meta",
+   "icon": "logos/meta-color.svg",
    "released": "2026-10-12",
    "price_in": 5,
    "price_out": 25,
@@ -3852,7 +3852,7 @@ window.BENCH = {
     "seconds": 115.7,
     "finish": "stop",
     "status": "ok",
-    "score": 64.1,
+    "score": 67.1,
     "criteria": {
      "anatomy": 2,
      "craft": 4,
@@ -3906,9 +3906,9 @@ window.BENCH = {
     "motion_leg": 7.93,
     "compliance": 4,
     "compliance_notes": [],
-    "score_pairwise": 64.1,
+    "score_pairwise": 67.1,
     "record": [
-     40,
+     46,
      22,
      0
     ],
@@ -3998,8 +3998,8 @@ window.BENCH = {
     "per_1k": 4.02,
     "per_dollar": 157,
     "per_correct_cost": 0.006351,
-    "index": 3.4,
-    "index_rank": 29
+    "index": 2.1,
+    "index_rank": 32
    }
   },
   {
@@ -4017,7 +4017,7 @@ window.BENCH = {
     "seconds": 143.5,
     "finish": "stop",
     "status": "ok",
-    "score": 77.4,
+    "score": 77.3,
     "criteria": {
      "anatomy": 4,
      "craft": 4,
@@ -4071,10 +4071,10 @@ window.BENCH = {
     "motion_leg": 2.48,
     "compliance": 4,
     "compliance_notes": [],
-    "score_pairwise": 77.4,
+    "score_pairwise": 77.3,
     "record": [
-     47,
-     13,
+     50,
+     14,
      0
     ],
     "method": "pairwise"
@@ -4163,8 +4163,8 @@ window.BENCH = {
     "per_1k": 19.29,
     "per_dollar": 4242,
     "per_correct_cost": 0.000236,
-    "index": 39.2,
-    "index_rank": 3
+    "index": 24.2,
+    "index_rank": 5
    }
   },
   {
@@ -4182,7 +4182,7 @@ window.BENCH = {
     "seconds": 122.7,
     "finish": "stop",
     "status": "ok",
-    "score": 21.0,
+    "score": 21.9,
     "criteria": {
      "anatomy": 2,
      "craft": 4,
@@ -4236,10 +4236,10 @@ window.BENCH = {
     "motion_leg": 1.37,
     "compliance": 4,
     "compliance_notes": [],
-    "score_pairwise": 21.0,
+    "score_pairwise": 21.9,
     "record": [
-     12,
-     48,
+     13,
+     49,
      0
     ],
     "method": "pairwise"
@@ -4328,8 +4328,8 @@ window.BENCH = {
     "per_1k": 1.36,
     "per_dollar": 424,
     "per_correct_cost": 0.002361,
-    "index": 3.3,
-    "index_rank": 32
+    "index": 2.0,
+    "index_rank": 35
    }
   },
   {
@@ -4404,7 +4404,7 @@ window.BENCH = {
     "score_pairwise": 1.7,
     "record": [
      0,
-     56,
+     58,
      0
     ],
     "method": "pairwise"
@@ -4472,8 +4472,8 @@ window.BENCH = {
     "per_1k": 1.51,
     "per_dollar": 4973,
     "per_correct_cost": 0.000201,
-    "index": 11.9,
-    "index_rank": 17
+    "index": 7.3,
+    "index_rank": 20
    }
   },
   {
@@ -4491,7 +4491,7 @@ window.BENCH = {
     "seconds": 145.7,
     "finish": "stop",
     "status": "ok",
-    "score": 43.5,
+    "score": 45.5,
     "criteria": {
      "anatomy": 4,
      "craft": 4,
@@ -4545,10 +4545,10 @@ window.BENCH = {
     "motion_leg": 2.37,
     "compliance": 4,
     "compliance_notes": [],
-    "score_pairwise": 43.5,
+    "score_pairwise": 45.5,
     "record": [
-     26,
-     34,
+     29,
+     35,
      0
     ],
     "method": "pairwise"
@@ -4616,8 +4616,8 @@ window.BENCH = {
     "per_1k": 2.49,
     "per_dollar": 807,
     "per_correct_cost": 0.001239,
-    "index": 6.1,
-    "index_rank": 23
+    "index": 3.8,
+    "index_rank": 26
    }
   },
   {
@@ -4721,8 +4721,8 @@ window.BENCH = {
     "per_1k": 9.52,
     "per_dollar": 2233,
     "per_correct_cost": 0.000448,
-    "index": 20.0,
-    "index_rank": 10
+    "index": 12.3,
+    "index_rank": 12
    }
   },
   {
@@ -4740,7 +4740,7 @@ window.BENCH = {
     "seconds": 79.3,
     "finish": "stop",
     "status": "ok",
-    "score": 20.7,
+    "score": 21.0,
     "criteria": {
      "anatomy": 2,
      "craft": 4,
@@ -4794,10 +4794,10 @@ window.BENCH = {
     "motion_leg": 2.5,
     "compliance": 4,
     "compliance_notes": [],
-    "score_pairwise": 20.7,
+    "score_pairwise": 21.0,
     "record": [
-     11,
-     45,
+     12,
+     48,
      0
     ],
     "method": "pairwise"
@@ -4886,8 +4886,8 @@ window.BENCH = {
     "per_1k": 2.99,
     "per_dollar": 9858,
     "per_correct_cost": 0.000101,
-    "index": 23.5,
-    "index_rank": 7
+    "index": 14.5,
+    "index_rank": 10
    }
   },
   {
@@ -4905,7 +4905,7 @@ window.BENCH = {
     "seconds": 374.0,
     "finish": "stop",
     "status": "ok",
-    "score": 92.9,
+    "score": 93.5,
     "criteria": {
      "anatomy": 2,
      "craft": 4,
@@ -4959,9 +4959,9 @@ window.BENCH = {
     "motion_leg": 32.25,
     "compliance": 4,
     "compliance_notes": [],
-    "score_pairwise": 92.9,
+    "score_pairwise": 93.5,
     "record": [
-     51,
+     57,
      3,
      0
     ],
@@ -5051,8 +5051,8 @@ window.BENCH = {
     "per_1k": 39.74,
     "per_dollar": 829,
     "per_correct_cost": 0.001206,
-    "index": 24.8,
-    "index_rank": 6
+    "index": 15.4,
+    "index_rank": 8
    }
   },
   {
@@ -5070,7 +5070,7 @@ window.BENCH = {
     "seconds": 847.7,
     "finish": "stop",
     "status": "ok",
-    "score": 52.1,
+    "score": 44.6,
     "criteria": {
      "anatomy": 2,
      "craft": 4,
@@ -5124,10 +5124,10 @@ window.BENCH = {
     "motion_leg": 16.22,
     "compliance": 4,
     "compliance_notes": [],
-    "score_pairwise": 52.1,
+    "score_pairwise": 44.6,
     "record": [
      24,
-     22,
+     30,
      0
     ],
     "method": "pairwise"
@@ -5217,8 +5217,8 @@ window.BENCH = {
     "per_1k": 8.52,
     "per_dollar": 13427,
     "per_correct_cost": 7.4e-05,
-    "index": 46.3,
-    "index_rank": 1
+    "index": 28.6,
+    "index_rank": 3
    }
   },
   {
@@ -5236,7 +5236,7 @@ window.BENCH = {
     "seconds": 89.1,
     "finish": "stop",
     "status": "ok",
-    "score": 61.1,
+    "score": 58.9,
     "criteria": {
      "anatomy": 4,
      "craft": 4,
@@ -5290,10 +5290,10 @@ window.BENCH = {
     "motion_leg": 6.34,
     "compliance": 4,
     "compliance_notes": [],
-    "score_pairwise": 61.1,
+    "score_pairwise": 58.9,
     "record": [
-     21,
-     13,
+     32,
+     22,
      0
     ],
     "method": "pairwise"
@@ -5382,8 +5382,503 @@ window.BENCH = {
     "per_1k": 2.4,
     "per_dollar": 252,
     "per_correct_cost": 0.003965,
-    "index": 3.4,
-    "index_rank": 30
+    "index": 2.1,
+    "index_rank": 33
+   }
+  },
+  {
+   "id": "mistral-5-flash",
+   "name": "Mistral 5 Flash",
+   "lab": "Mistral",
+   "icon": "logos/mistral-color.svg",
+   "released": "2026-12-20",
+   "price_in": 0.084,
+   "price_out": 0.24,
+   "vision": true,
+   "alpaca": {
+    "out_tokens": 60611,
+    "cost": 0.014561928,
+    "seconds": 330.9,
+    "finish": "stop",
+    "status": "ok",
+    "score": 57.1,
+    "criteria": {
+     "anatomy": 2,
+     "craft": 4,
+     "pace": 1,
+     "smoothness": 4
+    },
+    "by_judge": {
+     "jev+openai-gpt-6-sol": 70.0
+    },
+    "rationale": {
+     "anatomy": "joints 0/4, chest and rump; level 1.92",
+     "craft": "level 3.94; none",
+     "pace": "0.0 cycles/s (confidence 0.21), 4.29% change per frame",
+     "smoothness": "frame change [3.84, 3.34, 4.59], spread 0.32",
+     "proportions": "neck 1.00, head 0.48, leg/depth 1.14 (diagnostic, not scored)"
+    },
+    "verdict": {
+     "jev+openai-gpt-6-sol": "A fluffy cream alpaca walks across a grassy field beneath a sky with clouds and a sun."
+    },
+    "setting": null,
+    "ratios": {
+     "body_len": 212.1,
+     "neck_len": 212.7,
+     "head_len": 101.1,
+     "leg_len": 118,
+     "neck_body": 1.003,
+     "head_body": 0.477,
+     "leg_depth": 1.143
+    },
+    "smoothness": {
+     "changed": [
+      3.84,
+      3.34,
+      4.59
+     ],
+     "mean": 3.92,
+     "spread": 0.32,
+     "score": 4
+    },
+    "pace": {
+     "cadence": 0.0,
+     "strength": 0.21,
+     "mean_change": 4.29,
+     "score": 1
+    },
+    "judges": 2,
+    "rubric": "v13",
+    "scale": 4,
+    "motion": 1.88,
+    "motion_changed": 4.59,
+    "motion_leg": 7.9,
+    "compliance": 4,
+    "compliance_notes": [],
+    "score_pairwise": 57.1,
+    "record": [
+     15,
+     11,
+     0
+    ],
+    "method": "pairwise"
+   },
+   "design": {
+    "out_tokens": 40467,
+    "cost": 0.009725436,
+    "seconds": 234.1,
+    "finish": "stop",
+    "status": "ok",
+    "score": 87.0,
+    "criteria": {
+     "typography": 8.5,
+     "layout": 8.5,
+     "colour": 8.5,
+     "completeness": 10,
+     "originality": 8.0
+    },
+    "by_judge": {
+     "gemini-3-1-pro-preview": 90.0,
+     "openai-gpt-6-sol": 84.0
+    },
+    "notes": {
+     "gemini-3-1-pro-preview": "A beautifully executed landing page with strong typography, a cohesive dark neon theme, and impeccable layout.",
+     "openai-gpt-6-sol": "The illustrated night-train concept is distinctive and every required section is present, though oversized gaps and faint secondary text weaken the page."
+    },
+    "judges": 2
+   },
+   "recreate": {
+    "out_tokens": 1339,
+    "cost": 0.000430896,
+    "seconds": 15.1,
+    "finish": "stop",
+    "status": "ok",
+    "score": 75.0,
+    "criteria": {
+     "subjects": 9.0,
+     "layout": 6.5,
+     "colour": 8.0,
+     "style": 7.5,
+     "overall": 6.5
+    },
+    "by_judge": {
+     "gemini-3-1-pro-preview": 84.0,
+     "openai-gpt-6-sol": 66.0
+    },
+    "notes": {
+     "gemini-3-1-pro-preview": "The recreation is very close, including all main subjects and a similar layout, but the city design differs slightly and the moon is mirrored.",
+     "openai-gpt-6-sol": "Nearly all key elements are present, but the towers, pool, and track shift substantially, and the recreation is brighter and more detailed."
+    },
+    "judges": 2,
+    "prompt": "Wide 16:9 cinematic surreal sci-fi desert landscape at twilight, viewed from a low dune ridge. In the left foreground, a solitary person seen from behind stands on the dark ridge, wearing a long burgundy cloak over black clothing, facing right toward the city. Immediately to their left is one dark-brown llama with a long neck, also facing the city. Sweeping orange sand dunes fill the foreground, with windblown sand and soft atmospheric haze.\n\nA vast futuristic oasis city rises in the center-background. Three dominant skyscrapers: a slender teal spire on the left bearing a vertical glowing neon sign reading \u201cOASIS\u201d; the tallest needle-like turquoise-and-silver tower in the center, encircled near its tip by a large luminous cyan halo ring; and a curved purple skyscraper on the right outlined in magenta neon. Rounded stacked platforms, smaller towers, and dense tiny buildings surround their bases. Several turquoise searchlight beams fan diagonally into the sky.\n\nAn elevated glowing gold monorail track curves from the bottom-right corner toward the city on slender supports. One small streamlined white-and-cyan train travels along its left curve. Below it sits a glowing turquoise pond. A large multi-armed green saguaro cactus dominates the right foreground, rimmed with pink light; a much smaller cactus stands farther right in the distance.\n\nThe sky gradients from deep star-speckled navy through violet to peach and orange at the horizon. A huge pale crescent moon glows in the upper left. Dreamlike, highly detailed digital concept art, soft cinematic lighting, strong cyan-magenta neon contrasted with warm desert tones."
+   },
+   "speed": {
+    "status": "ok",
+    "runs": 3,
+    "tps": 135.7,
+    "tps_min": 113.8,
+    "tps_max": 158.4,
+    "ttft": 11.18,
+    "seconds": 14.0,
+    "out_tokens": 1991
+   },
+   "value": {
+    "out_tokens": 2191,
+    "cost": 0.0005519640000000001,
+    "seconds": 13.5,
+    "finish": "stop",
+    "status": "ok",
+    "correct": 12,
+    "total": 12,
+    "per_q": [
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true
+    ],
+    "per_1k": 5.48,
+    "per_dollar": 21741,
+    "per_correct_cost": 4.6e-05,
+    "index": 29.2,
+    "index_rank": 2
+   }
+  },
+  {
+   "id": "mistral-5-nano",
+   "name": "Mistral 5 Nano",
+   "lab": "Mistral",
+   "icon": "logos/mistral-color.svg",
+   "released": "2026-12-20",
+   "price_in": 0.042,
+   "price_out": 0.12,
+   "vision": true,
+   "alpaca": {
+    "out_tokens": 57736,
+    "cost": 0.006935964,
+    "seconds": 170.5,
+    "finish": "stop",
+    "status": "ok",
+    "score": 42.3,
+    "criteria": {
+     "anatomy": 4,
+     "craft": 4,
+     "pace": 1,
+     "smoothness": 4
+    },
+    "by_judge": {
+     "jev+openai-gpt-6-sol": 92.5
+    },
+    "rationale": {
+     "anatomy": "joints 4/4, chest and rump; level 3.65",
+     "craft": "level 3.97; none",
+     "pace": "0.0 cycles/s (confidence 0.19), 5.34% change per frame",
+     "smoothness": "frame change [5.07, 4.73, 4.71], spread 0.07",
+     "proportions": "neck 1.07, head 0.39, leg/depth 1.34 (diagnostic, not scored)"
+    },
+    "verdict": {
+     "jev+openai-gpt-6-sol": "A cream-colored alpaca with a fluffy body walks across a grassy scene beneath a blue sky."
+    },
+    "setting": null,
+    "ratios": {
+     "body_len": 230.0,
+     "neck_len": 240.0,
+     "head_len": 86.1,
+     "leg_len": 170,
+     "neck_body": 1.075,
+     "head_body": 0.385,
+     "leg_depth": 1.344
+    },
+    "smoothness": {
+     "changed": [
+      5.07,
+      4.73,
+      4.71
+     ],
+     "mean": 4.84,
+     "spread": 0.07,
+     "score": 4
+    },
+    "pace": {
+     "cadence": 0.0,
+     "strength": 0.19,
+     "mean_change": 5.34,
+     "score": 1
+    },
+    "judges": 2,
+    "rubric": "v13",
+    "scale": 4,
+    "motion": 1.77,
+    "motion_changed": 5.07,
+    "motion_leg": 11.25,
+    "compliance": 4,
+    "compliance_notes": [],
+    "score_pairwise": 42.3,
+    "record": [
+     10,
+     14,
+     0
+    ],
+    "method": "pairwise"
+   },
+   "design": {
+    "out_tokens": 35911,
+    "cost": 0.004315998,
+    "seconds": 80.7,
+    "finish": "stop",
+    "status": "ok",
+    "score": 89.0,
+    "criteria": {
+     "typography": 9.0,
+     "layout": 9.0,
+     "colour": 9.0,
+     "completeness": 9.5,
+     "originality": 8.0
+    },
+    "by_judge": {
+     "gemini-3-1-pro-preview": 90.0,
+     "openai-gpt-6-sol": 88.0
+    },
+    "notes": {
+     "gemini-3-1-pro-preview": "Excellent design with a cohesive theme, strong typography combining elegant serif and modern sans, great layout with clear hierarchy, and a beautiful color palette that fits the 'desert to neon' brief.",
+     "openai-gpt-6-sol": "A polished, distinctive page with every required section, though its promised sunrise arrival conflicts with the timetable\u2019s 16:10 arrival."
+    },
+    "judges": 2
+   },
+   "recreate": {
+    "out_tokens": 1413,
+    "cost": 0.000224328,
+    "seconds": 6.7,
+    "finish": "stop",
+    "status": "ok",
+    "score": 67.0,
+    "criteria": {
+     "subjects": 8.0,
+     "layout": 7.0,
+     "colour": 7.0,
+     "style": 6.0,
+     "overall": 5.5
+    },
+    "by_judge": {
+     "gemini-3-1-pro-preview": 68.0,
+     "openai-gpt-6-sol": 66.0
+    },
+    "notes": {
+     "gemini-3-1-pro-preview": "The recreation includes most elements but replaces the alpaca with a camel, changes the architecture of the towers, and alters the monorail track's shape and position.",
+     "openai-gpt-6-sol": "Nearly all key elements are present, but the oversized alpaca, elevated monorail, reversed crescent and brighter illustrative rendering make the recreation visibly different."
+    },
+    "judges": 2,
+    "prompt": "Ultra-wide cinematic sci-fantasy digital artwork, 16:9. A vast orange sand-dune ridge fills the foreground, sweeping from the lower left toward the center. At far left, a shaggy gray-brown camel stands in profile facing right beside a lone person seen from behind, wearing a long dark burgundy hooded cloak, with dark hair, gazing toward the city. Behind them, a huge pale crescent moon hangs in the upper-left star-filled sky; the sky grades from deep navy overhead to violet, pink and orange at the horizon. Center-right: a luminous futuristic desert city with stepped bases and many tiny lit buildings. A needle-like turquoise glass skyscraper rises in the center, crowned by a glowing cyan horizontal halo ring; a curved cyan tower to its left bears the vertical pale-cyan sign \u201cOASIS,\u201d reading top to bottom, and a slender purple neon tower stands to its right. Two broad teal searchlight beams slant into the sky. Lower right: a turquoise oasis pool, a curving elevated monorail with glowing amber rails, dark supports and a small pale-cyan train, plus one huge pink-outlined saguaro cactus and a smaller cactus beside it. Warm sunset light, cool neon highlights, crisp detailed rendering, balanced desert\u2013city composition."
+   },
+   "speed": {
+    "status": "ok",
+    "runs": 3,
+    "tps": 330.7,
+    "tps_min": 309.1,
+    "tps_max": 354.1,
+    "ttft": 7.17,
+    "seconds": 8.0,
+    "out_tokens": 2647
+   },
+   "value": {
+    "out_tokens": 2737,
+    "cost": 0.000341502,
+    "seconds": 9.1,
+    "finish": "stop",
+    "status": "ok",
+    "correct": 12,
+    "total": 12,
+    "per_q": [
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true
+    ],
+    "per_1k": 4.38,
+    "per_dollar": 35139,
+    "per_correct_cost": 2.8e-05,
+    "index": 33.2,
+    "index_rank": 1
+   }
+  },
+  {
+   "id": "muse-glimmer-1-5",
+   "name": "Muse Glimmer 1.5",
+   "lab": "Meta",
+   "icon": "logos/meta-color.svg",
+   "released": "2026-12-20",
+   "price_in": 0.3,
+   "price_out": 1.2,
+   "vision": true,
+   "alpaca": {
+    "out_tokens": 22266,
+    "cost": 0.0268143,
+    "seconds": 250.7,
+    "finish": "stop",
+    "status": "ok",
+    "score": 33.3,
+    "criteria": {
+     "anatomy": 2,
+     "craft": 4,
+     "pace": 4,
+     "smoothness": 4
+    },
+    "by_judge": {
+     "jev+openai-gpt-6-sol": 77.5
+    },
+    "rationale": {
+     "anatomy": "joints 0/4, chest and rump; level 1.80",
+     "craft": "level 3.80; A shadow sits on the grass below the raised hooves.",
+     "pace": "1.11 cycles/s (confidence 0.33), 8.82% change per frame",
+     "smoothness": "frame change [7.68, 8.69, 7.77], spread 0.12",
+     "proportions": "neck 1.18, head 0.46, leg/depth 0.61 (diagnostic, not scored)"
+    },
+    "verdict": {
+     "jev+openai-gpt-6-sol": "A white alpaca with a striped blanket alternates its leg positions while remaining above a grassy path."
+    },
+    "setting": null,
+    "ratios": {
+     "body_len": 211.6,
+     "neck_len": 247.4,
+     "head_len": 96.2,
+     "leg_len": 70,
+     "neck_body": 1.178,
+     "head_body": 0.458,
+     "leg_depth": 0.606
+    },
+    "smoothness": {
+     "changed": [
+      7.68,
+      8.69,
+      7.77
+     ],
+     "mean": 8.05,
+     "spread": 0.12,
+     "score": 4
+    },
+    "pace": {
+     "cadence": 1.11,
+     "strength": 0.33,
+     "mean_change": 8.82,
+     "score": 4
+    },
+    "judges": 2,
+    "rubric": "v13",
+    "scale": 4,
+    "motion": 4.01,
+    "motion_changed": 8.69,
+    "motion_leg": 13.7,
+    "compliance": 4,
+    "compliance_notes": [],
+    "score_pairwise": 33.3,
+    "record": [
+     11,
+     23,
+     0
+    ],
+    "method": "pairwise"
+   },
+   "design": {
+    "out_tokens": 21385,
+    "cost": 0.025749599999999997,
+    "seconds": 122.4,
+    "finish": "stop",
+    "status": "ok",
+    "score": 89.0,
+    "criteria": {
+     "typography": 9.0,
+     "layout": 9.0,
+     "colour": 8.5,
+     "completeness": 10,
+     "originality": 8.0
+    },
+    "by_judge": {
+     "gemini-3-1-pro-preview": 88.0,
+     "openai-gpt-6-sol": 90.0
+    },
+    "notes": {
+     "gemini-3-1-pro-preview": "A highly polished and thematic landing page with excellent typographic hierarchy, consistent layout, and all required sections beautifully integrated into the 'overnight desert train' concept.",
+     "openai-gpt-6-sol": "A polished, complete desert-night design with strong hierarchy and distinctive illustration, though some small muted text and conventional pricing cards hold it back."
+    },
+    "judges": 2
+   },
+   "recreate": {
+    "out_tokens": 2937,
+    "cost": 0.003928200000000001,
+    "seconds": 15.5,
+    "finish": "stop",
+    "status": "ok",
+    "score": 68.0,
+    "criteria": {
+     "subjects": 9.0,
+     "layout": 7.0,
+     "colour": 6.0,
+     "style": 6.0,
+     "overall": 6.0
+    },
+    "by_judge": {
+     "gemini-3-1-pro-preview": 74.0,
+     "openai-gpt-6-sol": 62.0
+    },
+    "notes": {
+     "gemini-3-1-pro-preview": "The recreation includes all key subjects with a very similar layout, but differs noticeably in rendering style, sky color palette, and specific details like the moon's phase and the structure of the city.",
+     "openai-gpt-6-sol": "Nearly all key elements are present, but the traveller and alpaca have swapped positions, the moon and track differ in scale and placement, and the recreation is brighter and more stylized."
+    },
+    "judges": 2,
+    "prompt": "Widescreen cinematic digital fantasy sci-fi painting of a twilight futuristic desert oasis city. Sky gradient deep navy blue to purple, pink and orange at horizon, tiny white stars. Upper left, a huge pale dim moon with bright thin crescent edge on right and bottom. Center-right on horizon, illuminated futuristic city rising from dunes: central tallest slender glass spire with glowing cyan elliptical halo ring near top; left teal pointed tower with vertical glowing cyan neon sign 'OASIS' in capitals; right purple-magenta neon angular tower. Two large circular tiered platforms with cyan neon trim at base, surrounded by many small dark buildings with tiny lights. Two thin diagonal cyan beams shoot up from city. Foreground: golden-orange wind-rippled sand dunes and winding sandy path. Left dune ridge: one man from behind, short dark hair, long dark red cloak, standing beside one fluffy light-brown alpaca facing right in profile, long dark shadows. Extreme right foreground: one large saguaro cactus with pink neon outline, one much smaller saguaro behind it. Small glowing turquoise oasis pool below. Curved elevated futuristic monorail track sweeps from bottom-right corner to mid-right on dark pillars, bright golden-yellow glowing edge, carrying one small sleek silver-blue train. Warm sunset sand light vs cool cyan-purple neon glow, epic, highly detailed."
+   },
+   "speed": {
+    "status": "ok",
+    "runs": 3,
+    "tps": 229.8,
+    "tps_min": 226.1,
+    "tps_max": 259.2,
+    "ttft": 22.42,
+    "seconds": 23.6,
+    "out_tokens": 5431
+   },
+   "value": {
+    "out_tokens": 4207,
+    "cost": 0.0051822,
+    "seconds": 15.9,
+    "finish": "stop",
+    "status": "ok",
+    "correct": 12,
+    "total": 12,
+    "per_q": [
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true
+    ],
+    "per_1k": 2.85,
+    "per_dollar": 2316,
+    "per_correct_cost": 0.000432,
+    "index": 6.9,
+    "index_rank": 21
    }
   }
  ],
@@ -5392,9 +5887,9 @@ window.BENCH = {
   "openai-gpt-6-sol"
  ],
  "image_model": "nano-banana-2-1",
- "contestant_spend": 26.3,
+ "contestant_spend": 26.42,
  "questions": 12,
- "pairwise_pairs": 455,
+ "pairwise_pairs": 514,
  "judge_note": "Alpaca cards are scored differently from the other tabs: a small vision model records what is in the four frames, and Jev, a decision model, maps those observations onto the 0-4 rubric. Design and recreation cards were scored by Claude Opus 5.5 and GPT-6 Sol before 2026-11-25, and by Gemini 3.1 Pro and GPT-6 Sol after Claude Opus 5.5 became a contestant.",
  "run_note": "The first ten models ran on 2026-11-16; seventeen more ran on 2026-11-25; NVIDIA Nemotron 3.5 Lightning ran on 2026-11-28; Amazon Ergo 1.0 ran on 2026-12-01; MiniMax M4 ran on 2026-12-03; Qwen 4 35B A3B ran on 2026-12-04; GPT-6.3 Astra ran on 2026-12-11."
 };

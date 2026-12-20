@@ -1,0 +1,22 @@
+{
+ "text": "When a truck crosses a suspension bridge, its weight does not travel straight down through the deck. The deck and its stiffening girders first spread that concentrated load over a length of the bridge. This spreading matters because a wheel load is small compared with the total force the bridge must carry, and because distributing it prevents any single connection from being overloaded. The bridge\u2019s own weight, along with wind, snow, and other forces, is handled by the same structural system.\n\nVertical suspender cables, usually called hangers, connect the deck at intervals to the two main cables. The deck pulls downward on each hanger, and the hanger responds with tension, meaning that it is stretched rather than compressed. Each hanger therefore passes its share of the deck load upward into a main cable. The stiffening girder also helps share uneven loads among neighboring hangers and limits bending and twisting of the roadway.\n\nThe main cables carry this load along their length by tension. Under a broadly uniform deck load, a main cable takes a curved, roughly parabolic shape. At every point, the cable\u2019s tension acts along its slope. Its horizontal component carries force toward the towers and anchorages, while its vertical component supports the hangers and the cable\u2019s own weight. Because the cable is flexible, it is especially efficient at carrying large forces in tension, but it must be held at its ends to preserve its shape.\n\nNear each tower, the main cable passes over a saddle, which allows it to change direction while remaining supported. The cable pulls down on the tower through this saddle, so the tower works mainly in compression. It delivers that force to a pier and then to foundations, which spread it into soil or rock. Towers can also experience bending and horizontal forces when traffic is uneven, or during wind and earthquakes, so their foundations must resist more than simple vertical weight.\n\nBeyond the towers, the cables continue down to anchorages at the ends of the bridge. At an anchorage, cable tension pulls upward and toward the main span. The anchorage resists that pull through its enormous weight, through embedded rock or soil anchors, or through a combination of these. Its foundation transfers the force into the ground. Thus, part of every deck load ultimately reaches the earth through the towers, and part through the anchorages.\n\nThe completed load path is therefore from the deck and stiffening girder into the hangers, then into the main cables, and finally through the towers and anchorages into the foundations and ground. The deck remains usable because the cables and towers hold it at the proper elevation, while joints and bearings allow small movements from temperature, traffic, and cable stretch. The system\u2019s safety depends not only on strength but also on controlling vibration, corrosion, and aerodynamic motion, since a flexible bridge must remain stable as well as supported.",
+ "reasoning_chars": 6855,
+ "usage": {
+  "prompt_tokens": 52,
+  "completion_tokens": 1991,
+  "total_tokens": 2043,
+  "prompt_tokens_details": {
+   "cached_tokens": 0
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 1416,
+   "image_tokens": 0,
+   "audio_tokens": 0
+  }
+ },
+ "finish": "stop",
+ "t_first_delta": 0.6180463996715844,
+ "t_first_content": 14.300120895728469,
+ "t_total": 17.501888713799417,
+ "cost": 0.000482208
+}

@@ -1,0 +1,22 @@
+{
+ "text": "When a vehicle drives onto a suspension bridge, its weight enters the deck, which acts as a stiffening girder rather than as a collection of independently hanging planks. The deck\u2019s own weight and the weight of vehicles are spread through its longitudinal girders and crossbeams. This stiffening distributes a concentrated wheel load over several suspension points and helps limit local bending and movement.\n\nAt those points, vertical suspender cables, or hangers, connect the deck to the main cables. The hangers are in tension: the deck pulls down on their lower ends, and their upper ends pull down on the main cables. Loads from the deck therefore enter the main cables as many downward forces, together with the cables\u2019 own weight.\n\nA main cable is flexible, so it cannot carry these loads by bending like a stiff beam. Instead, it develops tension and adopts a shape suited to the loading. Under a fairly uniform load per unit of horizontal distance, it settles close to a parabola. Along the cable, the horizontal component of tension is nearly constant, while the changing slope supplies vertical components. The cable\u2019s curvature allows the tensions on either side of each loaded segment to balance the downward pull of the hangers. Near midspan, where the cable is nearly flat, its tension is mostly horizontal; toward the towers, where it is steeper, more of the force is vertical.\n\nAt the towers, the cables pass over saddles, which guide them and transmit their forces into the tower structure. With the cable pulls on the two sides broadly balanced horizontally, each tower mainly receives a large downward resultant and carries it in compression. The tower is not primarily holding the bridge up by bending like a vertical beam; it is being squeezed. The compression continues through the tower legs and piers into foundations, which spread the force over a larger area of soil or rock or deliver it to deeper, stronger strata through piles or caissons.\n\nBeyond the towers, the side-span portions of the main cables continue down to anchorages. There the cable tension pulls inward and usually upward on the anchorage. A conventional gravity anchorage resists this with its enormous weight and with bearing and friction against the ground; a rock anchorage may instead use bonded bars or other anchors to fasten the cable force directly into competent rock. Thus the complete gravity-load path is deck to stiffening girder, to hangers in tension, to main cables in tension, and finally either down the towers in compression or into the anchorages, and from both into the foundations and surrounding ground. The bridge remains stable because these tension and compression forces balance one another, while the deck\u2019s stiffness controls local deflections and helps the structure respond safely to changing loads.",
+ "reasoning_chars": 7891,
+ "usage": {
+  "prompt_tokens": 52,
+  "completion_tokens": 2138,
+  "total_tokens": 2190,
+  "prompt_tokens_details": {
+   "cached_tokens": 0
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 1584,
+   "image_tokens": 0,
+   "audio_tokens": 0
+  }
+ },
+ "finish": "stop",
+ "t_first_delta": 0.6335954228416085,
+ "t_first_content": 11.18371505709365,
+ "t_total": 13.495778191834688,
+ "cost": 0.0005174880000000001
+}
