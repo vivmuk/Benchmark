@@ -8,16 +8,15 @@
   var money = function (v) { return v == null ? 'n/a' : '$' + (v < 0.01 ? v.toFixed(4) : v.toFixed(2)); };
   var num = function (v) { return v == null ? 'n/a' : Number(v).toLocaleString('en-US'); };
 
-  var PAGE = 6, MAX_LIVE = 5;
+  var PAGE = 6, MAX_LIVE = 3;
   var state = { tab: 'alpaca', labs: [], q: '', sort: null, shown: 0 };
-  var mounted = [];
   var FRESH_DAYS = 21;
 
   var TABS = {
     alpaca: {
       title: 'Alpaca walking',
       q: 'Can a model draw a believable walking alpaca in one shot?',
-      lede: 'One prompt, one attempt: an animated alpaca drawn in code. Every card below is the model\'s own HTML, running live.',
+      lede: 'One prompt, one attempt: an animated alpaca drawn in code. Every card below is the model\'s own HTML — the three nearest the middle of your view run live, the rest show a still frame.',
       how: 'The prompt asks for one self-contained HTML file drawing an alpaca in code, walking in a believable loop, in a small tasteful scene, filling 1280x720. Scoring is pairwise rather than absolute, because a 0-4 judgement moves between runs while a comparison does not: ' + (B.pairwise_pairs || 0) + ' head-to-head matchups across the field. In each matchup a vision judge sees both stills side by side and picks the better anatomy and the better craft, and Jev compares the two fact sheets - jointed legs, where the legs attach, ears, tail, detached parts, artifacts - and casts two more votes. A model\'s score is its smoothed win rate over the matchups it played. Measured cadence, smoothness and neck-to-body ratios stay on the card as diagnostics and do not vote.'
     },
     design: {
@@ -105,11 +104,16 @@
     return r.rest.length ? '<p class="notice">' + r.rest.length + ' of ' + r.n + ' models ' + (r.rest.length === 1 ? 'has' : 'have') + ' no score here: ' +
       r.rest.map(function (m) { return esc(m.name); }).join(', ') + '. They are listed at the end with the reason.</p>' : '';
   }
+  function brief(s) {
+    var i = s.indexOf('. '), b = i > 0 ? s.slice(0, i + 1) : s;
+    return b.length > 180 ? b.slice(0, 177).replace(/\s+\S*$/, '') + '…' : b;
+  }
   function head(t) {
     var order = ORDER.indexOf(state.tab) + 1;
-    return '<p class="eyebrow">Test ' + order + ' of ' + ORDER.length + ' · ' + esc(t.title) + '</p><h1>' + t.q + '</h1><p class="lede">' + t.lede + '</p>' +
+    return '<header class="hero"><p class="eyebrow">Test ' + order + ' of ' + ORDER.length + ' · ' + esc(t.title) + '</p><h1>' + t.q + '</h1><p class="lede">' + t.lede + '</p>' +
+      '<div class="howwrap"><p class="howbrief">' + brief(t.how) + '</p>' +
       '<details class="how"><summary>How this is scored</summary><p>' + t.how + '</p>' +
-      (B.judge_note ? '<p>' + B.judge_note + '</p>' : '') + '</details>';
+      (B.judge_note ? '<p>' + B.judge_note + '</p>' : '') + '</details></div></header>';
   }
 
   function scopedModels() { return state.tab === 'speedlab' && window.SPEEDLAB ? window.SPEEDLAB.models : B.models; }
@@ -145,7 +149,9 @@
     if (!d.criteria) return '';
     var max = d.scale || 10;
     return '<div class="crit">' + Object.keys(d.criteria).map(function (k) {
-      return '<span>' + k + ' <b>' + d.criteria[k] + '</b><small>/' + max + '</small></span>';
+      var f = d.criteria[k] / max;
+      var lvl = f >= 0.95 ? 'hi' : f < 0.55 ? 'lo' : 'mid';
+      return '<span class="c-' + lvl + '">' + k + ' <b>' + d.criteria[k] + '</b><small>/' + max + '</small></span>';
     }).join('') + '</div>';
   }
   function why(d) {
@@ -168,7 +174,8 @@
     var src = 'out/alpaca/' + m.id + '.html';
     return '<article class="card"><div class="top">' + who(m) + '<span class="rank">#' + (i + 1) + '</span></div>' +
       '<div class="frame"><img class="poster" src="img/alpaca/' + m.id + '.jpg" loading="lazy" decoding="async" alt="">' +
-      '<iframe data-src="' + src + '" sandbox="allow-scripts" loading="lazy" title="' + esc(m.name) + ' alpaca"></iframe>' +
+      '<iframe data-src="' + src + '" sandbox="allow-scripts" title="' + esc(m.name) + ' alpaca"></iframe>' +
+      '<span class="live">LIVE</span>' +
       '<button data-open="' + src + '" data-name="' + esc(m.name) + '" aria-label="Open ' + esc(m.name) + ' output"></button><span class="hint">Open live</span></div>' +
       gauge(d) + '<div class="meta">' + crit(d) + why(d) + note(d) +
       '<div class="stats">' + num(d.out_tokens) + ' tok · <span class="cost">' + money(d.cost) + '</span> · ' + d.seconds + 's' +
@@ -177,7 +184,7 @@
   function cardDesign(m, d, i) {
     var src = 'out/design/' + m.id + '.html';
     return '<article class="card"><div class="top">' + who(m) + '<span class="rank">#' + (i + 1) + '</span></div>' +
-      '<div class="frame"><img src="img/design/' + m.id + '.jpg" loading="lazy" decoding="async" alt="' + esc(m.name) + ' landing page">' +
+      '<div class="frame"><img src="img/design/thumb/' + m.id + '.jpg" loading="lazy" decoding="async" width="760" height="428" alt="' + esc(m.name) + ' landing page">' +
       '<button data-open="' + src + '" data-name="' + esc(m.name) + '" aria-label="Open ' + esc(m.name) + ' output"></button><span class="hint">Open live</span></div>' +
       gauge(d) + '<div class="meta">' + crit(d) + why(d) + note(d) +
       '<div class="stats">' + num(d.out_tokens) + ' tok · <span class="cost">' + money(d.cost) + '</span> · ' + d.seconds + 's' +
@@ -185,8 +192,8 @@
   }
   function cardRecreate(m, d, i) {
     return '<article class="card"><div class="top">' + who(m) + '<span class="rank">#' + (i + 1) + '</span></div>' +
-      '<div class="pair"><figure><img src="img/source.jpg" loading="lazy" alt="Original"><figcaption>Original</figcaption></figure>' +
-      '<figure><img src="img/recon/' + m.id + '.jpg" loading="lazy" alt="Recreation by ' + esc(m.name) + '"><figcaption>Model</figcaption></figure></div>' +
+      '<div class="pair"><figure><img src="img/source-thumb.jpg" loading="lazy" alt="Original"><figcaption>Original</figcaption></figure>' +
+      '<figure><img src="img/recon/thumb/' + m.id + '.jpg" loading="lazy" alt="Recreation by ' + esc(m.name) + '"><figcaption>Model</figcaption></figure></div>' +
       gauge(d) + '<div class="meta">' + crit(d) + note(d) + '<details class="p"><summary>Prompt the model wrote</summary><p>' + esc(d.prompt) + '</p></details></div></article>';
   }
   function failCard(m, d) {
@@ -207,10 +214,10 @@
     return h + '<p class="shown" id="shown"></p><div class="grid" id="grid"></div>' + notice(r) + '<div class="more-wrap" id="morewrap"></div>';
   }
 
-  function appendPage() {
+  function appendPage(count) {
     var key = state.tab, r = sorted(key), grid = document.getElementById('grid');
     if (!grid) return;
-    var slice = r.ok.slice(state.shown, state.shown + PAGE);
+    var slice = r.ok.slice(state.shown, state.shown + (count || PAGE));
     if (state.shown === 0 && r.ok.length === 0) {
       grid.innerHTML = '<p class="empty">Nothing matches this filter.</p>';
     } else {
@@ -223,11 +230,11 @@
     var shown = document.getElementById('shown');
     if (shown) {
       shown.textContent = 'Showing ' + Math.min(state.shown, r.ok.length) + ' of ' + r.ok.length + ' scored' +
-        (r.rest.length ? ' · ' + r.rest.length + ' without a score' : '') + ' · sorted by ' +
-        (SORTS[key].filter(function (s) { return s[0] === r.mode; })[0] || ['', 'score'])[1].toLowerCase();
+        (r.rest.length ? ' · ' + r.rest.length + ' without a score' : '');
     }
     var wrap = document.getElementById('morewrap'), left = r.ok.length - state.shown;
-    if (wrap) wrap.innerHTML = left > 0 ? '<button class="more" id="moreBtn">Show ' + Math.min(PAGE, left) + ' more <small>' + left + ' left</small></button>' : '';
+    if (wrap) wrap.innerHTML = left > 0 ? '<button class="more" id="moreBtn">Show ' + Math.min(PAGE, left) + ' more <small>' + left + ' left</small></button>' +
+      (left > PAGE ? '<button class="more ghost" id="allBtn">Show all ' + r.ok.length + '</button>' : '') : '';
     fit(); lazyFrames();
   }
 
@@ -357,26 +364,55 @@
     return h;
   }
 
-  var frameObserver = null;
-  function unmountAll() { mounted.forEach(function (f) { f.removeAttribute('src'); }); mounted = []; }
-  function mount(f) {
+  var frameObserver = null, visibleFrames = [];
+
+  function frameOf(f) { return f && f.closest ? f.closest('.frame') : null; }
+  function evictFrame(f) {
+    if (!f) return;
+    if (f.getAttribute('src')) f.removeAttribute('src');
+    f.classList.remove('ready');
+    var fr = frameOf(f);
+    if (fr) fr.classList.remove('is-live');
+  }
+  function mountFrame(f) {
     if (!f || f.getAttribute('src')) return;
+    f.addEventListener('load', function () { f.classList.add('ready'); }, { once: true });
     f.src = f.dataset.src;
-    mounted.push(f);
-    while (mounted.length > MAX_LIVE) { var old = mounted.shift(); if (old !== f) old.removeAttribute('src'); }
+    var fr = frameOf(f);
+    if (fr) fr.classList.add('is-live');
+  }
+  function unmountAll() {
+    if (frameObserver) { frameObserver.disconnect(); frameObserver = null; }
+    visibleFrames = [];
+    document.querySelectorAll('.frame iframe').forEach(evictFrame);
+  }
+  function syncFrames() {
+    // keep at most MAX_LIVE documents alive: the frames nearest the viewport centre win,
+    // every other one drops back to its poster and can be re-mounted when it scrolls in again
+    var vh = window.innerHeight || document.documentElement.clientHeight;
+    var keep = visibleFrames.slice().sort(function (a, b) {
+      var ra = a.getBoundingClientRect(), rb = b.getBoundingClientRect();
+      return Math.abs(ra.top + ra.height / 2 - vh / 2) - Math.abs(rb.top + rb.height / 2 - vh / 2);
+    }).slice(0, MAX_LIVE).map(function (el) { return el.querySelector('iframe[data-src]'); }).filter(Boolean);
+    document.querySelectorAll('.frame iframe[data-src]').forEach(function (f) {
+      if (keep.indexOf(f) < 0) evictFrame(f);
+    });
+    keep.forEach(mountFrame);
   }
   function lazyFrames() {
     if (frameObserver) frameObserver.disconnect();
-    var frames = document.querySelectorAll('iframe[data-src]');
-    if (!('IntersectionObserver' in window)) { frames.forEach(mount); return; }
+    visibleFrames = [];
+    var frames = document.querySelectorAll('.frame');
+    if (!('IntersectionObserver' in window)) { frames.forEach(function (el) { mountFrame(el.querySelector('iframe[data-src]')); }); return; }
     frameObserver = new IntersectionObserver(function (entries) {
       entries.forEach(function (en) {
-        if (!en.isIntersecting) return;
-        mount(en.target.querySelector('iframe[data-src]'));
-        frameObserver.unobserve(en.target);
+        var i = visibleFrames.indexOf(en.target);
+        if (en.isIntersecting) { if (i < 0) visibleFrames.push(en.target); }
+        else if (i >= 0) visibleFrames.splice(i, 1);
       });
-    }, { rootMargin: '700px 0px' });
-    document.querySelectorAll('.frame').forEach(function (el) { frameObserver.observe(el); });
+      syncFrames();
+    }, { rootMargin: '80px 0px' });
+    frames.forEach(function (el) { frameObserver.observe(el); });
   }
   function fit() {
     document.querySelectorAll('.frame iframe').forEach(function (f) {
@@ -439,6 +475,7 @@
       if (p) { p.classList.remove('open'); var b = document.getElementById('pickerBtn'); if (b) b.setAttribute('aria-expanded', 'false'); }
     }
     if (e.target.closest('#moreBtn')) { appendPage(); return; }
+    if (e.target.closest('#allBtn')) { appendPage(1e4); return; }
 
     var o = e.target.closest('[data-open]');
     if (o) {
@@ -489,9 +526,6 @@
     good.concat(bad).forEach(function (r) { tb.appendChild(r); });
   });
 
-  document.addEventListener('load', function (e) {
-    if (e.target && e.target.tagName === 'IFRAME') e.target.classList.add('ready');
-  }, true);
   document.addEventListener('keydown', function (e) {
     if (e.key === 'Escape') {
       close();
@@ -508,6 +542,11 @@
   window.addEventListener('resize', fit);
 
   document.getElementById('foot').textContent = 'Run ' + B.generated + ' through the Venice API. One scored attempt per model per test, nothing cherry-picked. Contestant calls cost $' + B.contestant_spend + '.' + (B.run_note ? ' ' + B.run_note : '');
+
+  var hdr = document.querySelector('.hdr');
+  function setHeaderVar() { if (hdr) document.documentElement.style.setProperty('--hh', hdr.offsetHeight + 'px'); }
+  window.addEventListener('resize', setHeaderVar);
+  setHeaderVar();
 
   var first = readHash();
   if (search) search.value = state.q;

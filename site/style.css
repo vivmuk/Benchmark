@@ -259,3 +259,47 @@ h1{font-size:clamp(24px,3vw,32px)}
 .tbl.sl{min-width:1080px}
 .tbl.sl th,.tbl.sl td{padding:9px 10px}
 .tbl.sl .idx{white-space:nowrap}
+
+
+/* ---------- performance + interaction pass ---------- */
+/* hero: title left, "How this is scored" becomes a panel on the right (stacks on small screens) */
+@media (min-width:980px){
+  .hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(280px,340px);column-gap:36px;align-items:start}
+  .hero .eyebrow{grid-column:1;grid-row:1}
+  .hero h1{grid-column:1;grid-row:2}
+  .hero .lede{grid-column:1;grid-row:3;margin-bottom:4px}
+  .hero .howwrap{grid-column:2;grid-row:1 / span 3;margin:2px 0 0;padding:12px 15px;align-self:start;
+    border:1px solid var(--line);border-radius:var(--r);background:var(--surface)}
+  .hero .howwrap:has(details[open]){grid-column:1 / -1;grid-row:4;margin-top:10px}
+  .hero .howwrap .how{margin:8px 0 0;padding:0;border:0;background:none}
+  .hero .howwrap p{max-width:78ch}
+}
+/* filter + sort stay reachable while scrolling the list */
+.toolbar{position:sticky;top:var(--hh,96px);z-index:22;background:#fff}
+/* criteria chips: weak dimensions are tinted, strong ones get a light green tick tint */
+.crit span.c-lo{background:#FFF3EA;border-color:#F5D3BE}
+.crit span.c-lo b{color:#9C3B12}
+.crit span.c-hi{background:#EEF8F2;border-color:#C9E6D6}
+.crit span.c-hi b{color:#0F7A54}
+/* disclosure marker on cards: same chevron as the header's how details */
+details.p summary{list-style:none;display:flex;align-items:center;gap:8px}
+details.p summary::-webkit-details-marker{display:none}
+details.p summary::after{content:"⌄";margin-left:auto;color:var(--faint);transition:transform .2s var(--ease)}
+details.p[open] summary::after{transform:rotate(180deg)}
+/* the live badge on a mounted preview */
+.frame .live{position:absolute;left:8px;top:8px;z-index:3;display:none;align-items:center;gap:5px;
+  font:700 9px var(--mono);letter-spacing:.1em;color:#fff;background:rgba(11,18,32,.72);border-radius:4px;padding:3px 6px}
+.frame .live::before{content:"";width:5px;height:5px;border-radius:50%;background:#4ADE80}
+.frame.is-live .live{display:inline-flex}
+/* money is data, not a link */
+.cost{color:var(--ink);font-weight:600}
+.picker-btn::after{content:"▾";font-size:10px;color:var(--muted);display:inline-block;transition:transform .18s var(--ease)}
+.picker-btn[aria-expanded=true]::after{transform:rotate(180deg)}
+.more-wrap{gap:10px}
+.more.ghost{background:#fff;color:var(--ink)}
+.more.ghost:hover{background:var(--surface);opacity:1}
+h1{text-wrap:balance}
+.howbrief{margin:0;color:var(--muted);font-size:12.5px;line-height:1.5}
+@media (max-width:979px){.howbrief{display:none}}
+.toolbar{box-shadow:0 8px 12px -10px rgba(11,18,32,.16)}
+@media (max-width:720px){.grp-label{display:none}}
