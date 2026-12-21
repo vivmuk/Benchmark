@@ -22,6 +22,7 @@ MIME = {
     ".css": "text/css; charset=utf-8", ".json": "application/json",
     ".svg": "image/svg+xml", ".jpg": "image/jpeg", ".jpeg": "image/jpeg",
     ".png": "image/png", ".webp": "image/webp", ".ico": "image/x-icon",
+    ".woff2": "font/woff2", ".woff": "font/woff",
     ".txt": "text/plain; charset=utf-8",
 }
 # path -> (mtime_ns, size, raw bytes, gzipped bytes or None)
