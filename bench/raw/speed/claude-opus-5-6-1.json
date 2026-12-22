@@ -1,0 +1,17 @@
+{
+ "text": "When a truck rolls onto a suspension bridge, its weight begins a journey that passes through nearly every part of the structure before it reaches the earth. The first element to feel it is the deck, the roadway surface and the framework beneath it. The deck is not strong enough to span the whole gap by itself, and it does not need to be. It only has to carry the load a short distance, bending slightly as it does so, to the nearest points of support along its edges.\n\nThose supports are the hangers, the slender vertical cables that rise from the deck at regular intervals. Each one is pulled taut by the portion of the deck it holds, along with whatever traffic happens to be nearby. A stiffening truss or box girder running along the deck helps here, spreading a concentrated load such as a heavy truck across several hangers rather than letting one take it all. This stiffness also keeps the roadway from rippling under moving traffic or twisting in the wind.\n\nThe hangers pass their pull upward to the main cables, the great sweeping curves that give the bridge its shape. A cable has almost no resistance to bending, so it can carry load only by being stretched. Hung with weight spread evenly along the roadway, it settles naturally into something very close to a parabola, a shape in which every part of it is in pure tension. This is an efficient way to use steel, because the whole cross section works equally hard and there is no risk of buckling. It is the reason suspension bridges can cross distances that no other type can match.\n\nAt each tower the main cable passes over a saddle, and here the forces divide. The cable pulls downward on both sides of the tower, and these downward pulls add together, pressing on the tower top. The horizontal pulls act in opposite directions, one toward the middle of the span and the other toward the shore, and they largely cancel out. The tower is therefore left acting mainly as a column in compression, carrying the vertical load down through its legs to a foundation that spreads it into bedrock or firm soil.\n\nThe horizontal pull has not disappeared, however. It continues along the cable, down the far side of the tower to the anchorage at the end of the bridge. There the cable splays into its separate strands, which are fixed into a massive block of concrete or directly into rock. The anchorage must resist being dragged toward the river and lifted out of the ground, and it does so through its sheer weight, its friction against the soil, or its grip on the surrounding rock. The shallower the sag of the cable, the greater this pull becomes, which is why designers balance tower height against the size of the anchorages.\n\nSo the weight of the truck travels from deck to hanger, from hanger to cable, and from cable to towers and anchorages, changing from bending to tension to compression along the way, until the ground itself pushes and pulls back and holds everything still.",
+ "reasoning_chars": 0,
+ "usage": {
+  "prompt_tokens": 61,
+  "completion_tokens": 881,
+  "total_tokens": 942,
+  "prompt_tokens_details": {
+   "cached_tokens": 0
+  }
+ },
+ "finish": "stop",
+ "t_first_delta": 0.5195333347655833,
+ "t_first_content": 0.5195338008925319,
+ "t_total": 8.675549324136227,
+ "cost": 0.017864
+}

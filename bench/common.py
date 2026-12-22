@@ -46,6 +46,8 @@ MODELS = [
     "mistral-5-flash",
     "mistral-5-nano",
     "muse-glimmer-1-5",
+    "claude-sonnet-5-6",
+    "claude-opus-5-6",
 ]
 ICONS = [("qwen", "qwen-color"), ("gemini", "gemini-color"), ("glm", "zai"), ("claude", "claude-color"),
          ("deepseek", "deepseek-color"), ("openai", "openai"), ("kimi", "kimi-color"),

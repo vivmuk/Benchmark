@@ -1,0 +1,106 @@
+{
+ "rubric": "v13",
+ "median": {
+  "anatomy": 2,
+  "craft": 4,
+  "pace": 1,
+  "smoothness": 4
+ },
+ "rationale": {
+  "anatomy": "joints 2/4, chest and rump; level 2.02",
+  "craft": "level 3.86; none",
+  "pace": "0.0 cycles/s (confidence 0.15), 12.51% change per frame",
+  "smoothness": "frame change [12.71, 11.6, 12.97], spread 0.11",
+  "proportions": "neck 1.14, head 0.48, leg/depth 1.24 (diagnostic, not scored)"
+ },
+ "judges_used": 2,
+ "captioner": "openai-gpt-6-sol",
+ "observations": {
+  "description": "A cream-colored alpaca walks in place as mountains, clouds and flowers move behind it.",
+  "parts": {
+   "legs_visible": 4,
+   "legs_with_visible_joint": 2,
+   "leg_attachment": "chest_and_rump",
+   "ears": "upright_banana",
+   "tail_visible": true,
+   "detached_parts": false,
+   "notes": "A small fluffy tail is visible behind the rump."
+  },
+  "points": {
+   "chest": [
+    599,
+    632
+   ],
+   "rump": [
+    377,
+    590
+   ],
+   "neck_base": [
+    547,
+    516
+   ],
+   "poll": [
+    596,
+    283
+   ],
+   "muzzle": [
+    651,
+    359
+   ],
+   "belly": [
+    479,
+    725
+   ],
+   "ground": [
+    395,
+    844
+   ]
+  },
+  "gait": {
+   "feet_planted": true,
+   "sliding_or_popping": true,
+   "legs_change_between_frames": true,
+   "notes": "The legs change angles and a forehoof lifts; hooves touching the ground stay near the same screen positions while the ground moves behind them."
+  },
+  "craft": {
+   "seams_or_stray_shapes": false,
+   "inconsistent_light": false,
+   "clipped_elements": false,
+   "contact_shadow": true,
+   "notes": "none"
+  }
+ },
+ "ratios": {
+  "body_len": 225.9,
+  "neck_len": 238.1,
+  "head_len": 93.8,
+  "leg_len": 130,
+  "neck_body": 1.136,
+  "head_body": 0.485,
+  "leg_depth": 1.244
+ },
+ "smoothness": {
+  "changed": [
+   12.71,
+   11.6,
+   12.97
+  ],
+  "mean": 12.43,
+  "spread": 0.11,
+  "score": 4
+ },
+ "pace": {
+  "cadence": 0.0,
+  "strength": 0.15,
+  "mean_change": 12.51,
+  "score": 1
+ },
+ "motion": {
+  "mean": 5.77,
+  "changed_pct": 12.97,
+  "leg_pct": 22.26
+ },
+ "verdict": {
+  "jev+openai-gpt-6-sol": "A cream-colored alpaca walks in place as mountains, clouds and flowers move behind it."
+ }
+}

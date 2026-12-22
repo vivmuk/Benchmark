@@ -1,0 +1,106 @@
+{
+ "rubric": "v13",
+ "median": {
+  "anatomy": 3,
+  "craft": 4,
+  "pace": 1,
+  "smoothness": 4
+ },
+ "rationale": {
+  "anatomy": "joints 3/4, chest and rump; level 2.91",
+  "craft": "level 3.92; none",
+  "pace": "3.33 cycles/s (confidence 0.47), 14.58% change per frame",
+  "smoothness": "frame change [14.22, 15.04, 15.48], spread 0.08",
+  "proportions": "neck 1.49, head 0.55, leg/depth 2.09 (diagnostic, not scored)"
+ },
+ "judges_used": 2,
+ "captioner": "openai-gpt-6-sol",
+ "observations": {
+  "description": "A cream-colored alpaca walks to the right along a path with mountains and flowers behind it.",
+  "parts": {
+   "legs_visible": 4,
+   "legs_with_visible_joint": 3,
+   "leg_attachment": "chest_and_rump",
+   "ears": "small_pointed",
+   "tail_visible": true,
+   "detached_parts": false,
+   "notes": "A short tail is visible behind the rump."
+  },
+  "points": {
+   "chest": [
+    548,
+    606
+   ],
+   "rump": [
+    363,
+    576
+   ],
+   "neck_base": [
+    538,
+    486
+   ],
+   "poll": [
+    562,
+    252
+   ],
+   "muzzle": [
+    623,
+    326
+   ],
+   "belly": [
+    451,
+    677
+   ],
+   "ground": [
+    382,
+    858
+   ]
+  },
+  "gait": {
+   "feet_planted": true,
+   "sliding_or_popping": false,
+   "legs_change_between_frames": true,
+   "notes": "The legs alternate between planted and lifted positions, with bends visible during the steps."
+  },
+  "craft": {
+   "seams_or_stray_shapes": false,
+   "inconsistent_light": false,
+   "clipped_elements": false,
+   "contact_shadow": true,
+   "notes": "none"
+  }
+ },
+ "ratios": {
+  "body_len": 187.4,
+  "neck_len": 240.3,
+  "head_len": 95.9,
+  "leg_len": 185,
+  "neck_body": 1.49,
+  "head_body": 0.552,
+  "leg_depth": 2.086
+ },
+ "smoothness": {
+  "changed": [
+   14.22,
+   15.04,
+   15.48
+  ],
+  "mean": 14.91,
+  "spread": 0.08,
+  "score": 4
+ },
+ "pace": {
+  "cadence": 3.33,
+  "strength": 0.47,
+  "mean_change": 14.58,
+  "score": 1
+ },
+ "motion": {
+  "mean": 5.52,
+  "changed_pct": 15.48,
+  "leg_pct": 28.28
+ },
+ "verdict": {
+  "jev+openai-gpt-6-sol": "A cream-colored alpaca walks to the right along a path with mountains and flowers behind it."
+ }
+}

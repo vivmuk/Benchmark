@@ -1,0 +1,422 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Dune Line — The overnight train to Meridian</title>
+<style>
+:root{
+  --night:#0e0b1d;--night2:#16112b;--ink:#231a35;
+  --sand:#f3dfc1;--paper:#f7ecda;--muted:#b4a8c4;
+  --ember:#ff8a5c;--rose:#ff4f93;--cyan:#6ef3e2;
+  --line:rgba(243,223,193,.14);
+  --serif:"Iowan Old Style","Palatino Linotype",Palatino,"Book Antiqua",Georgia,serif;
+  --sans:"Avenir Next",Avenir,"Segoe UI",system-ui,-apple-system,sans-serif;
+  --mono:ui-monospace,"SF Mono",Menlo,Consolas,monospace;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:70px}
+body{background:var(--night);color:var(--sand);font:16px/1.65 var(--sans);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+:focus-visible{outline:2px solid var(--cyan);outline-offset:3px}
+.wrap{width:min(1140px,100% - 40px);margin-inline:auto}
+h1,h2,h3{font-family:var(--serif);font-weight:400;line-height:1.08;letter-spacing:-.015em}
+h2{font-size:clamp(34px,4.4vw,54px)}
+h2 em,h1 em{font-style:italic;color:var(--ember)}
+.eyebrow{font:600 11.5px/1 var(--mono);letter-spacing:.24em;text-transform:uppercase;color:var(--cyan);display:flex;align-items:center;gap:12px;margin-bottom:20px}
+.eyebrow::before{content:"";width:28px;height:1px;background:currentColor}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;padding:14px 24px;border-radius:99px;font:600 14px/1 var(--sans);letter-spacing:.02em;border:1px solid transparent;cursor:pointer;transition:transform .2s,box-shadow .2s,background .2s}
+.btn:hover{transform:translateY(-2px)}
+.primary{background:var(--ember);color:#1d0d14;box-shadow:0 8px 30px -8px rgba(255,138,92,.65)}
+.ghost{border-color:rgba(243,223,193,.35);color:var(--sand);background:rgba(14,11,29,.25)}
+.ghost:hover{background:rgba(243,223,193,.1)}
+
+/* nav */
+header{position:fixed;inset:0 0 auto;z-index:20;transition:background .3s,border-color .3s;border-bottom:1px solid transparent}
+header.solid,header.open{background:rgba(14,11,29,.92);backdrop-filter:blur(14px);border-color:var(--line)}
+nav{height:76px;display:flex;align-items:center;justify-content:space-between}
+.logo{display:flex;align-items:center;gap:11px;font:400 22px var(--serif);letter-spacing:.01em}
+.links{display:flex;gap:36px;list-style:none;font-size:14px;color:#e4d6ea}
+.links a:hover{color:var(--cyan)}
+nav .btn{padding:11px 20px}
+.menu{display:none;background:none;border:1px solid var(--line);color:var(--sand);border-radius:8px;padding:8px 12px;font:13px var(--sans)}
+
+/* hero */
+.hero{position:relative;height:clamp(740px,100vh,900px);overflow:hidden}
+.scene{position:absolute;inset:0;width:100%;height:100%}
+.hero-copy{position:relative;padding-top:clamp(118px,15vh,156px)}
+h1{font-size:clamp(52px,7.3vw,96px);line-height:.98;margin-bottom:24px;text-shadow:0 2px 30px rgba(14,11,29,.5)}
+h1 span{display:block}
+.lede{max-width:440px;font-size:17.5px;color:#e9dcea;margin-bottom:30px}
+.actions{display:flex;gap:12px;flex-wrap:wrap}
+.tw{animation:tw 4s ease-in-out infinite}
+@keyframes tw{50%{opacity:.2}}
+.flicker{animation:fl 6s steps(1) infinite}
+@keyframes fl{0%,100%{opacity:1}48%{opacity:.35}50%{opacity:1}53%{opacity:.5}55%{opacity:1}}
+
+/* route */
+.route{position:relative;z-index:2;margin-top:-64px;background:rgba(27,20,48,.94);border:1px solid var(--line);border-radius:18px;padding:24px 34px;display:grid;grid-template-columns:repeat(4,1fr);box-shadow:0 30px 60px -20px #000}
+.stop{position:relative;padding-top:24px}
+.stop::before{content:"";position:absolute;top:4px;left:0;right:0;height:1px;background:linear-gradient(90deg,var(--ember),var(--rose))}
+.stop:last-child::before{display:none}
+.stop::after{content:"";position:absolute;top:0;left:0;width:9px;height:9px;border-radius:50%;background:var(--night);border:2px solid var(--ember)}
+.stop:last-child::after{background:var(--rose);border-color:var(--rose);box-shadow:0 0 14px var(--rose)}
+.stop b{display:block;font:400 20px var(--serif)}
+.stop small{font:12px var(--mono);color:var(--muted)}
+
+section{padding:128px 0 0}
+.head{display:flex;justify-content:space-between;align-items:end;gap:40px;margin-bottom:52px}
+.head p{max-width:390px;color:var(--muted)}
+
+/* features */
+.features{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.feature{border:1px solid var(--line);border-radius:200px 200px 16px 16px;overflow:hidden;background:var(--night2);transition:transform .3s,border-color .3s}
+.feature:hover{transform:translateY(-6px);border-color:rgba(255,138,92,.5)}
+.feature svg{display:block;width:100%;aspect-ratio:36/30}
+.feature div{padding:26px 28px 32px}
+.feature h3{font-size:28px;margin-bottom:10px}
+.feature p{color:var(--muted);font-size:15px}
+.feature small{display:block;margin-top:20px;padding-top:16px;border-top:1px solid var(--line);font:11.5px var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--ember)}
+
+/* timetable */
+.board{background:#090714;border:1px solid var(--line);border-radius:20px;overflow:hidden;box-shadow:0 40px 80px -40px rgba(255,79,147,.3)}
+.board-top{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;padding:18px 30px;border-bottom:1px solid var(--line);font:12px var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.toggle{display:flex;background:var(--night2);border-radius:99px;padding:4px}
+.toggle button{border:0;background:none;color:var(--muted);padding:8px 16px;border-radius:99px;font:600 12px var(--sans);cursor:pointer}
+.toggle button[aria-pressed=true]{background:var(--sand);color:var(--night)}
+table{width:100%;border-collapse:collapse;text-align:left}
+th{font:500 11px var(--mono);letter-spacing:.18em;text-transform:uppercase;color:#877b9c;padding:18px 14px 6px}
+td{padding:22px 14px;border-bottom:1px solid var(--line);vertical-align:middle}
+tr:last-child td{border:0}
+th:first-child,td:first-child{padding-left:30px}
+th:last-child,td:last-child{padding-right:30px;text-align:right}
+tbody tr:hover{background:rgba(243,223,193,.035)}
+.time{font:500 30px var(--mono);color:#ffc078;text-shadow:0 0 18px rgba(255,160,80,.35);letter-spacing:-.02em}
+.time sup{font-size:11px;color:var(--cyan);margin-left:4px}
+.name{font:400 21px var(--serif)}
+.sub{display:block;font:12px var(--sans);color:var(--muted)}
+.days{font:13px var(--mono)}
+.pick{border:1px solid rgba(243,223,193,.3);background:none;color:var(--sand);border-radius:99px;padding:9px 18px;font:600 13px var(--sans);cursor:pointer}
+.pick:hover,.pick.on{background:var(--cyan);border-color:var(--cyan);color:var(--night)}
+.status{padding:14px 30px;border-top:1px solid var(--line);font-size:13px;color:var(--cyan);background:var(--night2)}
+
+/* pricing */
+.tiers{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;align-items:stretch}
+.ticket{--bg:var(--paper);background:var(--bg);color:var(--ink);border-radius:18px;display:flex;flex-direction:column;position:relative}
+.ticket .top{padding:30px 30px 26px}
+.ticket h3{font-size:30px}
+.ticket .tag{font:600 11px var(--mono);letter-spacing:.18em;text-transform:uppercase;opacity:.65;display:block;margin-bottom:14px}
+.price{font:400 64px/1 var(--serif);margin-top:22px;letter-spacing:-.03em}
+.price sup{font-size:24px;vertical-align:26px;margin-right:3px}
+.price small{font:13px var(--sans);letter-spacing:0;opacity:.65;margin-left:8px}
+.tear{position:relative;border-top:2px dashed rgba(35,26,53,.25);margin:0 18px}
+.tear::before,.tear::after{content:"";position:absolute;width:28px;height:28px;border-radius:50%;background:var(--night);top:-15px;left:-32px}
+.tear::after{left:auto;right:-32px}
+.ticket ul{list-style:none;padding:26px 30px;flex:1;font-size:15px}
+.ticket li{padding:6px 0 6px 24px;position:relative}
+.ticket li::before{content:"✦";position:absolute;left:0;color:#c94f2c}
+.ticket .btn{margin:0 30px 30px;border-color:var(--ink)}
+.ticket .btn:hover{background:var(--ink);color:var(--paper)}
+.ticket.feat{--bg:#ff8a5c;box-shadow:0 30px 70px -25px rgba(255,138,92,.6);transform:translateY(-16px)}
+.ticket.feat li::before{color:var(--ink)}
+.ticket.feat .btn{background:var(--ink);color:var(--paper)}
+.badge{position:absolute;top:22px;right:22px;background:var(--ink);color:var(--sand);font:600 10.5px var(--mono);letter-spacing:.14em;text-transform:uppercase;padding:6px 10px;border-radius:99px}
+.note{text-align:center;color:var(--muted);font-size:13px;margin-top:24px}
+
+/* quote */
+.quote{display:grid;grid-template-columns:400px 1fr;gap:80px;align-items:center}
+.window{border-radius:120px;padding:14px;background:linear-gradient(145deg,#6b4b55,#2b1e38);box-shadow:0 30px 60px -25px #000}
+.window svg{display:block;width:100%;aspect-ratio:3/4;border-radius:108px}
+blockquote{font:italic 400 clamp(26px,3.1vw,39px)/1.34 var(--serif);letter-spacing:-.01em}
+blockquote::before{content:"“";display:block;font-size:110px;line-height:.7;color:var(--rose);font-style:normal}
+figcaption{margin-top:30px;display:flex;align-items:center;gap:16px;font-size:14px;color:var(--muted)}
+figcaption b{display:block;color:var(--sand);font-size:16px}
+.seal{width:50px;height:50px;border-radius:50%;border:1px solid var(--ember);display:grid;place-items:center;font:italic 19px var(--serif);color:var(--ember)}
+
+/* footer */
+footer{margin-top:130px;background:#090714;border-top:1px solid var(--line);position:relative}
+.cta{padding:80px 0;text-align:center;border-bottom:1px solid var(--line)}
+.cta h2{margin-bottom:28px}
+.foot{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:30px;padding:56px 0;font-size:14px;color:var(--muted)}
+.foot h4{color:var(--sand);font:600 11px var(--mono);letter-spacing:.18em;text-transform:uppercase;margin-bottom:14px}
+.foot a{display:block;padding:3px 0}
+.foot a:hover{color:var(--cyan)}
+.foot .logo{color:var(--sand);margin-bottom:12px}
+.legal{border-top:1px solid var(--line);padding:22px 0 30px;font:12px var(--mono);color:#7d7292}
+
+@media(max-width:900px){
+  .links{display:none;position:absolute;top:76px;left:0;right:0;flex-direction:column;gap:18px;padding:20px 24px 26px;background:rgba(14,11,29,.97)}
+  header.open .links{display:flex}
+  .menu{display:block}
+  nav>.btn{display:none}
+  .features,.tiers{grid-template-columns:1fr;max-width:440px;margin-inline:auto}
+  .ticket.feat{transform:none}
+  .head{display:block}.head p{margin-top:16px}
+  .quote{grid-template-columns:1fr;gap:44px}
+  .window{max-width:280px;margin-inline:auto;width:100%}
+  .foot{grid-template-columns:1fr 1fr}
+}
+@media(max-width:700px){
+  .hero{height:800px}
+  .route{grid-template-columns:1fr 1fr;gap:22px 0;padding:22px}
+  .stop:nth-child(2)::before{display:none}
+  section{padding-top:96px}
+  thead{display:none}
+  table,tbody,tr,td{display:block}
+  tr{display:grid;grid-template-columns:1fr 1fr;border-bottom:1px solid var(--line);padding:14px 20px;gap:10px}
+  td,td:first-child,td:last-child{padding:0;border:0}
+  td:nth-child(even){text-align:right}
+  td:first-child{grid-column:1/-1;text-align:left}
+  td:last-child{grid-column:1/-1}
+  .pick{width:100%}
+  .board-top,.status{padding-inline:20px}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+
+<header id="hdr">
+  <nav class="wrap" aria-label="Main">
+    <a href="#top" class="logo">
+      <svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true"><circle cx="17" cy="17" r="16" fill="none" stroke="#f3dfc1" stroke-opacity=".35"/><circle cx="21" cy="13" r="5" fill="#ff8a5c"/><path d="M2 24Q11 15 19 22T32 21Q28 32 17 33Q6 32 2 24Z" fill="#f3dfc1"/></svg>
+      Dune Line
+    </a>
+    <ul class="links">
+      <li><a href="#aboard">Aboard</a></li>
+      <li><a href="#timetable">Timetable</a></li>
+      <li><a href="#fares">Fares</a></li>
+      <li><a href="#stories">Stories</a></li>
+    </ul>
+    <a href="#fares" class="btn primary">Book a berth</a>
+    <button class="menu" aria-expanded="false">Menu</button>
+  </nav>
+</header>
+
+<main id="top">
+<div class="hero">
+  <svg class="scene" id="scene" viewBox="0 0 1440 820" preserveAspectRatio="xMidYMax slice" role="img" aria-label="A lit night train crossing moonlit dunes toward a neon city">
+    <defs>
+      <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0e0b1d"/><stop offset=".36" stop-color="#241844"/><stop offset=".57" stop-color="#6a2c63"/><stop offset=".69" stop-color="#d45a67"/><stop offset=".76" stop-color="#ffac74"/></linearGradient>
+      <radialGradient id="glow"><stop offset="0" stop-color="#ff4f93" stop-opacity=".75"/><stop offset="1" stop-color="#ff4f93" stop-opacity="0"/></radialGradient>
+      <radialGradient id="halo"><stop offset=".25" stop-color="#ffe6c4" stop-opacity=".35"/><stop offset="1" stop-color="#ffe6c4" stop-opacity="0"/></radialGradient>
+      <linearGradient id="d1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#b85264"/><stop offset="1" stop-color="#5d2a55"/></linearGradient>
+      <linearGradient id="d2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7a345a"/><stop offset="1" stop-color="#2d1840"/></linearGradient>
+      <linearGradient id="d3" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#33193d"/><stop offset="1" stop-color="#0e0b1d"/></linearGradient>
+      <linearGradient id="beam"><stop offset="0" stop-color="#ffe9b0" stop-opacity=".75"/><stop offset="1" stop-color="#ffe9b0" stop-opacity="0"/></linearGradient>
+      <linearGradient id="hull" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f7e3c8"/><stop offset="1" stop-color="#a97c80"/></linearGradient>
+    </defs>
+    <rect width="1440" height="820" fill="url(#sky)"/>
+    <g id="stars" fill="#fff4e2"></g>
+    <circle cx="1050" cy="205" r="150" fill="url(#halo)"/>
+    <circle cx="1050" cy="205" r="62" fill="#fbe5c4"/>
+    <g fill="#e8c7a8" opacity=".6"><circle cx="1028" cy="188" r="11"/><circle cx="1070" cy="225" r="16"/><circle cx="1072" cy="180" r="5"/></g>
+    <ellipse cx="1150" cy="575" rx="380" ry="200" fill="url(#glow)"/>
+    <g id="city"></g>
+    <path d="M0 565C170 505 300 535 450 580S730 620 900 596S1250 565 1440 600V820H0Z" fill="url(#d1)"/>
+    <path d="M0 640C180 585 330 590 520 645S860 690 1050 640S1320 590 1440 610V820H0Z" fill="url(#d2)"/>
+    <path d="M0 686H1440" stroke="#f3b08a" stroke-opacity=".55" stroke-width="2"/>
+    <path d="M0 691H1440" stroke="#160d27" stroke-width="7" stroke-dasharray="5 9"/>
+    <g id="train"></g>
+    <path d="M0 724C200 690 390 708 580 742S920 768 1100 728S1340 700 1440 715V820H0Z" fill="url(#d3)"/>
+    <path d="M0 724C200 690 390 708 580 742M1100 728C1240 698 1340 700 1440 715" fill="none" stroke="#ff8a5c" stroke-opacity=".45" stroke-width="1.5"/>
+  </svg>
+  <div class="wrap hero-copy">
+    <p class="eyebrow">Qasr Amar → Meridian · 840 km overnight</p>
+    <h1><span>Sleep in sand.</span><span><em>Wake in neon.</em></span></h1>
+    <p class="lede">The Dune Line leaves at dusk, crosses the Great Erg under open stars, and sets you down in the electric heart of Meridian by breakfast.</p>
+    <div class="actions">
+      <a class="btn primary" href="#timetable">See tonight’s departures →</a>
+      <a class="btn ghost" href="#aboard">Step aboard</a>
+    </div>
+  </div>
+</div>
+
+<div class="wrap route" aria-label="Route">
+  <div class="stop"><b>Qasr Amar</b><small>km 0 · board at dusk</small></div>
+  <div class="stop"><b>Salt Wells</b><small>km 212 · tea halt</small></div>
+  <div class="stop"><b>The Glass Flats</b><small>km 498 · lights out</small></div>
+  <div class="stop"><b>Meridian</b><small>km 840 · city sunrise</small></div>
+</div>
+
+<section id="aboard" class="wrap">
+  <div class="head">
+    <div><p class="eyebrow">Aboard</p><h2>The night is<br><em>the destination.</em></h2></div>
+    <p>Eleven unhurried hours, designed around the things a flight can never give you: a real bed, a long dinner and a sky with nothing in it but stars.</p>
+  </div>
+  <div class="features">
+    <article class="feature">
+      <svg viewBox="0 0 360 300" aria-hidden="true"><rect width="360" height="300" fill="#2b1d4d"/><g id="domeStars" fill="#fff"></g><circle cx="248" cy="88" r="24" fill="#fbe5c4"/><circle cx="259" cy="80" r="22" fill="#2b1d4d"/><path d="M0 230Q90 160 190 225T360 200V300H0Z" fill="#a3466a"/><path d="M40 300V180C40 20 320 20 320 180V300M110 300C110 100 145 57 180 57S250 100 250 300M180 57V300M45 140H315" fill="none" stroke="#f3dfc1" stroke-opacity=".5" stroke-width="3"/><path d="M0 265H360V300H0Z" fill="#171029"/><path d="M128 265q0-38 26-38t20 38zM195 265h36v-22h-36z" fill="#171029"/><circle cx="213" cy="235" r="5" fill="#ffc078"/></svg>
+      <div><h3>The Star Car</h3><p>A glass-domed lounge with the lamps turned low. Our night guide traces constellations as the Erg rolls past.</p><small>Open from 22:00 till dawn</small></div>
+    </article>
+    <article class="feature">
+      <svg viewBox="0 0 360 300" aria-hidden="true"><rect width="360" height="300" fill="#8c3d5c"/><circle cx="180" cy="130" r="86" fill="#ff8a5c"/><path d="M0 212H360V300H0Z" fill="#f3dfc1"/><path d="M0 212H360" stroke="#231a35" stroke-width="5"/><path d="M112 170h96q-4 48-48 48t-48-48z" fill="#231a35"/><path d="M206 178q30-4 22 16t-30 12" fill="none" stroke="#231a35" stroke-width="8"/><path d="M142 154q-18-18 0-34t0-34M172 156q-18-18 0-34t0-34" fill="none" stroke="#f7ecda" stroke-width="4" stroke-linecap="round"/><path d="M96 222h130" stroke="#231a35" stroke-width="7" stroke-linecap="round"/><path d="M265 212v-60m-20 0h40l-9-30h-22z" fill="#6ef3e2" stroke="#231a35" stroke-width="4"/><g fill="#c94f2c"><circle cx="72" cy="208" r="10"/><circle cx="91" cy="210" r="8"/><circle cx="80" cy="197" r="8"/></g></svg>
+      <div><h3>The Saffron Table</h3><p>Slow-braised lamb, charred flatbread and cardamom coffee, cooked on board and served by lamplight.</p><small>Two seatings · 20:30 & 22:00</small></div>
+    </article>
+    <article class="feature">
+      <svg viewBox="0 0 360 300" aria-hidden="true"><rect width="360" height="300" fill="#1c2147"/><rect x="85" y="55" width="190" height="125" rx="50" fill="#f7a072"/><path d="M85 145q55-45 105-10t85-12v7q0 50-50 50h-90q-50 0-50-35z" fill="#763158"/><circle cx="222" cy="94" r="17" fill="#fbe5c4"/><rect x="85" y="55" width="190" height="125" rx="50" fill="none" stroke="#f3dfc1" stroke-width="7"/><path d="M60 40q45 70 8 170H38V40zM300 40q-45 70-8 170h30V40z" fill="#c94f72"/><path d="M40 40H320" stroke="#f3dfc1" stroke-width="5" stroke-linecap="round"/><rect x="35" y="222" width="290" height="46" rx="12" fill="#f3dfc1"/><rect x="52" y="202" width="72" height="30" rx="14" fill="#fff8ec"/><path d="M142 218H325v50H142q18-25 0-50z" fill="#ff8a5c"/><path d="M35 268H325V300H35z" fill="#3b2850"/></svg>
+      <div><h3>Quiet Berths</h3><p>Stone-washed linen, a window at pillow height and suspension tuned so the rails only ever rock you to sleep.</p><small>Wake-up tea at 05:45</small></div>
+    </article>
+  </div>
+</section>
+
+<section id="timetable" class="wrap">
+  <div class="head">
+    <div><p class="eyebrow">Timetable</p><h2>Four ways<br><em>into the dark.</em></h2></div>
+    <p>All times are local. Boarding opens 40 minutes before departure, with mint tea on the platform.</p>
+  </div>
+  <div class="board">
+    <div class="board-top">
+      <span id="dirLabel">Departures · Qasr Amar Central</span>
+      <div class="toggle" role="group" aria-label="Direction"><button aria-pressed="true" data-dir="0">To Meridian</button><button aria-pressed="false" data-dir="1">To Qasr Amar</button></div>
+    </div>
+    <table>
+      <thead><tr><th>Service</th><th>Departs</th><th>Arrives</th><th>Journey</th><th>Runs</th><th><span hidden>Select</span></th></tr></thead>
+      <tbody id="rows"></tbody>
+    </table>
+    <div class="status" id="status" aria-live="polite">● All services running on time tonight.</div>
+  </div>
+</section>
+
+<section id="fares" class="wrap">
+  <div class="head">
+    <div><p class="eyebrow">Fares</p><h2>Choose how you<br><em>cross the sand.</em></h2></div>
+    <p>One-way, per traveller. Free changes up to 24 hours before departure, on every ticket.</p>
+  </div>
+  <div class="tiers">
+    <article class="ticket">
+      <div class="top"><span class="tag">Class III</span><h3>Nomad Seat</h3><div class="price"><sup>$</sup>48<small>one way</small></div></div>
+      <div class="tear"></div>
+      <ul><li>Deep reclining seat</li><li>Wool blanket and eye mask</li><li>Star Car access after midnight</li><li>Café counter on board</li></ul>
+      <a href="#timetable" class="btn">Choose Nomad</a>
+    </article>
+    <article class="ticket feat">
+      <span class="badge">Most loved</span>
+      <div class="top"><span class="tag">Class II</span><h3>Dune Berth</h3><div class="price"><sup>$</sup>126<small>one way</small></div></div>
+      <div class="tear"></div>
+      <ul><li>Private two-berth cabin, shared fare</li><li>Linen bedding and window bunk</li><li>Dinner at the Saffron Table</li><li>Star Car access all night</li><li>Wake-up tea and pastry</li></ul>
+      <a href="#timetable" class="btn">Choose Berth</a>
+    </article>
+    <article class="ticket">
+      <div class="top"><span class="tag">Class I</span><h3>Mirage Suite</h3><div class="price"><sup>$</sup>310<small>one way</small></div></div>
+      <div class="tear"></div>
+      <ul><li>Double bed and private shower</li><li>Dinner served in your suite</li><li>Reserved dome seats</li><li>Car to your door in Meridian</li></ul>
+      <a href="#timetable" class="btn">Choose Suite</a>
+    </article>
+  </div>
+  <p class="note">Children under 6 travel free when sharing a berth.</p>
+</section>
+
+<section id="stories" class="wrap">
+  <figure class="quote">
+    <div class="window">
+      <svg viewBox="0 0 300 400" aria-hidden="true"><rect width="300" height="400" fill="url(#sky)"/><circle cx="92" cy="105" r="28" fill="#fbe5c4"/><g fill="#171029"><path d="M150 300V220h25v-45h22v60h14v-90l12-20 12 20v115h18v-70h27v110z"/></g><g stroke="#6ef3e2" stroke-width="3"><path d="M223 160v80"/><path d="M181 188v45" stroke="#ff4f93"/><path d="M261 205v50" stroke="#ff4f93"/></g><path d="M0 285Q90 240 180 292T300 280V400H0Z" fill="#8a3a5e"/><path d="M0 345Q110 295 210 345T300 335V400H0Z" fill="#2d1840"/><path d="M40 0L0 90V40L12 0zM100 0L0 220V180L80 0z" fill="#fff" opacity=".08"/></svg>
+    </div>
+    <div>
+      <blockquote>I fell asleep watching the moon keep pace with our carriage, and woke to the whole city switching off its signs for the morning. I’ve never arrived anywhere so gently.</blockquote>
+      <figcaption><span class="seal">NH</span><span><b>Nadia Haddar</b>Travel writer · Dune Berth, Car 4</span></figcaption>
+    </div>
+  </figure>
+</section>
+</main>
+
+<footer>
+  <div class="wrap cta">
+    <h2>The desert leaves <em>at dusk.</em></h2>
+    <a class="btn primary" href="#timetable">Find your departure →</a>
+  </div>
+  <div class="wrap foot">
+    <div><a href="#top" class="logo">Dune Line</a>The overnight railway between<br>Qasr Amar and Meridian.</div>
+    <div><h4>Journey</h4><a href="#aboard">Aboard</a><a href="#timetable">Timetable</a><a href="#fares">Fares</a></div>
+    <div><h4>Stations</h4>Qasr Amar Central<br>Salt Wells Halt<br>Meridian Terminus</div>
+    <div><h4>Ticket office</h4>Open daily 07:00–01:00<br>Platform 1, both terminals</div>
+  </div>
+  <div class="wrap legal">© Dune Line Railway · A fictional journey</div>
+</footer>
+
+<script>
+const NS='http://www.w3.org/2000/svg', $=s=>document.querySelector(s);
+function el(parent,tag,attrs){const e=document.createElementNS(NS,tag);for(const k in attrs)e.setAttribute(k,attrs[k]);parent.appendChild(e);return e}
+let seed=11;const rnd=()=>(seed=seed*16807%2147483647)/2147483647;
+
+for(let i=0;i<170;i++){
+  const s=el($('#stars'),'circle',{cx:rnd()*1440,cy:rnd()**1.5*430,r:rnd()<.94?rnd()*1.1+.3:2,opacity:rnd()*.6+.3});
+  if(i%6==0){s.classList.add('tw');s.style.animationDelay=rnd()*4+'s'}
+}
+for(let i=0;i<45;i++)el($('#domeStars'),'circle',{cx:rnd()*360,cy:rnd()*180,r:rnd()*1.5+.3});
+
+/* city */
+const city=$('#city');
+[[865,42,70],[902,35,125],[932,48,95],[976,30,190],[1004,52,140],[1052,38,230],[1086,58,165],[1140,34,285],[1172,50,200],[1220,44,250],[1262,56,150],[1315,32,205],[1345,55,115],[1398,46,80]].forEach(([x,w,h],i)=>{
+  const top=605-h;
+  el(city,'rect',{x,y:top,width:w,height:h+30,fill:i%2?'#1d1236':'#2b1746'});
+  for(let y=top+12;y<590;y+=13)for(let wx=x+6;wx<x+w-6;wx+=10)
+    if(rnd()<.32)el(city,'rect',{x:wx,y,width:3.5,height:5,fill:['#ffc078','#ffc078','#6ef3e2','#ff7fb0'][rnd()*4|0],opacity:.85});
+  if(i%3==0)el(city,'rect',{x,y:top,width:w,height:2.5,fill:i%2?'#6ef3e2':'#ff4f93'});
+});
+el(city,'path',{d:'M1157 320V268M1071 375V345',stroke:'#1d1236','stroke-width':3});
+el(city,'circle',{cx:1157,cy:267,r:3.5,fill:'#ff4f93',class:'tw'});
+[[1147,345,11,90,'#ff4f93'],[1233,385,10,70,'#6ef3e2'],[1016,488,9,55,'#6ef3e2']].forEach(([x,y,w,h,c])=>{
+  const g=el(city,'g',{class:'flicker'});
+  el(g,'rect',{x:x-4,y:y-4,width:w+8,height:h+8,rx:6,fill:c,opacity:.2});
+  el(g,'rect',{x,y,width:w,height:h,rx:3,fill:'none',stroke:c,'stroke-width':2});
+  for(let j=y+10;j<y+h-6;j+=13)el(g,'rect',{x:x+3,y:j,width:w-6,height:5,fill:c});
+});
+
+/* train */
+const train=$('#train');
+el(train,'path',{d:'M1010 665L1330 640V695L1010 674Z',fill:'url(#beam)'});
+for(let c=0;c<5;c++){
+  const x=70+c*158;
+  el(train,'rect',{x:x+150,y:652,width:10,height:26,fill:'#2a1b38'});
+  el(train,'rect',{x,y:640,width:152,height:42,rx:8,fill:'url(#hull)'});
+  el(train,'rect',{x:x+6,y:636,width:140,height:6,rx:3,fill:'#5c3655'});
+  for(let i=0;i<7;i++)el(train,'rect',{x:x+10+i*20,y:649,width:13,height:15,rx:4,fill:(c*7+i)%9==4?'#4a2d50':'#ffd58a',stroke:'#5c3655','stroke-width':1.5});
+  el(train,'rect',{x,y:670,width:152,height:4,fill:'#d9542f'});
+  if(c==2){
+    el(train,'path',{d:`M${x+18} 640Q${x+28} 615 ${x+55} 615H${x+97}Q${x+124} 615 ${x+134} 640Z`,fill:'#ffd58a',stroke:'#f7e3c8','stroke-width':3});
+    el(train,'path',{d:`M${x+50} 616V640M${x+76} 615V640M${x+102} 616V640`,stroke:'#8a5a68','stroke-width':2});
+  }
+}
+el(train,'path',{d:'M860 682V646Q860 636 872 636H940C978 638 1006 656 1018 674Q1022 682 1010 682Z',fill:'url(#hull)'});
+el(train,'path',{d:'M942 645Q968 648 984 661H942Z',fill:'#24163a'});
+el(train,'path',{d:'M860 670H1014L1017 674H860Z',fill:'#d9542f'});
+for(let i=0;i<3;i++)el(train,'rect',{x:874+i*20,y:648,width:13,height:14,rx:4,fill:'#ffd58a'});
+el(train,'circle',{cx:1008,cy:672,r:4,fill:'#fff6d5'});
+for(let c=0;c<6;c++)[18,36,112,130].forEach(o=>el(train,'circle',{cx:70+c*158+(c==5?o*.9:o),cy:682,r:6,fill:'#160d27'}));
+
+/* responsive crop */
+const mq=matchMedia('(max-width:700px)');
+const crop=()=>$('#scene').setAttribute('viewBox',mq.matches?'640 0 640 820':'0 0 1440 820');
+mq.addEventListener('change',crop);crop();
+
+/* timetable */
+const data=[
+ [['DL 01','The Amber','19:10','06:25','11h 15m','Daily'],['DL 03','The Lamplighter','20:45','07:50','11h 05m','Daily'],['DL 05','The Midnight','23:05','09:40','10h 35m','Sun – Thu'],['DL 07','The Last Lantern','00:30','11:05','10h 35m','Fri & Sat']],
+ [['DL 02','The Afterglow','18:40','05:55','11h 15m','Daily'],['DL 04','The Blue Hour','21:15','08:20','11h 05m','Daily'],['DL 06','The Night Owl','22:50','09:25','10h 35m','Sun – Thu'],['DL 08','The Homeward','00:10','10:45','10h 35m','Fri & Sat']]
+];
+function render(d){
+  $('#rows').innerHTML=data[d].map(([no,name,dep,arr,dur,days],i)=>`<tr><td><span class="name">${name}</span><span class="sub">${no}</span></td><td><span class="time">${dep}</span></td><td><span class="time">${arr}${i<3?'<sup>+1</sup>':''}</span></td><td class="days">${dur}</td><td class="days">${days}</td><td><button class="pick" aria-label="Select ${name}, ${dep}">Select</button></td></tr>`).join('');
+  $('#dirLabel').textContent='Departures · '+(d?'Meridian Terminus':'Qasr Amar Central');
+  $('#status').textContent='● All services running on time tonight.';
+}
+render(0);
+document.querySelectorAll('[data-dir]').forEach(b=>b.onclick=()=>{
+  document.querySelectorAll('[data-dir]').forEach(o=>o.setAttribute('aria-pressed',o===b));
+  render(+b.dataset.dir);
+});
+$('#rows').onclick=e=>{
+  const b=e.target.closest('.pick');if(!b)return;
+  document.querySelectorAll('.pick').forEach(o=>{o.classList.remove('on');o.textContent='Select'});
+  b.classList.add('on');b.textContent='Selected ✓';
+  $('#status').innerHTML=`● ${b.getAttribute('aria-label').replace('Select ','')} selected. <a href="#fares"><u>Now choose your fare →</u></a>`;
+};
+
+/* nav */
+const hdr=$('#hdr'),menu=$('.menu');
+addEventListener('scroll',()=>hdr.classList.toggle('solid',scrollY>30),{passive:true});
+menu.onclick=()=>menu.setAttribute('aria-expanded',hdr.classList.toggle('open'));
+document.querySelectorAll('.links a').forEach(a=>a.onclick=()=>{hdr.classList.remove('open');menu.setAttribute('aria-expanded',false)});
+</script>
+</body>
+</html>

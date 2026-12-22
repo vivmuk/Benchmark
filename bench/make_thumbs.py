@@ -57,8 +57,10 @@ def recon():
 def alpaca():
     n = 0
     for p in sorted((SITE / "img" / "alpaca").glob("*.jpg")):
-        im = Image.open(p).convert("RGB").resize((720, 405))
-        save(im, p, quality=80)
+        im = Image.open(p).convert("RGB")
+        if im.size == (720, 405):
+            continue  # already shrunk; do not re-encode a lossy file a second time
+        save(im.resize((720, 405)), p, quality=80)
         n += 1
     print("alpaca posters:", n)
 

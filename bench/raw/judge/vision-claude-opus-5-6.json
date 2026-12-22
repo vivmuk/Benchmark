@@ -1,0 +1,22 @@
+{
+ "gemini-3-1-pro-preview": {
+  "scores": {
+   "subjects": 9.0,
+   "layout": 8.0,
+   "colour": 7.0,
+   "style": 8.0,
+   "overall": 8.0
+  },
+  "note": "The recreation includes all main subjects in similar positions, but the architectural details of the city differ, the moon is full with a crescent shadow instead of just a crescent, and the lighting is slightly harsher."
+ },
+ "openai-gpt-6-sol": {
+  "scores": {
+   "subjects": 10,
+   "layout": 7.0,
+   "colour": 7.0,
+   "style": 6.0,
+   "overall": 6.0
+  },
+  "note": "All key elements are present and broadly placed alike, but the larger foreground figures and moon, shifted train, stronger beams, and sharper neon rendering make the recreation distinguishable."
+ }
+}

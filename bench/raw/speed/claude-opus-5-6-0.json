@@ -1,0 +1,17 @@
+{
+ "text": "When a truck rolls onto a suspension bridge, its weight begins a journey that passes through nearly every major part of the structure before it reaches the earth. The first element to feel it is the deck, the roadway itself, which acts as a beam spanning the short distances between its supports. The deck bends slightly under the wheels and passes the load sideways to stiffening girders or trusses running along its edges. These do an important secondary job: they spread a concentrated weight over a longer stretch of the bridge, so that no single point above has to carry the truck alone.\n\nFrom the edges of the deck, the load travels upward. This is the part that surprises many people, since we expect weight to move down. Vertical steel ropes or rods called hangers, or suspenders, connect the deck to the main cables overhead, and each hanger is pulled taut by the portion of deck it holds up. The hangers work purely in tension, like a string with a weight tied to its end, and they deliver their pull to the main cable at regular intervals along its length.\n\nThe main cables are the heart of the system. Each is made of thousands of high-strength steel wires bundled tightly together, and because a cable is flexible, it cannot resist bending in any meaningful way. Instead it adjusts its shape until every load on it can be balanced by tension alone. Under the fairly uniform weight of a deck, that shape is close to a parabola. The sag matters a great deal. A cable pulled nearly flat would need enormous tension to support the same weight, because only the vertical part of its slanted pull holds anything up. A deeper sag reduces the tension but requires taller towers, so designers typically settle on a sag of around a tenth of the main span.\n\nAt the towers, the cables pass over curved supports called saddles. Here the cable slopes downward on both sides, and the combined pull of the two sides presses down on the tower top. The horizontal components of the pulls largely cancel each other, leaving the tower to act mainly as a column in compression. It carries this force down through its legs to massive foundations, which spread it over bedrock or firm soil, sometimes by way of piles or caissons sunk deep beneath a riverbed.\n\nThe towers take most of the vertical load, but the cables are still pulling hard along their length, and that pull must be resisted somewhere. Beyond the towers, the cables descend to anchorages at each end of the bridge. Inside, the wires fan out into separate strands and are fastened to steel bars or frames embedded in huge blocks of concrete or tunnels cut into rock. The anchorage resists being dragged toward the river or lifted upward through its own weight, friction with the ground, and the strength of the surrounding rock.\n\nSo the truck's weight goes sideways through the deck, up the hangers, along the cables, and finally into the ground by two routes: pushed down through the towers and pulled against the anchorages.",
+ "reasoning_chars": 0,
+ "usage": {
+  "prompt_tokens": 61,
+  "completion_tokens": 914,
+  "total_tokens": 975,
+  "prompt_tokens_details": {
+   "cached_tokens": 0
+  }
+ },
+ "finish": "stop",
+ "t_first_delta": 0.7034501349553466,
+ "t_first_content": 0.7034506709314883,
+ "t_total": 9.067428637761623,
+ "cost": 0.018524
+}

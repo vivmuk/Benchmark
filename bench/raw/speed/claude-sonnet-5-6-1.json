@@ -1,0 +1,17 @@
+{
+ "text": "A suspension bridge works by turning the downward weight of its roadway into a pulling force, carrying that pull to the tops of tall towers and to massive anchorages, and then delivering everything into the earth. The path begins at the deck. When a truck rolls onto the span, its weight presses on the road surface, which passes it to the floor beams and stringers underneath. These usually sit within a stiffening structure, either a deep lattice truss or a shallow, hollow box girder shaped somewhat like an airplane wing. This stiffening element does not carry the load all the way to the towers. Its job is to spread a concentrated weight over a considerable length of deck, so that the structure above does not sag sharply at one spot, and to resist the twisting and rippling that wind can provoke.\n\nFrom the deck, the load moves upward into the hangers, also called suspenders. These are vertical or slightly inclined steel ropes or rods spaced at regular intervals along both sides of the roadway. Each one is in pure tension, holding up its own short segment of deck, and each transfers that pull to one of the main cables.\n\nThe main cables are the heart of the system. A large one is made of thousands of individual high-strength steel wires bundled and compacted into a single thick rope. A cable has almost no resistance to bending, so it responds to load by adjusting its shape until every part of it is in tension. Under the nearly uniform weight of a level deck, it settles into a curve very close to a parabola. The tension in the cable runs along the direction of the curve, which means it has both a horizontal part and a vertical part. The horizontal part stays essentially constant along the whole span, while the vertical part grows toward the towers, where the cable is steepest and its tension greatest. The amount of sag matters a great deal: a flatter cable must pull much harder to support the same weight, while a deeper one pulls less but requires taller towers.\n\nAt the top of each tower the cable rests in a curved steel seat called a saddle. Because the cable on both sides slopes downward away from the saddle, both sides pull down on the tower. Their horizontal pulls largely cancel each other, leaving mainly a large vertical force that squeezes the tower. Towers of steel or concrete are well suited to this compression, and they carry it down to foundations, often sunk deep through water and soft sediment to reach firm soil or bedrock.\n\nThe cables then continue down from the towers to the anchorages at each end. There the bundle is splayed into separate strands, each secured to steel fittings embedded in enormous concrete blocks or in tunnels cut into solid rock. The anchorage must resist the cable's full tension, which tries to drag it forward and lift it. A gravity anchorage does this through sheer weight and friction against the ground, while a rock anchorage grips the surrounding stone. In this way the weight of a passing truck ends up shared between the ground beneath the towers and the ground that holds the cable ends.",
+ "reasoning_chars": 0,
+ "usage": {
+  "prompt_tokens": 61,
+  "completion_tokens": 942,
+  "total_tokens": 1003,
+  "prompt_tokens_details": {
+   "cached_tokens": 0
+  }
+ },
+ "finish": "stop",
+ "t_first_delta": 0.5644846567884088,
+ "t_first_content": 0.5644855611026287,
+ "t_total": 7.2546486598439515,
+ "cost": 0.009542
+}

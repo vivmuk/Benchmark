@@ -1,0 +1,17 @@
+{
+ "text": "A suspension bridge works by turning the weight of its roadway into tension in steel cables and compression in towers and foundations. The path begins at the deck, the surface that carries traffic. When a truck drives onto it, the deck bends slightly and spreads that load along its length through a stiffening structure, usually a deep open truss or a hollow, streamlined steel box. This stiffness matters because a concentrated weight would otherwise make the cables sag sharply beneath it. By sharing the load among many neighboring supports, the girder or truss limits local deflection and also helps the bridge resist twisting and oscillating in wind.\n\nFrom the deck, the load passes upward into hangers, also called suspenders, which are vertical or sometimes inclined steel ropes or rods spaced at regular intervals. Each hanger is in pure tension, holding up its own short segment of deck much as a rope holds a bucket. At its upper end the hanger is attached to a clamp gripping one of the main cables, and there it delivers its share of the weight.\n\nThe main cables are the heart of the system. On large bridges each one consists of thousands of parallel high-strength wires compacted into a thick round bundle. A cable cannot resist bending, so it carries load by taking on a shape in which tension alone can balance the forces applied to it. Under its own weight it would form a catenary, but with the much heavier deck hung at even intervals it settles into something close to a parabola. At every hanger the cable changes direction by a small angle, and that change lets the tension on either side produce a net upward force equal to the downward pull of the hanger. The flatter the cable, the greater the tension needed to supply that lift, so a shallow sag saves tower height but demands more steel in the cables and stronger anchorages.\n\nThe cables drape over saddles at the tops of the towers. Because the cable pulls downward on both sides of each saddle, the horizontal components largely cancel while the vertical components add together. The tower therefore acts mainly as a column in compression, carrying this enormous downward force, along with its own weight, into piers or caissons that extend to firm soil or bedrock. There the load spreads into the ground over an area large enough to bear it.\n\nBeyond the towers, the cables descend to anchorages at each end of the bridge, where the bundles usually splay into separate strands fastened to steel fittings embedded deep in concrete or rock. Unlike a tower, an anchorage must resist a tremendous pull that is directed both inward and upward. A gravity anchorage does this with sheer mass, relying on its weight and the friction and bearing of the ground to keep it from lifting or sliding, while a tunnel anchorage grips solid rock. In this way every pound on the deck eventually reaches the earth, partly by pressing down through the towers and partly through the tension that the anchorages hold back.",
+ "reasoning_chars": 0,
+ "usage": {
+  "prompt_tokens": 61,
+  "completion_tokens": 912,
+  "total_tokens": 973,
+  "prompt_tokens_details": {
+   "cached_tokens": 0
+  }
+ },
+ "finish": "stop",
+ "t_first_delta": 0.6435080650262535,
+ "t_first_content": 0.6435086252167821,
+ "t_total": 6.735002948902547,
+ "cost": 0.009242
+}

@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Alpaca at Golden Hour</title>
+<style>
+  html,body{margin:0;padding:0;width:100%;height:100%;overflow:hidden;background:#2d2750}
+  svg{display:block;width:100vw;height:100vh}
+</style>
+</head>
+<body>
+<svg id="s" viewBox="0 0 1280 720" preserveAspectRatio="xMidYMid slice" role="img" aria-label="An alpaca walking in the mountains at sunset">
+<defs>
+  <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#3b3a78"/><stop offset=".35" stop-color="#8a6aa8"/>
+    <stop offset=".62" stop-color="#ee9a94"/><stop offset=".82" stop-color="#ffd09a"/><stop offset="1" stop-color="#ffe6b0"/>
+  </linearGradient>
+  <radialGradient id="glow"><stop offset="0" stop-color="#fff6d0" stop-opacity=".95"/><stop offset=".25" stop-color="#ffdc97" stop-opacity=".55"/><stop offset="1" stop-color="#ffb37a" stop-opacity="0"/></radialGradient>
+  <linearGradient id="m1" gradientUnits="userSpaceOnUse" x1="0" y1="190" x2="0" y2="500"><stop offset="0" stop-color="#77619c"/><stop offset="1" stop-color="#d99aa4"/></linearGradient>
+  <linearGradient id="m2" gradientUnits="userSpaceOnUse" x1="0" y1="340" x2="0" y2="580"><stop offset="0" stop-color="#76588a"/><stop offset="1" stop-color="#b9798a"/></linearGradient>
+  <linearGradient id="h1" gradientUnits="userSpaceOnUse" x1="0" y1="450" x2="0" y2="640"><stop offset="0" stop-color="#a97a68"/><stop offset="1" stop-color="#8a6a50"/></linearGradient>
+  <linearGradient id="gr" gradientUnits="userSpaceOnUse" x1="0" y1="560" x2="0" y2="720"><stop offset="0" stop-color="#c29a55"/><stop offset=".4" stop-color="#94713f"/><stop offset="1" stop-color="#4c3a31"/></linearGradient>
+  <linearGradient id="fleece" gradientUnits="userSpaceOnUse" x1="760" y1="170" x2="540" y2="530">
+    <stop offset="0" stop-color="#fffaf0"/><stop offset=".5" stop-color="#f6e6cd"/><stop offset="1" stop-color="#cfa98a"/>
+  </linearGradient>
+  <linearGradient id="face" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ecd3b4"/><stop offset="1" stop-color="#cda585"/></linearGradient>
+  <radialGradient id="shadow"><stop offset="0" stop-color="#2a1830" stop-opacity=".55"/><stop offset="1" stop-color="#2a1830" stop-opacity="0"/></radialGradient>
+  <radialGradient id="vig" cx=".5" cy=".48" r=".72"><stop offset=".6" stop-color="#1c1030" stop-opacity="0"/><stop offset="1" stop-color="#1c1030" stop-opacity=".48"/></radialGradient>
+</defs>
+
+<rect width="1280" height="720" fill="url(#sky)"/>
+<g id="stars" fill="#fff"></g>
+<circle cx="980" cy="300" r="260" fill="url(#glow)"/>
+<circle cx="980" cy="300" r="52" fill="#fff0c4"/>
+<g id="clouds"></g>
+<g id="far"></g>
+<g id="mid"></g>
+<g id="hills"></g>
+<path d="M0 578 Q320 562 640 574 T1280 570 V720 H0Z" fill="url(#gr)"/>
+<path d="M0 606 Q640 596 1280 606 V632 Q640 624 0 634Z" fill="#dcb878" opacity=".55"/>
+<g id="deco"></g>
+
+<ellipse id="shd" cx="650" cy="611" rx="215" ry="19" fill="url(#shadow)"/>
+
+<g transform="translate(640 612) scale(.94) translate(-640 -612)">
+  <g id="farLegs"></g>
+  <g id="alp">
+    <!-- rim light layer -->
+    <g fill="#ffd9a0" stroke="#ffd29a" stroke-width="6" stroke-linejoin="round">
+      <g><path class="tailP"/></g>
+      <path class="bodyP"/>
+      <g class="neckG"><path class="neckP"/></g>
+    </g>
+    <g class="tailW" fill="url(#fleece)"><g><path class="tailP"/></g></g>
+  </g>
+  <g id="nearLegs"></g>
+  <g id="alp2">
+    <path class="bodyP" fill="url(#fleece)"/>
+    <g id="curls" fill="none" stroke="#c59c7e" stroke-width="2.4" stroke-linecap="round" opacity=".55"></g>
+    <g class="neckG">
+      <path class="neckP" fill="url(#fleece)"/>
+      <g id="ncurls" fill="none" stroke="#c59c7e" stroke-width="2.2" stroke-linecap="round" opacity=".5"></g>
+      <!-- woven collar -->
+      <g>
+        <path d="M712 346 Q746 372 793 356 L791 379 Q746 397 706 368Z" fill="#c8385a"/>
+        <path d="M710 353 Q746 380 792 363" fill="none" stroke="#ffc54d" stroke-width="5"/>
+        <path d="M708 361 Q746 388 791 371" fill="none" stroke="#2f9c9a" stroke-width="5" stroke-dasharray="9 5"/>
+        <g id="tassel">
+          <path d="M768 384 v14" stroke="#7a2b49" stroke-width="3"/>
+          <circle cx="768" cy="401" r="8" fill="#ffc54d"/>
+          <path d="M761 404 L756 430 Q768 436 780 430 L775 404Z" fill="#d9466a"/>
+          <path d="M764 409 l-2 21 M769 409 v23 M773 409 l3 20" stroke="#a52d50" stroke-width="1.5"/>
+        </g>
+      </g>
+      <g id="head">
+        <path d="M741 190 C718 165 718 135 729 112 C747 128 763 156 764 185Z" fill="#c9a084" stroke="#ffd29a" stroke-width="2"/>
+        <path id="headfluff" fill="url(#fleece)" stroke="#ffd29a" stroke-width="3"/>
+        <path d="M766 196 C792 190 815 205 838 213 C853 220 853 241 840 250 C825 262 800 258 782 262 C762 262 750 235 752 218Z" fill="url(#face)"/>
+        <path d="M815 214 C835 212 851 223 848 237 C846 252 828 257 814 251 C804 238 805 222 815 214Z" fill="#f3e0c8"/>
+        <path d="M834 222 q7 -3 10 4" fill="none" stroke="#5b3a36" stroke-width="3.5" stroke-linecap="round"/>
+        <path d="M844 228 q-2 7 -7 10 m0 0 q-7 7 -18 4 m18 -4 q3 4 7 3" fill="none" stroke="#7a5048" stroke-width="2" stroke-linecap="round"/>
+        <ellipse cx="793" cy="237" rx="12" ry="7" fill="#e8847c" opacity=".35"/>
+        <g id="eye">
+          <ellipse cx="792" cy="216" rx="8.5" ry="9" fill="#2b1a22"/>
+          <circle cx="795" cy="212.500" r="3" fill="#fff"/><circle cx="789" cy="219.500" r="1.4" fill="#fff"/>
+        </g>
+        <path id="lid" d="M782 213 Q793 203 803 213 M801 210 l7 -4 M797 207 l5 -6" fill="none" stroke="#3b2428" stroke-width="2.6" stroke-linecap="round"/>
+        <path id="fringe" fill="url(#fleece)"/>
+        <path d="M758 178 q8 -8 16 -2 M750 194 q9 -7 17 0 M773 191 q7 -5 13 1" fill="none" stroke="#c59c7e" stroke-width="2.200" stroke-linecap="round" opacity=".6"/>
+        <g id="ear">
+          <path d="M760 178 C750 150 755 123 773 101 C786 122 790 154 782 181Z" fill="#f4e2c8" stroke="#ffd29a" stroke-width="2"/>
+          <path d="M767 170 C762 150 765 133 773 119 C779 135 781 154 776 171Z" fill="#d99a90"/>
+          <circle cx="762" cy="173" r="5" fill="#2f9c9a"/>
+          <path d="M758 176 q-9 10 -8 24 q8 3 13 -2 q-3 -12 1 -21Z" fill="#d9466a"/>
+        </g>
+      </g>
+    </g>
+  </g>
+</g>
+
+<g id="fore"></g>
+<g id="motes" fill="#ffefb8"></g>
+<rect width="1280" height="720" fill="url(#vig)" pointer-events="none"/>
+</svg>
+
+<script>
+(()=>{
+const NS='http://www.w3.org/2000/svg', $=id=>document.getElementById(id);
+const el=(tag,a,p)=>{const e=document.createElementNS(NS,tag);for(const k in a)e.setAttribute(k,a[k]);if(p)p.appendChild(e);return e};
+let seed=11;const R=(a=0,b=1)=>a+(b-a)*((seed=(seed*16807)%2147483647)/2147483647);
+const f=n=>n.toFixed(1);
+
+/* scalloped wool outline (points go clockwise) */
+function fluff(pts,step,bulge){
+  const out=[];
+  for(let i=0;i<pts.length;i++){
+    const a=pts[i],b=pts[(i+1)%pts.length],n=Math.max(1,Math.round(Math.hypot(b[0]-a[0],b[1]-a[1])/step));
+    for(let j=0;j<n;j++)out.push([a[0]+(b[0]-a[0])*j/n,a[1]+(b[1]-a[1])*j/n]);
+  }
+  let d=`M${f(out[0][0])} ${f(out[0][1])}`;
+  out.forEach((a,i)=>{
+    const b=out[(i+1)%out.length],dx=b[0]-a[0],dy=b[1]-a[1],l=Math.hypot(dx,dy)||1,k=bulge*R(.7,1.25);
+    d+=`Q${f((a[0]+b[0])/2+dy/l*k)} ${f((a[1]+b[1])/2-dx/l*k)} ${f(b[0])} ${f(b[1])}`;
+  });
+  return d+'Z';
+}
+const setAll=(cls,d)=>document.querySelectorAll('.'+cls).forEach(e=>e.setAttribute('d',d));
+setAll('bodyP',fluff([[478,398],[500,362],[545,343],[600,344],[655,354],[710,362],[750,392],[767,432],[750,472],[705,497],[650,498],[590,510],[535,501],[493,480],[472,440]],27,11));
+setAll('neckP',fluff([[680,372],[709,332],[721,285],[724,235],[737,204],[765,196],[789,217],[793,270],[791,330],[790,390],[774,447],[736,474],[692,446]],23,9));
+setAll('tailP',fluff([[503,372],[470,368],[447,388],[437,422],[444,450],[465,452],[480,425],[505,408]],19,9));
+$('headfluff').setAttribute('d',fluff([[733,190],[752,172],[782,174],[802,195],[800,208],[778,220],[772,250],[750,260],[730,235],[724,210]],17,7));
+$('fringe').setAttribute('d',fluff([[740,184],[752,167],[774,163],[795,175],[800,192],[787,197],[772,199],[762,206],[746,204]],14,7));
+
+function curl(p,x,y){const r=R(6,11);el('path',{d:`M${f(x-r)} ${f(y)}q${f(r*.2)} ${f(r)} ${f(r)} ${f(r*.8)}q${f(r)} ${f(-r*.1)} ${f(r*.9)} ${f(-r*.8)}`},p)}
+for(let row=0;row<5;row++)for(let c=0;c<8;c++){
+  const x=500+c*33+(row%2)*16+R(-7,7),y=373+row*27+R(-6,6);
+  if(((x-615)/138)**2+((y-425)/74)**2<1)curl($('curls'),x,y);
+}
+[[746,235],[752,268],[735,297],[767,300],[751,325],[773,336],[730,405],[758,420],[733,440],[765,395]].forEach(p=>curl($('ncurls'),p[0],p[1]));
+
+/* ---------- legs ---------- */
+const DUTY=.66,STRIDE=104,PERIOD=1.55,SPEED=STRIDE/(DUTY*PERIOD);
+function makeLeg(parent,hind,far,phase){
+  const g=el('g',{},parent);
+  const col=far?'#c4a089':'url(#fleece)';
+  const shin=el('path',{fill:far?'#b18c78':'#e3c6a6',stroke:far?'#b9917a':'#f8d3a4','stroke-width':2,'stroke-linejoin':'round'},g);
+  const hoof=el('g',{},g);
+  el('path',{d:'M-10 -5 Q0 -10 9 -5 L17 10 Q10 14 3 11 L1 7 L-2 12 L-12 11Z',fill:far?'#3d2a32':'#55393b'},hoof);
+  const wool=el('path',{fill:col},g);
+  return {hind,far,phase,shin,wool,hoof};
+}
+const legs=[
+  makeLeg($('farLegs'),true,true,.5), makeLeg($('farLegs'),false,true,.75),
+  makeLeg($('nearLegs'),true,false,0), makeLeg($('nearLegs'),false,false,.25)
+];
+/* stable wool shape in local coords, mapped along the leg */
+function updateLeg(L,t,bob){
+  const p=(t/PERIOD+L.phase)%1;
+  let x,lift=0,sw=0;
+  if(p<DUTY)x=STRIDE*(.5-p/DUTY);
+  else{
+    const u=(p-DUTY)/(1-DUTY),m=-(1-DUTY)/DUTY; /* hermite: matches ground speed at lift and touchdown */
+    const h=u*u*(3-2*u),h1=u*u*u-2*u*u+u,h2=u*u*u-u*u;
+    x=STRIDE*(-.5+h+m*(h1+h2));
+    sw=Math.sin(Math.PI*u); lift=(L.hind?27:33)*sw*sw*.4+(L.hind?27:33)*sw*.6;
+  }
+  const off=L.far?22:0;
+  const H=[(L.hind?522:712)+off,448+bob];
+  const F=[(L.hind?522:716)+off+x,(L.far?593:601)-lift];
+  const k=L.hind?.6:.55;
+  const K=[H[0]+(F[0]-H[0])*k+(L.hind?-24-9*sw:3+25*sw),H[1]+(F[1]-H[1])*k-(L.hind?0:5*sw)];
+  const nrm=(a,b)=>{const dx=b[0]-a[0],dy=b[1]-a[1],l=Math.hypot(dx,dy)||1;return[dy/l,-dx/l]};
+  const a=nrm(H,K),b=nrm(K,F),c=nrm(H,F);
+  const P=(q,n,w)=>`${f(q[0]+n[0]*w)} ${f(q[1]+n[1]*w)}`;
+  L.shin.setAttribute('d',`M${P(H,a,20)}Q${P(K,c,17)} ${P(K,b,11)}L${P(F,b,8)}Q${f(F[0])} ${f(F[1]+7)} ${P(F,b,-8)}L${P(K,b,-11)}Q${P(K,c,-17)} ${P(H,a,-20)}Z`);
+  /* fleecy thigh */
+  const M=[H[0]+(K[0]-H[0])*.82,H[1]+(K[1]-H[1])*.82],w=L.hind?43:31;
+  const at=(s,side)=>{const q=[H[0]+(M[0]-H[0])*s,H[1]+(M[1]-H[1])*s],ww=w+(16-w)*s;return[q[0]+a[0]*ww*side,q[1]+a[1]*ww*side]};
+  const top=[H[0],H[1]-28];
+  const side1=[at(0,1),at(.34,1),at(.67,1),at(1,1)],side2=[at(1,-1),at(.67,-1),at(.34,-1),at(0,-1)];
+  let pts=[top,...side1,[M[0]+(K[0]-H[0])*.09,M[1]+(K[1]-H[1])*.09],...side2];
+  let area=0;pts.forEach((q,i)=>{const r=pts[(i+1)%pts.length];area+=q[0]*r[1]-r[0]*q[1]});
+  if(area<0)pts.reverse();
+  const keep=seed;seed=L.phase*1000+77;
+  L.wool.setAttribute('d',fluff(pts,19,6));seed=keep;
+  const rot=p<DUTY?0:(L.hind?22:34)*sw;
+  L.hoof.setAttribute('transform',`translate(${f(F[0])} ${f(F[1]+1)}) rotate(${f(rot)})`);
+}
+
+/* ---------- scenery ---------- */
+const W=1600;
+function layer(id,build){const root=$(id);const a=el('g',{},root);build(a);const b=a.cloneNode(true);b.setAttribute('transform',`translate(${W} 0)`);const w=el('g',{},root);w.append(a,b);return w}
+
+const far=layer('far',g=>{
+  const pts=[[0,430],[110,355],[180,385],[300,235],[390,330],[450,300],[560,420],[690,310],[760,350],[880,200],[1010,345],[1090,305],[1210,420],[1340,260],[1450,370],[1520,345],[1600,430]];
+  el('path',{d:'M'+pts.join('L')+'L1601 720L0 720Z',fill:'url(#m1)'},g);
+  [3,9,13].forEach(i=>{
+    const [px,py]=pts[i],l=pts[i-1],r=pts[i+1],s=.42;
+    const L=[px+(l[0]-px)*s,py+(l[1]-py)*s],Rr=[px+(r[0]-px)*s,py+(r[1]-py)*s];
+    el('path',{d:`M${px} ${py}L${Rr}L${px+22} ${Rr[1]-14}L${px+8} ${Rr[1]+9}L${px-12} ${L[1]-14}L${px-24} ${L[1]+6}L${L}Z`,fill:'#ffe3da'},g);
+    el('path',{d:`M${px} ${py}L${L}L${px-24} ${L[1]+6}L${px-12} ${L[1]-14}L${px-4} ${L[1]}Z`,fill:'#c9aaca'},g);
+  });
+});
+function ridge(y,a,b,n,m){let d='M0 720';for(let x=0;x<=W;x+=20){const u=x/W*Math.PI*2;d+=`L${x} ${f(y+a*Math.sin(u*n+1)+b*Math.sin(u*m+2.4))}`}return d+`L${W+1} 720Z`}
+const mid=layer('mid',g=>el('path',{d:ridge(475,38,17,3,7),fill:'url(#m2)'},g));
+const hills=layer('hills',g=>{
+  el('path',{d:ridge(538,20,9,4,9),fill:'url(#h1)'},g);
+  for(let i=0;i<70;i++){const x=R(10,1590),y=R(565,590);el('ellipse',{cx:x,cy:y,rx:R(5,15),ry:R(3,6),fill:R()<.5?'#765745':'#b58b62',opacity:.8},g)}
+});
+
+function tuft(p,n,h,cols){
+  for(let i=0;i<n;i++){const k=(i/(n-1)-.5)*2,hh=h*R(.6,1.1)*(1-.3*Math.abs(k));
+    el('path',{d:`M${f(k*8)} 0Q${f(k*h*.25)} ${f(-hh*.8)} ${f(k*h*.7+R(-5,5))} ${f(-hh)}`,fill:'none',stroke:cols[i%cols.length],'stroke-width':2.2,'stroke-linecap':'round'},p)}
+}
+const items=[];
+function scatter(parent,count,y0,y1,speed,make){
+  for(let i=0;i<count;i++){const g=el('g',{},parent),s=el('g',{},g);make(s);items.push({g,s,x:(i+R(.1,.9))*W/count,y:R(y0,y1),speed,ph:R(0,6)})}
+}
+scatter($('deco'),22,578,600,.82,g=>tuft(g,11,R(18,32),['#e9c46f','#b98f4a','#f6d98c']));
+scatter($('deco'),90,615,665,1,g=>{el('ellipse',{rx:R(2,7),ry:R(1.5,3),fill:R()<.5?'#6e5236':'#dbb676'},g)});
+scatter($('deco'),18,635,690,1.12,g=>tuft(g,15,R(30,48),['#d9ad5a','#8f6c38','#f0cb76']));
+scatter($('deco'),28,628,685,1.08,g=>{
+  const c=['#ff8fa3','#fff1d6','#b99cff','#ffc54d'][Math.floor(R(0,3.99))];
+  el('path',{d:'M0 0q3 -9 0 -18',stroke:'#667044','stroke-width':2,fill:'none'},g);
+  for(let k=0;k<5;k++)el('circle',{cx:Math.cos(k*1.256)*4,cy:-19+Math.sin(k*1.256)*4,r:3.400,fill:c},g);
+  el('circle',{cy:-19,r:2.500,fill:'#e08a2e'},g);
+});
+scatter($('fore'),11,722,745,1.65,g=>tuft(g,25,R(60,100),['#4a3430','#6d4c35','#8b6538']));
+
+const clouds=[];
+for(let i=0;i<7;i++){
+  const g=el('g',{fill:i%2?'#ffc1aa':'#f7a7ac',opacity:R(.35,.7)},$('clouds'));
+  const w=R(90,180);
+  el('rect',{x:-w,y:0,width:w*2,height:18,rx:9},g);
+  el('rect',{x:-w*.55,y:-11,width:w,height:22,rx:11},g);
+  el('rect',{x:-w*.2,y:10,width:w*1.5,height:14,rx:7},g);
+  clouds.push({g,x:i*230+R(0,90),y:R(70,290),v:R(4,10)});
+}
+for(let i=0;i<60;i++)el('circle',{cx:R(0,1280),cy:R(0,190),r:R(.5,1.6),opacity:R(.15,.7)},$('stars'));
+const motes=[];
+for(let i=0;i<34;i++)motes.push({e:el('circle',{r:R(1,2.8)},$('motes')),x:R(0,1280),y:R(330,690),v:R(8,30),ph:R(0,6)});
+
+/* ---------- animation ---------- */
+const necks=document.querySelectorAll('.neckG'),bodies=document.querySelectorAll('.bodyP'),tails=document.querySelectorAll('.tailP');
+const mod=(a,n)=>((a%n)+n)%n;
+let start=null;
+function frame(now){
+  if(start===null)start=now;
+  const t=(now-start)/1000+.4,c=t/PERIOD*Math.PI*2;
+  const bob=Math.sin(c*2+.6)*4.5,tilt=Math.sin(c*2+2)*.7;
+  const bt=`translate(0 ${f(bob)}) rotate(${tilt.toFixed(2)} 620 430)`;
+  bodies.forEach(e=>e.setAttribute('transform',bt));
+  const tt=`${bt} rotate(${f(Math.sin(c+1)*5+Math.sin(c*2)*2)} 495 385)`;
+  tails.forEach(e=>e.setAttribute('transform',tt));
+  const na=Math.sin(c*2-.4)*2.3;
+  necks.forEach(e=>e.setAttribute('transform',`translate(0 ${f(bob)}) rotate(${na.toFixed(2)} 725 440)`));
+  $('head').setAttribute('transform',`rotate(${(-na*.65+Math.sin(t*.7)*1.6).toFixed(2)} 755 230)`);
+  const tw=Math.pow(Math.max(0,Math.sin(t*1.7)),18);
+  $('ear').setAttribute('transform',`rotate(${f(-tw*11+Math.sin(c*2)*1.5)} 772 180)`);
+  $('tassel').setAttribute('transform',`rotate(${f(Math.sin(c*2-1.5)*10)} 768 384)`);
+  const blink=(t%3.7)<.14;
+  $('eye').setAttribute('opacity',blink?0:1);
+  $('lid').setAttribute('transform',blink?'translate(0 7)':'');
+  legs.forEach(L=>updateLeg(L,t,bob));
+  $('shd').setAttribute('rx',f(215-bob*1.5));
+
+  const ground=SPEED*.94*t;
+  [[far,.07],[mid,.18],[hills,.42]].forEach(([l,s])=>l.setAttribute('transform',`translate(${(-mod(ground*s,W)).toFixed(2)} 0)`));
+  items.forEach(o=>{
+    const x=mod(o.x-ground*o.speed+150,W)-150;
+    o.g.setAttribute('transform',`translate(${x.toFixed(2)} ${f(o.y)})`);
+    o.s.setAttribute('transform',`skewX(${f(Math.sin(t*1.8+o.ph+x*.01)*4)})`);
+  });
+  clouds.forEach(o=>o.g.setAttribute('transform',`translate(${f(mod(o.x-t*o.v,1660)-190)} ${f(o.y)})`));
+  motes.forEach(m=>{
+    m.e.setAttribute('cx',f(mod(m.x-t*m.v,1300)-10));
+    m.e.setAttribute('cy',f(m.y+Math.sin(t*.8+m.ph)*18));
+    m.e.setAttribute('opacity',(.2+.6*Math.abs(Math.sin(t*.9+m.ph))).toFixed(2));
+  });
+  requestAnimationFrame(frame);
+}
+requestAnimationFrame(frame);
+})();
+</script>
+</body>
+</html>
